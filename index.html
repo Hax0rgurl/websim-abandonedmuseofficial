@@ -256,6 +256,79 @@
     form button:hover {
       background-color: #ff0266;
     }
+
+    /* Books Gallery */
+    .books-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2em;
+    }
+
+    .book-item {
+      width: 200px;
+      text-align: center;
+    }
+
+    .book-item img {
+      width: 100%;
+      height: auto;
+      border: 2px solid #03dac6;
+      transition: transform 0.3s;
+    }
+
+    .book-item img:hover {
+      transform: scale(1.05);
+    }
+
+    .book-item h3 {
+      font-size: 1.5em;
+      color: #03dac6;
+      margin: 0.5em 0;
+    }
+
+    .book-item p {
+      font-size: 1em;
+      color: #faebd7;
+    }
+
+    .book-item a {
+      text-decoration: none;
+      color: #ff0266;
+      font-weight: bold;
+    }
+
+    /* Music Embeds */
+    .music-embeds {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2em;
+    }
+
+    .music-embeds iframe {
+      border: none;
+    }
+
+    /* Footer Styles */
+    .social-footer {
+      background-color: #1e1f26;
+      padding: 2em;
+      text-align: center;
+    }
+
+    .social-embeds {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2em;
+    }
+
+    .social-embeds iframe,
+    .social-embeds .twitter-timeline {
+      border: none;
+      margin: 0 auto;
+    }
   </style>
 </head>
 <body>
@@ -289,6 +362,8 @@
       <a class="nav-tab" href="#tab-gallery">GALLERY</a>
       <a class="nav-tab" href="#tab-blog">BLOG</a>
       <a class="nav-tab" href="#tab-video">VIDEO</a>
+      <a class="nav-tab" href="#tab-books">BOOKS</a>
+      <a class="nav-tab" href="#tab-music">MUSIC</a>
       <span class="nav-tab-slider"></span>
     </div>
   </section>
@@ -366,8 +441,46 @@
         <iframe width="560" height="315" src="https://www.youtube.com/embed/3tmd-ClpJxA" title="Forgotten Melodies" frameborder="0" allowfullscreen></iframe>
       </div>
     </section>
+    <!-- BOOKS Section -->
+    <section class="slider" id="tab-books">
+      <h1>BOOKS</h1>
+      <h2>Explore My Writings</h2>
+      <div class="books-gallery">
+        <!-- Book Item -->
+        <article class="book-item">
+          <img src="https://via.placeholder.com/200x300" alt="Cover of Book Title" width="200" height="300">
+          <h3>Book Title</h3>
+          <p>A brief description of your book goes here.</p>
+          <a href="https://yourdomain.com/books/book-title">Learn More</a>
+        </article>
+        <!-- Add more book items as needed -->
+      </div>
+    </section>
+    <!-- MUSIC Section -->
+    <section class="slider" id="tab-music">
+      <h1>MUSIC</h1>
+      <h2>Listen to My Music</h2>
+      <div class="music-embeds">
+        <!-- Spotify Embed -->
+        <iframe src="https://open.spotify.com/embed/artist/your-spotify-artist-id" width="300" height="380" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe>
+
+        <!-- SoundCloud Embed -->
+        <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay"
+          src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/your-soundcloud-track-id&color=%2303dac6&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"></iframe>
+      </div>
+    </section>
   </main>
   <canvas class="background"></canvas>
+  <footer class="social-footer">
+    <div class="social-embeds">
+      <!-- Instagram Embed -->
+      <iframe src="https://www.instagram.com/p/your-instagram-post-id/embed" width="400" height="480" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
+
+      <!-- Twitter Embed -->
+      <a class="twitter-timeline" data-width="400" data-height="600" href="https://twitter.com/your-twitter-handle?ref_src=twsrc%5Etfw">Tweets by @your-twitter-handle</a>
+      <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+    </div>
+  </footer>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/particlesjs/2.2.3/particles.min.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function() {
