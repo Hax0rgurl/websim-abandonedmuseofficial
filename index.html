@@ -1,9 +1,13 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="UTF-8">
+<!DOCTYPE html><html><head><base href="">
   <title>Abandoned Muse</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Abandoned Muse - Exploring abandoned places and liminal spaces through photography and art">
+  <meta name="keywords" content="abandoned places, urban exploration, photography, art, liminal spaces">
+  <meta name="author" content="Abandoned Muse">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&amp;family=Roboto&amp;display=swap" rel="stylesheet">
   <style>
+    /* Global styles */
     * {
       margin: 0;
       padding: 0;
@@ -11,25 +15,119 @@
     }
 
     body {
-      font-family: "Roboto", sans-serif;
+      font-family: 'Roboto', sans-serif;
+      background-color: #1e1f26;
+      color: #faebd7;
     }
 
+    /* Update the spacing for the hero section */
+    section.slider.nav#home {
+      margin-bottom: 20px; /* Reduced from 40px */
+    }
+
+    /* Update main content spacing */
+    .main {
+      padding-top: 20px; /* Reduced from 75px */
+    }
+
+    /* Update general section spacing */
+    .nav, .slider {
+      margin: 20px auto; /* Standardize margins between sections */
+    }
+
+    /* First section after nav should have less top margin */
+    .main section:first-child {
+      margin-top: 0;
+    }
+
+    /* Update main content width and centering */
+    .main {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .nav, .slider {
+      max-width: 1000px;
+      width: calc(100% - 40px);
+      margin: 85px auto 20px;
+    }
+
+    /* Update nav-container positioning and style */
+    .nav-container {
+      display: flex;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      max-width: none;
+      height: 75px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      background: #1e1f26;
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+    }
+
+    /* Make all content sections consistent */
+    .slider {
+      padding: 4em 2em;
+      background: rgba(30, 31, 38, 0.95);
+      border: 1px solid #03dac6;
+      border-radius: 8px;
+      box-shadow: 0 0 20px rgba(3, 218, 198, 0.2);
+      min-height: auto;
+      max-width: calc(100% - 40px);
+      backdrop-filter: blur(5px);
+    }
+
+    /* Add dividers between sections */
+    .slider:not(:last-child) {
+      margin-bottom: 30px;
+    }
+
+    /* Navigation and Slider */
     .nav,
     .slider {
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      height: 100vh;
+      min-height: 100vh;
       position: relative;
-      background-color: #1e1f26;
       text-align: center;
-      padding: 0 2em;
+      overflow: hidden;
+    }
+
+    .nav::before,
+    .slider::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        to bottom,
+        transparent 50%,
+        rgba(255, 255, 255, 0.1) 50%
+      );
+      background-size: 100% 4px;
+      z-index: 2;
+      pointer-events: none;
+      animation: scanline 8s linear infinite;
+    }
+
+    @keyframes scanline {
+      0% {
+        background-position: 0 0;
+      }
+      100% {
+        background-position: 0 100%;
+      }
     }
 
     .nav h1,
     .slider h1 {
-      font-family: "Josefin Sans", sans-serif;
+      font-family: 'Orbitron', sans-serif;
       font-size: 5vw;
       margin: 0;
       padding-bottom: 0.5rem;
@@ -37,17 +135,109 @@
       color: #03dac6;
       transition: all 0.3s ease;
       z-index: 3;
+      text-shadow: 0 0 5px #03dac6, 0 0 10px #03dac6, 0 0 20px #03dac6, 0 0 40px #ff0266, 0 0 80px #ff0266, 0 0 90px #ff0266, 0 0 100px #ff0266, 0 0 150px #ff0266;
+      animation: textShadow 1.6s infinite;
+      position: relative;
+      overflow: hidden;
+      white-space: nowrap;
     }
 
-    h1:hover {
-      transform: translate3d(0, -10px, 22px);
-      color: #ff0266;
+    /* Update the glitch effect to prevent doubling */
+    .glitch:before,
+    .glitch:after {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
     }
 
-    .slider h2 {
+    @keyframes textShadow {
+      0% {
+        text-shadow: 0.4389924193300864px 0 1px rgba(0, 30, 255, 0.5),
+          -0.4389924193300864px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      5% {
+        text-shadow: 2.7928974010788217px 0 1px rgba(0, 30, 255, 0.5),
+          -2.7928974010788217px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      10% {
+        text-shadow: 0.02956275843481219px 0 1px rgba(0, 30, 255, 0.5),
+          -0.02956275843481219px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      15% {
+        text-shadow: 3.4794037899852017px 0 1px rgba(0, 30, 255, 0.5),
+          -3.4794037899852017px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      20% {
+        text-shadow: 1.6125630401149584px 0 1px rgba(0, 30, 255, 0.5),
+          -1.6125630401149584px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      25% {
+        text-shadow: 0.7015590085143956px 0 1px rgba(0, 30, 255, 0.5),
+          -0.7015590085143956px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      30% {
+        text-shadow: 3.896914047650351px 0 1px rgba(0, 30, 255, 0.5),
+          -3.896914047650351px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      35% {
+        text-shadow: 2.231056963361899px 0 1px rgba(0, 30, 255, 0.5),
+          -2.231056963361899px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      40% {
+        text-shadow: 0.08084290417898504px 0 1px rgba(0, 30, 255, 0.5),
+          -0.08084290417898504px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      45% {
+        text-shadow: 2.3758461067427543px 0 1px rgba(0, 30, 255, 0.5),
+          -2.3758461067427543px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      50% {
+        text-shadow: 2.202193051050636px 0 1px rgba(0, 30, 255, 0.5),
+          -2.202193051050636px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      55% {
+        text-shadow: 2.8638780614874975px 0 1px rgba(0, 30, 255, 0.5),
+          -2.8638780614874975px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      60% {
+        text-shadow: 0.48874025155497314px 0 1px rgba(0, 30, 255, 0.5),
+          -0.48874025155497314px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      65% {
+        text-shadow: 1.8948491305757957px 0 1px rgba(0, 30, 255, 0.5),
+          -1.8948491305757957px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      70% {
+        text-shadow: 0.0833037308038857px 0 1px rgba(0, 30, 255, 0.5),
+          -0.0833037308038857px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      75% {
+        text-shadow: 0.09769827255241735px 0 1px rgba(0, 30, 255, 0.5),
+          -0.09769827255241735px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      80% {
+        text-shadow: 3.443339761481782px 0 1px rgba(0, 30, 255, 0.5),
+          -3.443339761481782px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      85% {
+        text-shadow: 2.1841838852799786px 0 1px rgba(0, 30, 255, 0.5),
+          -2.1841838852799786px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      100% {
+        text-shadow: 2.6208764473832513px 0 1px rgba(0, 30, 255, 0.5),
+          -2.6208764473832513px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+    }
+
+    .slider h2,
+    .nav h2,
+    .nav-tab {
+      font-family: 'Orbitron', sans-serif;
       font-size: 2vw;
       letter-spacing: 0.3rem;
-      font-family: "Roboto", sans-serif;
       font-weight: 300;
       color: #faebd7;
       z-index: 4;
@@ -56,7 +246,7 @@
     h3.span {
       font-size: 2vw;
       letter-spacing: 0.7em;
-      font-family: "Roboto", sans-serif;
+      font-family: 'Roboto', sans-serif;
       font-weight: 300;
       color: #faebd7;
       z-index: 4;
@@ -70,47 +260,27 @@
 
     a {
       text-decoration: none;
+      color: inherit;
     }
 
-    .nav-container {
-      display: flex;
-      flex-direction: row;
-      position: absolute;
-      bottom: 0;
-      width: 100%;
-      height: 75px;
-      box-shadow: 20px 20px 50px rgba(0, 0, 0, 0.5);
-      background: #1e1f26;
-      z-index: 10;
-      transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
-    }
-
-    .nav-container--top-first {
-      position: fixed;
-      top: 75px;
-      transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
-    }
-
-    .nav-container--top-second {
-      position: fixed;
-      top: 0;
-    }
-
+    /* Update the nav-tab styles for better responsiveness */
     .nav-tab {
+      flex: 1;
       display: flex;
       justify-content: center;
       align-items: center;
-      flex: 1;
       color: #03dac6;
       letter-spacing: 0.1rem;
       transition: all 0.5s ease;
-      font-size: 2vw;
+      font-size: 16px;
+      padding: 0 15px;
+      white-space: nowrap;
+      min-width: fit-content;
     }
 
     .nav-tab:hover {
       color: #1e1f26;
       background: #03dac6;
-      transition: all 0.5s ease;
     }
 
     .nav-tab-slider {
@@ -122,326 +292,862 @@
       transition: left 0.3s ease;
     }
 
-    .background {
-      position: absolute;
-      height: 90vh;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: auto;
-    }
-
-    @media (min-width: 800px) {
-      .nav h1,
-      .slider h1 {
-        font-size: 5vw;
-      }
-
-      .nav h2,
-      .slider h2 {
-        font-size: 3vw;
-      }
-
-      .nav-tab {
-        font-size: 3vw;
-      }
-    }
-
-    @media screen and (min-width: 360px) {
-      .nav h1,
-      .slider h1 {
-        font-size: 8vw;
-      }
-
-      .nav h2,
-      .slider h2 {
-        font-size: 2vw;
-        letter-spacing: 0.2vw;
-      }
-
-      .nav-tab {
-        font-size: 1.2vw;
-      }
-    }
-
+    /* Background */
     .background {
       position: absolute;
       height: 100vh;
       top: 0;
-      bottom: 0;
       left: 0;
       right: 0;
       z-index: 0;
     }
 
+    /* Blog */
+    .blog-post {
+      text-align: left;
+      margin: 2em auto;
+      max-width: 100%;
+    }
+
+    .blog-post h3 {
+      font-size: 2em;
+      color: #03dac6;
+    }
+
+    .blog-post img {
+      max-width: 100%;
+      height: auto;
+      margin-bottom: 1em;
+    }
+
+    .blog-post p {
+      margin: 1em 0;
+    }
+
+    /* Video Gallery */
+    .video-gallery {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2em;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .video-gallery iframe {
+      border: 2px solid #03dac6;
+    }
+
+    /* Form */
+    form {
+      display: flex;
+      flex-direction: column;
+      max-width: 500px;
+      width: 100%;
+      margin: 1em auto;
+      gap: 0.5em;
+    }
+
+    form label {
+      font-size: 1.2em;
+    }
+
+    form input,
+    form textarea {
+      padding: 0.5em;
+      font-size: 1em;
+      border: 1px solid #03dac6;
+      background-color: #1e1f26;
+      color: #faebd7;
+    }
+
+    form button {
+      padding: 0.7em;
+      font-size: 1.2em;
+      color: #1e1f26;
+      background-color: #03dac6;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    form button:hover {
+      background-color: #ff0266;
+    }
+
+    /* Books Gallery */
+    .books-gallery {
+      display: flex;
+      justify-content: center;
+      gap: 2em;
+      flex-wrap: wrap;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 1em;
+    }
+
+    .book-item {
+      text-align: center;
+    }
+
+    .book-item img {
+      width: auto;
+      height: 400px;
+      border: 2px solid #03dac6;
+      transition: transform 0.3s;
+    }
+
+    .book-item img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Music Embeds */
+    .music-embeds {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2em;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2em;
+      justify-items: center;
+      align-items: center;
+    }
+
+    /* Footer Styles */
+    .social-footer {
+      background-color: #1e1f26;
+      padding: 2em;
+      text-align: center;
+    }
+
+    .social-footer .social-embeds {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2em;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2em;
+      justify-items: center;
+      align-items: center;
+    }
+
+    /* Glitch Effect */
+    .glitch {
+      position: relative;
+      color: #03dac6;
+      font-size: 5vw;
+      animation: glitch 1s linear infinite;
+    }
+
+    @keyframes glitch {
+      2%, 64% {
+        transform: translate(2px, 0) skew(0deg);
+      }
+      4%, 60% {
+        transform: translate(-2px, 0) skew(0deg);
+      }
+      62% {
+        transform: translate(0, 0) skew(5deg);
+      }
+    }
+
+    .glitch:before,
+    .glitch:after {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+    }
+
+    .glitch:before {
+      animation: glitchTop 1s linear infinite;
+      clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%);
+      -webkit-clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%);
+    }
+
+    @keyframes glitchTop {
+      2%, 64% {
+        transform: translate(2px, -2px);
+      }
+      4%, 60% {
+        transform: translate(-2px, 2px);
+      }
+      62% {
+        transform: translate(13px, -1px) skew(-13deg);
+      }
+    }
+
+    .glitch:after {
+      animation: glitchBottom 1.5s linear infinite;
+      clip-path: polygon(0 67%, 100% 67%, 100% 100%, 0 100%);
+      -webkit-clip-path: polygon(0 67%, 100% 67%, 100% 100%, 0 100%);
+    }
+
+    @keyframes glitchBottom {
+      2%, 64% {
+        transform: translate(-2px, 0);
+      }
+      4%, 60% {
+        transform: translate(-2px, 0);
+      }
+      62% {
+        transform: translate(-22px, 5px) skew(21deg);
+      }
+    }
+
+    /* Retro CRT Effect */
+    .nav,
+    .slider {
+      animation: textShadow 1.6s infinite;
+    }
+
+    /* Add top padding to slider sections */
+    .slider {
+      padding-top: 75px;
+    }
+
+    /* Media Queries */
+    @media (max-width: 800px) {
+      .gallery {
+        grid-template-columns: repeat(2, 1fr) !important; /* Force 2 columns on tablets */
+        gap: 10px !important;
+        padding: 10px !important;
+      }
+
+      .cctv-container {
+        width: 100% !important;
+        max-width: none !important;
+      }
+
+      .cctv-container img {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 112px !important;
+        object-fit: cover !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gallery {
+        grid-template-columns: 1fr !important; /* Force single column on mobile */
+        gap: 15px !important;
+      }
+
+      .slider {
+        padding: 1.5em 1em !important;
+        margin: 75px 10px 15px !important;
+        width: calc(100% - 20px) !important;
+      }
+
+      .cctv-container {
+        margin-bottom: 15px !important;
+      }
+    }
+
+    /* Base container responsiveness */
+    .main, .nav, .slider {
+      width: 100% !important;
+      max-width: 1000px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      padding-left: 20px !important;
+      padding-right: 20px !important;
+      box-sizing: border-box !important;
+    }
+
+    @media (min-width: 1200px) {
+      .main, .nav, .slider {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+    }
+
+    /* Loader Animation */
     .loader span {
       color: #faebd7;
       text-shadow: 0 0 0 #faebd7;
-      -webkit-animation: loading 1s ease-in-out infinite alternate;
+      animation: loading 1s ease-in-out infinite alternate;
     }
 
-    @-webkit-keyframes loading {
+    @keyframes loading {
       to {
         text-shadow: 20px 0 70px #ff0266;
         color: #ff0266;
       }
     }
 
-    .loader span:nth-child(2) {
-      -webkit-animation-delay: 0.1s;
+    .loader span:nth-child(n) {
+      animation-delay: calc(0.1s * var(--n));
     }
 
-    .loader span:nth-child(3) {
-      -webkit-animation-delay: 0.2s;
+    /* Gallery */
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1em;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px 40px 20px 20px;
     }
 
-    .loader span:nth-child(4) {
-      -webkit-animation-delay: 0.3s;
+    .gallery img {
+      width: 250px;
+      height: 150px;
+      object-fit: cover;
+      border: 2px solid #03dac6;
+      transition: transform 0.3s;
+      filter: sepia(100%) hue-rotate(180deg) saturate(200%);
     }
 
-    .loader span:nth-child(5) {
-      -webkit-animation-delay: 0.4s;
+    .gallery img:hover {
+      transform: scale(1.05);
     }
 
-    .loader span:nth-child(6) {
-      -webkit-animation-delay: 0.5s;
+    /* CCTV Styles */
+    .cctv-container {
+      position: relative;
+      background: #111;
+      padding: 15px;
+      border: 2px solid #222;
+      border-radius: 5px;
     }
 
-    .loader span:nth-child(7) {
-      -webkit-animation-delay: 0.6s;
+    .cctv-header {
+      position: absolute;
+      top: 5px;
+      left: 10px;
+      color: #fff;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      z-index: 2;
+      text-shadow: 0 0 2px #fff;
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
 
-    .loader span:nth-child(8) {
-      -webkit-animation-delay: 0.7s;
+    .recording-dot {
+      width: 8px;
+      height: 8px;
+      background: #f00;
+      border-radius: 50%;
+      animation: blink 1s infinite;
     }
 
-    .loader span:nth-child(9) {
-      -webkit-animation-delay: 0.8s;
+    .cctv-timestamp {
+      position: absolute;
+      bottom: 5px;
+      right: 10px;
+      color: #fff;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      z-index: 2;
     }
 
-    .loader span:nth-child(10) {
-      -webkit-animation-delay: 0.9s;
+    @keyframes blink {
+      0% { opacity: 1; }
+      50% { opacity: 0; }
+      100% { opacity: 1; }
     }
 
-    .loader span:nth-child(11) {
-      -webkit-animation-delay: 1s;
+    .cctv-scan {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.1);
+      animation: scan 3s linear infinite;
     }
 
-    .loader span:nth-child(12) {
-      -webkit-animation-delay: 1.1s;
+    @keyframes scan {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(100%); }
     }
 
-    .loader span:nth-child(13) {
-      -webkit-animation-delay: 1.2s;
+    /* Footer Links */
+    .footer-links {
+      margin-top: 30px;
+      font-size: 14px;
     }
 
-    .loader span:nth-child(14) {
-      -webkit-animation-delay: 1.3s;
+    .footer-links a {
+      color: #03dac6;
+      text-decoration: none;
+      margin: 0 10px;
     }
 
-    .loader span:nth-child(15) {
-      -webkit-animation-delay: 1.4s;
+    .footer-links a:hover {
+      color: #ff0266;
     }
 
-    .loader span:nth-child(16) {
-      -webkit-animation-delay: 1.5s;
+    .footer-links .separator {
+      color: #03dac6;
     }
 
-    .loader span:nth-child(17) {
-      -webkit-animation-delay: 1.6s;
+    /* Add to the existing CSS */
+    .bottom-footer {
+      background-color: #000;
+      color: #666;
+      height: 30px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+      font-size: 12px;
+      position: relative;
+      z-index: 1001;
     }
 
-    .loader span:nth-child(18) {
-      -webkit-animation-delay: 1.7s;
+    .bottom-footer a {
+      color: #888;
+      text-decoration: none;
+      margin: 0 10px;
     }
 
-    .loader span:nth-child(19) {
-      -webkit-animation-delay: 1.8s;
+    .bottom-footer a:hover {
+      color: #03dac6;
     }
 
-    .loader span:nth-child(20) {
-      -webkit-animation-delay: 1.9s;
-    }
-
-    .loader span:nth-child(21) {
-      -webkit-animation-delay: 2s;
-    }
-
-    .loader span:nth-child(22) {
-      -webkit-animation-delay: 2.1s;
+    .bottom-footer .separator {
+      color: #444;
+      margin: 0 5px;
     }
   </style>
 </head>
-
 <body>
-  <section class="nav">
-    <h1>Abandoned Muse</h1>
+  <div class="nav-container">
+    <a class="nav-tab" href="#tab-about">ABOUT</a>
+    <a class="nav-tab" href="#tab-contact">CONTACT</a>
+    <a class="nav-tab" href="#tab-gallery">GALLERY</a>
+    <a class="nav-tab" href="#tab-blog">BLOG</a>
+    <a class="nav-tab" href="#tab-video">VIDEO</a>
+    <a class="nav-tab" href="#tab-books">BOOKS</a>
+    <a class="nav-tab" href="#tab-music">MUSIC</a>
+    <span class="nav-tab-slider"></span>
+  </div>
+  <section class="slider nav" id="home" style="min-height: 50vh; margin-bottom: 20px;">
     <h3 class="span loader">
-      <span class="m">W</span><span class="m">E</span><span class="m">B</span><span class="m">S</span><span class="m">I</span><span class="m">T</span><span class="m">E</span><span class="m">S</span><span class="m">&nbsp;</span><span class="m">o</span><span class="m">f</span><span class="m">&nbsp;</span><span class="m">T</span><span class="m">H</span><span class="m">E</span><span class="m">&nbsp;</span><span class="m">M</span><span class="m">U</span><span class="m">S</span><span class="m">E</span><span class="m">S</span>
+      <span class="m" style="--n:1;">W</span>
+      <span class="m" style="--n:2;">E</span>
+      <span class="m" style="--n:3;">B</span>
+      <span class="m" style="--n:4;">S</span>
+      <span class="m" style="--n:5;">I</span>
+      <span class="m" style="--n:6;">T</span>
+      <span class="m" style="--n:7;">E</span>
+      <span class="m"> </span>
+      <span class="m" style="--n:8;">O</span>
+      <span class="m" style="--n:9;">F</span>
     </h3>
-    <div class="nav-container">
-      <a class="nav-tab" href="#tab-about">ABOUT</a>
-      <a class="nav-tab" href="#tab-contact">CONTACT</a>
-      <a class="nav-tab" href="#tab-gallery">GALLERY</a>
-      <a class="nav-tab" href="#tab-blog">BLOG</a>
-      <a class="nav-tab" href="#tab-video">VIDEO</a>
-      <span class="nav-tab-slider"></span>
-    </div>
-  </section>
+    <h1 class="glitch" data-text="Abandoned Muse">Abandoned Muse</h1>
+</section>
   <main class="main">
-    <section class="slider" id="tab-about">
-      <h1>ABOUT</h1>
-      <h2>Abandoned Muse</h2>
-    </section>
-    <section class="slider" id="tab-contact">
-      <h1>CONTACT</h1>
-      <h2>Contact form goes here</h2>
-    </section>
+    <!-- ABOUT Section -->
+    <section class="slider" id="tab-about" style="text-align: left; min-height: auto; margin-top: 0; max-width: 800px; margin-left: auto; margin-right: auto;">
+  <h1 class="glitch" data-text="ABOUT">ABOUT</h1>
+  <h2 style="margin-bottom: 30px;">Welcome to Abandoned Muse</h2>
+  <div style="max-width: 90%; margin: 0 auto;">
+    <p style="margin-bottom: 20px;">
+      Abandoned Muse is a liminal and abandoned artist that has been exploring abandoned places since 2004. 
+    </p>
+    <p style="margin-bottom: 20px;">
+      I have a profound fascination with abandoned places and liminal spaces—those transient realms that exist on the threshold between the familiar and the unknown. Our journeys lead us through desolate buildings, overgrown structures, and silent corridors where time seems to stand still. By exploring these spaces, we seek to unveil the hidden narratives etched into their walls and the echoes of lives once lived.
+    </p>
+    <p style="margin-bottom: 40px;">
+      Liminal places captivate us with their ambiguity and sense of transition. They are the in-between moments and locations that challenge our perceptions and inspire introspection. Through our art, we aim to capture the ephemeral beauty of these environments, inviting you to step into the void and embrace the unknown.
+    </p>
+  </div>
+  <p>
+    <iframe width="500" height="300" src="https://www.youtube.com/embed/8uQYUviGHAA?si=QDrdvgnitOvCwMZV" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+  </p>
+</section>
+    <!-- CONTACT Section -->
+    <section class="slider" id="tab-contact" style="min-height: auto; padding: 2em;">
+  <h1 class="glitch" data-text="CONTACT">CONTACT</h1>
+  <h2>Get in Touch with Us</h2>
+  <form action="https://abandonedmuse.com/contact.php" method="post">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" required="">
+    
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required="">
+    
+    <label for="message">Message:</label>
+    <textarea id="message" name="message" rows="5" required=""></textarea>
+    
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+    <!-- GALLERY Section -->
     <section class="slider" id="tab-gallery">
-      <h1>GALLERY</h1>
-      <h2>Photo gallery goes here</h2>
-    </section>
-    <section class="slider" id="tab-blog">
-      <h1>BLOG</h1>
-      <h2>Link to blog goes here</h2>
-    </section>
-    <section class="slider" id="tab-video">
-      <h1>VIDEOS</h1>
-      <h2>Videos go here</h2>
-    </section>
-  </main>
-  <canvas class="background"></canvas>
-  <!-- SGVsbG8hIE15IG5hbWUgaXMgU2FyYSBNYXphbC4gV2VsY29tZSB0byBteSBDb2RlUGVuIQ==-->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/particlesjs/2.2.3/particles.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <h1 class="glitch" data-text="LIVE FEED">LIVE FEED</h1>
+  <h2>CCTV MONITORING STATION</h2>
+  <div class="gallery" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; width: 100%; max-width: 800px;">
+    <div class="cctv-container">
+      <div class="cctv-header">
+        <span class="recording-dot"></span>
+        CAM_01 [RECORDING]
+      </div>
+      <div class="cctv-scan"></div>
+      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53676844300/" title="Untitled"><img data-src="https://live.staticflickr.com/65535/53676844300_08ec72afe1_m.jpg" width="200" height="112" alt="Slides"></a>
+      <div class="cctv-timestamp" id="timestamp1"></div>
+    </div>
+    <div class="cctv-container">
+      <div class="cctv-header">
+        <span class="recording-dot"></span>
+        CAM_02 [RECORDING]
+      </div>
+      <div class="cctv-scan"></div>
+      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53657943407/in/photostream/" title="Untitled"><img data-src="https://live.staticflickr.com/65535/53657943407_5b05cfbc8a_m.jpg" width="200" height="112" alt="Twins"></a>
+      <div class="cctv-timestamp" id="timestamp2"></div>
+    </div>
+    <div class="cctv-container">
+      <div class="cctv-header">
+        <span class="recording-dot"></span>
+        CAM_03 [RECORDING]
+      </div>
+      <div class="cctv-scan"></div>
+      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53658803601/in/photostream/" title="Sinkhole"><img data-src="https://live.staticflickr.com/65535/53658803601_28b918a9c5_m.jpg" width="200" height="112" alt="Sinkhole"></a>
+      <div class="cctv-timestamp" id="timestamp3"></div>
+    </div>
+    <div class="cctv-container">
+      <div class="cctv-header">
+        <span class="recording-dot"></span>
+        CAM_04 [RECORDING]
+      </div>
+      <div class="cctv-scan"></div>
+      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53602500521/in/photostream/" title="Untitled"><img data-src="https://live.staticflickr.com/65535/53602500521_ebcd1a0312_m.jpg" width="200" height="112" alt="Glitch"></a>
+      <div class="cctv-timestamp" id="timestamp4"></div>
+    </div>
+    <div class="cctv-container">
+      <div class="cctv-header">
+        <span class="recording-dot"></span>
+        CAM_05 [RECORDING]
+      </div>
+      <div class="cctv-scan"></div>
+      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53326005253/in/photostream/" title="Untitled"><img data-src="https://live.staticflickr.com/65535/53326005253_b488356445_m.jpg" width="200" height="112" alt="Circus"></a>
+      <div class="cctv-timestamp" id="timestamp5"></div>
+    </div>
+    <div class="cctv-container">
+      <div class="cctv-header">
+        <span class="recording-dot"></span>
+        CAM_06 [RECORDING]
+      </div>
+      <div class="cctv-scan"></div>
+      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53324898312/in/photostream/" title="Untitled"><img data-src="https://live.staticflickr.com/65535/53324898312_02a999d24d_m.jpg" width="200" height="112" alt="Chair"></a>
+      <div class="cctv-timestamp" id="timestamp6"></div>
+    </div>
+    <div class="cctv-container">
+      <div class="cctv-header">
+        <span class="recording-dot"></span>
+        CAM_07 [RECORDING]
+      </div>
+      <div class="cctv-scan"></div>
+      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53326004398/in/photostream/" title="Untitled"><img data-src="https://live.staticflickr.com/65535/53326004398_f39c2c82d3_m.jpg" width="200" height="112" alt="Hands"></a>
+      <div class="cctv-timestamp" id="timestamp7"></div>
+    </div>
+    <div class="cctv-container">
+      <div class="cctv-header">
+        <span class="recording-dot"></span>
+        CAM_08 [RECORDING]
+      </div>
+      <div class="cctv-scan"></div>
+      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53326108869/in/photostream/" title="Untitled"><img data-src="https://live.staticflickr.com/65535/53326108869_d87b7031a6_m.jpg" width="200" height="112" alt="Motel"></a>
+      <div class="cctv-timestamp" id="timestamp8"></div>
+    </div>
+    <div class="cctv-container">
+      <div class="cctv-header">
+        <span class="recording-dot"></span>
+        CAM_09 [RECORDING]
+      </div>
+      <div class="cctv-scan"></div>
+      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53324898747/in/photostream/" title="Untitled"><img data-src="https://live.staticflickr.com/65535/53324898747_4df4e6cdb0_m.jpg" width="200" height="112" alt="Abandoned Hospital"></a>
+      <div class="cctv-timestamp" id="timestamp9"></div>
+    </div>
+  </div>
   <script>
-    window.onload = function () {
-      Particles.init({
-        selector: ".background"
+    function updateTimestamps() {
+      const now = new Date();
+      const timestampElements = document.querySelectorAll('.cctv-timestamp');
+      timestampElements.forEach(el => {
+        el.textContent = now.toLocaleString('en-US', {
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
+        });
       });
-    };
+    }
+    
+    setInterval(updateTimestamps, 1000);
+    updateTimestamps();
+  </script>
+</section>
+    <!-- BLOG Section -->
+    <section class="slider" id="tab-blog" style="padding: 4em 2em;">
+  <h1 class="glitch" data-text="BLOG">BLOG</h1>
+  <h2>Latest Musings</h2>
+  <article class="blog-post">
+    <img data-src="https://static.wixstatic.com/media/128e2e_cc68e828a62c4b4e85af98d8aa5a1b97~mv2.jpeg/v1/fill/w_3040,h_1332,fp_0.50_0.50,q_90,enc_auto/128e2e_cc68e828a62c4b4e85af98d8aa5a1b97~mv2.jpeg" alt="Blog Image">
+    <h3><a href="https://tvelazcowriter.wixsite.com/main/post/the-scariest-abandoned-places-in-the-world">THE SCARIEST ABANDONED PLACES IN THE WORLD</a></h3>
+    <p>Have you ever been curious about abandoned places? Do you love the thrill of urban exploring and uncovering forgotten stories? Then join me!</p>
+    <a href="https://tvelazcowriter.wixsite.com/main/post/the-scariest-abandoned-places-in-the-world">Read more</a>
+  </article>
+  <article class="blog-post">
+    <img data-src="https://static.wixstatic.com/media/128e2e_f33313e464db4ce3a1be18f47381a857~mv2_d_2560_1440_s_2.jpg/v1/fill/w_2560,h_1122,fp_0.50_0.50,q_90,enc_auto/128e2e_f33313e464db4ce3a1be18f47381a857~mv2_d_2560_1440_s_2.jpg" alt="Blog Image">
+    <h3><a href="https://tvelazcowriter.wixsite.com/main/post/2018/04/03/out-of-body-dreams-and-the-black-eyed-children">OUT OF BODY DREAMS</a></h3>
+    <p>When I was younger, I used to meditate a lot. It got to a point where I got pretty good at it. I was able to go out of body several...</p>
+    <a href="https://tvelazcowriter.wixsite.com/main/post/2018/04/03/out-of-body-dreams-and-the-black-eyed-children">Read more</a>
+  </article>
+  <article class="blog-post">
+  <img data-src="https://static.wixstatic.com/media/128e2e_ca7320fa497c495f9725f7a0abbd27aa~mv2_d_3724_2096_s_2.jpg/v1/fill/w_3040,h_1332,fp_0.50_0.50,q_90,enc_auto/128e2e_ca7320fa497c495f9725f7a0abbd27aa~mv2_d_3724_2096_s_2.jpg" alt="Blog Image">
+  <h3><a href="https://tvelazcowriter.wixsite.com/main/post/2018/04/03/how-to-develop-black-and-white-film">HOW TO DEVELOP BLACK AND WHITE FILM</a></h3>
+  <p>This recipe is for 2 rolls of Tri-X 400 film. 8oz dektol 8oz water 72 degrees Timer at 8 minutes 15 seconds twist and invert Then leave...</p>
+  <a href="https://tvelazcowriter.wixsite.com/main/post/2018/04/03/how-to-develop-black-and-white-film">Read more</a>
+</article>
+  <style>
+    #tab-blog h1.glitch {
+      padding: 0.5em;
+      margin: -0.5em;
+      overflow: hidden;
+    }
+  </style>
+</section>
+    <!-- VIDEOS Section -->
+    <section class="slider" id="tab-video">
+  <h1 class="glitch" data-text="VIDEOS">VIDEOS</h1>
+  <h2>Watch Our Latest Creations</h2>
+  <div class="video-gallery">
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/3oDl8rBv6v0?si=4I7-XIsSqtNEQf5Y" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/videoseries?si=S3HfX1P2Uf0Ub4KJ&amp;list=PLiR4pCmlm8vjPS6giJ4FaLN2Re4GPDO4Y" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/videoseries?si=shqV5PwiAW7xz3-6&amp;list=PLiR4pCmlm8vhiBxdpclT4BCfJN8JS1qky" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+  </div>
+  <div class="video-description" style="margin-top: 2em; text-align: left; max-width: 800px;">
+    <p style="margin-top: 1em;">Make sure to subscribe to the channel for weekly updates and new exploration videos!</p>
+  </div>
+</section>
+    <!-- BOOKS Section -->
+    <section class="slider" id="tab-books" style="min-height: auto; padding: 2em;">
+  <h1 class="glitch" data-text="BOOKS">BOOKS</h1>
+  <h2 style="margin-bottom: 1em;">Abandoned Miami Books</h2>
+  <div class="books-gallery" style="padding: 0 1em;">
+    <div class="book-item">
+      <a href="https://www.amazon.com/stores/author/B07VZ1QD4Z/allbooks?ingress=0&amp;visitId=c1e8ff21-add8-43ed-9fd7-3a0585426d5c&amp;store_ref=ap_rdr&amp;ref_=ap_rdr">
+        <img data-src="https://m.media-amazon.com/images/I/41M61aLWuQL._SY291_BO1,204,203,200_QL40_ML2_.jpg" alt="Book cover" width="200" height="291">
+      </a>
+    </div>
+    <div class="book-item">
+      <a href="https://www.amazon.com/stores/author/B07VZ1QD4Z/allbooks?ingress=0&amp;visitId=c1e8ff21-add8-43ed-9fd7-3a0585426d5c&amp;store_ref=ap_rdr&amp;ref_=ap_rdr">
+        <img data-src="https://m.media-amazon.com/images/I/516L6MMuonL._SX349_BO1,204,203,200_.jpg" alt="Book cover" width="349" height="400">
+      </a>
+    </div>
+  </div>
+</section>
+    <!-- MUSIC Section -->
+    <section class="slider" id="tab-music" style="min-height: auto; padding: 2em;">
+  <h1 class="glitch" data-text="MUSIC">MUSIC</h1>
+  <h2>Listen to My Music</h2>
+  <div class="music-embeds">
+    <!-- Spotify Embed -->
+    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/0X8twmNc81cZrPa8glQ7xI?utm_source=generator" width="350" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
 
-    const particles = Particles.init({
-      selector: ".background",
-      color: ["#03dac6", "#ff0266", "#000000"],
-      connectParticles: true,
-      responsive: [{
-        breakpoint: 768,
-        options: {
-          color: ["#faebd7", "#03dac6", "#ff0266"],
-          maxParticles: 43,
-          connectParticles: false
+    <!-- SoundCloud Embed -->
+    <iframe width="340" height="152" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1653730545&amp;color=%23ff5500&amp;auto_play=false&amp;hide_related=false&amp;show_comments=true&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=true&amp;visual=true"></iframe>
+  </div>
+</section>
+  </main>
+  <canvas class="background" style="z-index: -1; position: fixed; top: 0; left: 0; width: 100%; height: 100%;"></canvas>
+  <footer class="slider" style="padding: 2em 2em 1em; min-height: auto; margin-bottom: 20px;">
+  <h1 class="glitch" data-text="SOCIAL">SOCIAL</h1>
+  <div class="social-embeds" style="display: flex; justify-content: space-evenly; gap: 20px; align-items: flex-start; margin-top: 10px; width: 100%; max-width: 800px; margin-left: auto; margin-right: auto; padding: 0 10px;">
+    <!-- Twitter Embed -->
+    <div style="flex: 1; display: flex; justify-content: center;">
+      <blockquote class="twitter-tweet" data-media-max-height="300" data-media-max-width="200">
+        <p lang="en" dir="ltr">How did you end up here? <a href="https://t.co/Obginke62q">pic.twitter.com/Obginke62q</a></p>
+        — Abandoned Muse (@_abandonedmuse) <a href="https://twitter.com/_abandonedmuse/status/1831411147540722124?ref_src=twsrc%5Etfw">September 4, 2024</a>
+      </blockquote>
+      <script async="" src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+    </div>
+
+    <!-- Spacer -->
+    <div style="width: 40px;"></div>
+
+    <!-- Additional social media embed -->
+    <div style="flex: 1; display: flex; justify-content: center;">
+      <div class="twitter-embed">
+        <a class="twitter-timeline" data-width="340" data-height="500" href="https://twitter.com/_abandonedmuse?ref_src=twsrc%5Etfw">Tweets by Abandoned Muse</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<div class="bottom-footer">
+  <a href="https://abandonedmuse.com/privacy.html">Privacy Policy</a>
+  <span class="separator">|</span>
+  <a href="https://abandonedmuse.com/terms.html">Terms of Service</a>
+  <span class="separator">|</span>
+  <span>© Abandoned Muse 2024</span>
+  <span class="separator">|</span>
+  <span>Powered by</span>
+  <a href="https://websim.ai">WebSim.ai</a>
+</div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/particlesjs/2.2.3/particles.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      // Initialize particles.js
+      Particles.init({
+        selector: ".background",
+        maxParticles: 150,
+        color: ["#03dac6", "#ff0266", "#faebd7"],
+        connectParticles: true,
+        responsive: [
+          {
+            breakpoint: 768,
+            options: {
+              maxParticles: 50,
+              connectParticles: false,
+            },
+          },
+        ],
+      });
+
+      class NavigationPage {
+        constructor() {
+          this.currentId = null;
+          this.currentTab = null;
+          this.tabContainerHeight = 75;
+          this.lastScroll = 0;
+
+          this.navTabs = document.querySelectorAll(".nav-tab");
+          this.navContainer = document.querySelector(".nav-container");
+          this.nav = document.querySelector(".nav");
+          this.navTabSlider = document.querySelector(".nav-tab-slider");
+          this.init();
         }
-      }]
-    });
 
-    class NavigationPage {
-      constructor() {
-        this.currentId = null;
-        this.currentTab = null;
-        this.tabContainerHeight = 70;
-        this.lastScroll = 0;
-        let self = this;
+        init() {
+          this.navTabs.forEach((tab) => {
+            tab.addEventListener("click", (event) => this.onTabClick(event, tab));
+          });
 
-        $(".nav-tab").click(function (event) {
-          self.onTabClick(event, $(this));
-        });
+          window.addEventListener("scroll", () => this.onScroll());
+          window.addEventListener("resize", () => this.onResize());
+        }
 
-        $(window).scroll(() => {
-          this.onScroll();
-        });
+        onTabClick(event, element) {
+          event.preventDefault();
+          const targetId = element.getAttribute("href");
+          const targetElement = document.querySelector(targetId);
+          const headerOffset = 75; // Height of the fixed header
+          const elementPosition = targetElement.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
 
-        $(window).resize(() => {
-          this.onResize();
-        });
-      }
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: "smooth"
+          });
+        }
 
-      onTabClick(event, element) {
-        event.preventDefault();
-        let scrollTop = $(element.attr("href")).offset().top - this.tabContainerHeight + 1;
-        $("html, body").animate({
-          scrollTop: scrollTop
-        }, 600);
-      }
+        onScroll() {
+          this.checkHeaderPosition();
+          this.findCurrentTabSelector();
+          this.lastScroll = window.pageYOffset;
+        }
 
-      onScroll() {
-        this.checkHeaderPosition();
-        this.findCurrentTabSelector();
-        this.lastScroll = $(window).scrollTop();
-      }
+        onResize() {
+          if (this.currentId) {
+            this.setSliderCss();
+          }
+        }
 
-      onResize() {
-        if (this.currentId) {
-          this.setSliderCss();
+        checkHeaderPosition() {
+          const headerHeight = 75;
+          if (window.pageYOffset > headerHeight) {
+            this.navContainer.classList.add("nav-container--scrolled");
+          } else {
+            this.navContainer.classList.remove("nav-container--scrolled");
+          }
+
+          const offset =
+            this.nav.offsetTop + this.nav.offsetHeight - this.tabContainerHeight - headerHeight;
+
+          if (window.pageYOffset > this.lastScroll && window.pageYOffset > offset) {
+            this.navContainer.classList.add("nav-container--move-up");
+            this.navContainer.classList.remove("nav-container--top-first");
+            this.navContainer.classList.add("nav-container--top-second");
+          } else if (window.pageYOffset < this.lastScroll && window.pageYOffset > offset) {
+            this.navContainer.classList.remove("nav-container--move-up");
+            this.navContainer.classList.remove("nav-container--top-second");
+            this.navContainer.classList.add("nav-container--top-first");
+          } else {
+            this.navContainer.classList.remove("nav-container--move-up");
+            this.navContainer.classList.remove("nav-container--top-first");
+            this.navContainer.classList.remove("nav-container--top-second");
+          }
+        }
+
+        findCurrentTabSelector() {
+          let newCurrentId = null;
+          let newCurrentTab = null;
+
+          this.navTabs.forEach((tab) => {
+            const id = tab.getAttribute("href");
+            const section = document.querySelector(id);
+            const offsetTop = section.offsetTop - this.tabContainerHeight;
+            const offsetBottom = section.offsetTop + section.offsetHeight - this.tabContainerHeight;
+
+            if (
+              window.pageYOffset > offsetTop &&
+              window.pageYOffset < offsetBottom
+            ) {
+              newCurrentId = id;
+              newCurrentTab = tab;
+            }
+          });
+
+          if (this.currentId !== newCurrentId || this.currentId === null) {
+            this.currentId = newCurrentId;
+            this.currentTab = newCurrentTab;
+            this.setSliderCss();
+          }
+        }
+
+        setSliderCss() {
+          if (this.currentTab) {
+            const width = this.currentTab.offsetWidth;
+            const left = this.currentTab.offsetLeft;
+            this.navTabSlider.style.width = `${width}px`;
+            this.navTabSlider.style.left = `${left}px`;
+          }
         }
       }
 
-      checkHeaderPosition() {
-        const headerHeight = 75;
+      new NavigationPage();
 
-        if ($(window).scrollTop() > headerHeight) {
-          $(".nav-container").addClass("nav-container--scrolled");
-        } else {
-          $(".nav-container").removeClass("nav-container--scrolled");
-        }
+      // Lazy load images
+      const images = document.querySelectorAll('img[data-src]');
+      const imageOptions = {
+        threshold: 0,
+        rootMargin: '0px 0px 50px 0px'
+      };
 
-        let offset = $(".nav").offset().top + $(".nav").height() - this.tabContainerHeight - headerHeight;
-
-        if ($(window).scrollTop() > this.lastScroll && $(window).scrollTop() > offset) {
-          $(".nav-container").addClass("nav-container--move-up");
-          $(".nav-container").removeClass("nav-container--top-first");
-          $(".nav-container").addClass("nav-container--top-second");
-        } else if ($(window).scrollTop() < this.lastScroll && $(window).scrollTop() > offset) {
-          $(".nav-container").removeClass("nav-container--move-up");
-          $(".nav-container").removeClass("nav-container--top-second");
-          $(".nav-container").addClass("nav-container--top-first");
-        } else {
-          $(".nav-container").removeClass("nav-container--move-up");
-          $(".nav-container").removeClass("nav-container--top-first");
-          $(".nav-container").removeClass("nav-container--top-second");
-        }
-      }
-
-      findCurrentTabSelector() {
-        let newCurrentId;
-        let newCurrentTab;
-        let self = this;
-
-        $(".nav-tab").each(function () {
-          let id = $(this).attr("href");
-          let offsetTop = $(id).offset().top - self.tabContainerHeight;
-          let offsetBottom = $(id).offset().top + $(id).height() - self.tabContainerHeight;
-
-          if ($(window).scrollTop() > offsetTop && $(window).scrollTop() < offsetBottom) {
-            newCurrentId = id;
-            newCurrentTab = $(this);
+      const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const img = entry.target;
+            img.src = img.dataset.src;
+            img.removeAttribute('data-src');
+            imageObserver.unobserve(img);
           }
         });
+      }, imageOptions);
 
-        if (this.currentId !== newCurrentId || this.currentId === null) {
-          this.currentId = newCurrentId;
-          this.currentTab = newCurrentTab;
-          this.setSliderCss();
-        }
-      }
-
-      setSliderCss() {
-        let width = 0;
-        let left = 0;
-
-        if (this.currentTab) {
-          width = this.currentTab.css("width");
-          left = this.currentTab.offset().left;
-        }
-
-        $(".nav-tab-slider").css("width", width);
-        $(".nav-tab-slider").css("left", left);
-      }
-    }
-
-    new NavigationPage();
+      images.forEach(img => imageObserver.observe(img));
+    });
   </script>
+
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
-</body>
-</html>
+</body></html>
