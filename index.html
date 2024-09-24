@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Abandoned Muse</title>
+  <link href="https://fonts.googleapis.com/css?family=Roboto|Josefin+Sans&display=swap" rel="stylesheet">
   <style>
     * {
       margin: 0;
@@ -148,7 +149,7 @@
       }
     }
 
-    @media screen and (min-width: 360px) {
+    @media only screen and (min-width: 360px) {
       .nav h1,
       .slider h1 {
         font-size: 8vw;
@@ -272,7 +273,6 @@
       -webkit-animation-delay: 2.1s;
     }
   </style>
-  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans&family=Roboto&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -313,10 +313,9 @@
     </section>
   </main>
   <canvas class="background"></canvas>
-
+  <!-- SGVsbG8hIE15IG5hbWUgaXMgU2FyYSBNYXphbC4gV2VsY29tZSB0byBteSBDb2RlUGVuIQ==-->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/particlesjs/2.2.3/particles.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-
   <script>
     window.onload = function () {
       Particles.init({
@@ -362,6 +361,7 @@
       onTabClick(event, element) {
         event.preventDefault();
         let scrollTop = $(element.attr("href")).offset().top - this.tabContainerHeight + 1;
+
         $("html, body").animate({
           scrollTop: scrollTop
         }, 600);
@@ -381,12 +381,15 @@
 
       checkHeaderPosition() {
         const headerHeight = 75;
+
         if ($(window).scrollTop() > headerHeight) {
           $(".nav-container").addClass("nav-container--scrolled");
         } else {
           $(".nav-container").removeClass("nav-container--scrolled");
         }
+
         let offset = $(".nav").offset().top + $(".nav").height() - this.tabContainerHeight - headerHeight;
+
         if ($(window).scrollTop() > this.lastScroll && $(window).scrollTop() > offset) {
           $(".nav-container").addClass("nav-container--move-up");
           $(".nav-container").removeClass("nav-container--top-first");
@@ -406,15 +409,18 @@
         let newCurrentId;
         let newCurrentTab;
         let self = this;
+
         $(".nav-tab").each(function () {
           let id = $(this).attr("href");
           let offsetTop = $(id).offset().top - self.tabContainerHeight;
           let offsetBottom = $(id).offset().top + $(id).height() - self.tabContainerHeight;
+
           if ($(window).scrollTop() > offsetTop && $(window).scrollTop() < offsetBottom) {
             newCurrentId = id;
             newCurrentTab = $(this);
           }
         });
+
         if (this.currentId != newCurrentId || this.currentId === null) {
           this.currentId = newCurrentId;
           this.currentTab = newCurrentTab;
@@ -425,18 +431,18 @@
       setSliderCss() {
         let width = 0;
         let left = 0;
+
         if (this.currentTab) {
           width = this.currentTab.css("width");
           left = this.currentTab.offset().left;
         }
+
         $(".nav-tab-slider").css("width", width);
         $(".nav-tab-slider").css("left", left);
       }
     }
 
-    $(document).ready(function () {
-      new NavigationPage();
-    });
+    new NavigationPage();
   </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
