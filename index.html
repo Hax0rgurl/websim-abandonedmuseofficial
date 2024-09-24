@@ -1,8 +1,9 @@
 <html>
 <head>
+  <base href=""/>
   <title>Abandoned Muse</title>
   <style>
-    /* Base styles */
+    /* Global styles */
     * {
       margin: 0;
       padding: 0;
@@ -11,17 +12,19 @@
 
     body {
       font-family: "Roboto", sans-serif;
+      background-color: #1e1f26;
+      color: #faebd7;
     }
 
+    /* Navigation and Slider */
     .nav,
     .slider {
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      height: 100vh;
+      min-height: 100vh;
       position: relative;
-      background-color: #1e1f26;
       text-align: center;
       padding: 0 2em;
     }
@@ -40,13 +43,14 @@
 
     .nav h1:hover,
     .slider h1:hover {
-      transform: translateY(-10px);
+      transform: translate3d(0, -10px, 22px);
       color: #ff0266;
     }
 
     .slider h2 {
       font-size: 2vw;
       letter-spacing: 0.3rem;
+      font-family: "Roboto", sans-serif;
       font-weight: 300;
       color: #faebd7;
       z-index: 4;
@@ -55,12 +59,13 @@
     h3.span {
       font-size: 2vw;
       letter-spacing: 0.7em;
+      font-family: "Roboto", sans-serif;
       font-weight: 300;
       color: #faebd7;
       z-index: 4;
     }
 
-    .loader span:hover {
+    span:hover {
       color: #ff0266;
       font-weight: 500;
       font-size: 2.2vw;
@@ -68,8 +73,10 @@
 
     a {
       text-decoration: none;
+      color: inherit;
     }
 
+    /* Navigation Container */
     .nav-container {
       display: flex;
       position: absolute;
@@ -92,6 +99,7 @@
       top: 0;
     }
 
+    /* Navigation Tabs */
     .nav-tab {
       flex: 1;
       display: flex;
@@ -117,33 +125,18 @@
       transition: left 0.3s ease;
     }
 
+    /* Background */
     .background {
       position: absolute;
-      width: 100%;
       height: 100vh;
       top: 0;
       left: 0;
+      right: 0;
       z-index: 0;
     }
 
     /* Media Queries */
-    @media (min-width: 800px) {
-      .nav h1,
-      .slider h1 {
-        font-size: 5vw;
-      }
-
-      .nav h2,
-      .slider h2 {
-        font-size: 3vw;
-      }
-
-      .nav-tab {
-        font-size: 3vw;
-      }
-    }
-
-    @media (min-width: 360px) and (max-width: 799px) {
+    @media (max-width: 800px) {
       .nav h1,
       .slider h1 {
         font-size: 8vw;
@@ -151,12 +144,12 @@
 
       .nav h2,
       .slider h2 {
-        font-size: 2vw;
+        font-size: 4vw;
         letter-spacing: 0.2vw;
       }
 
       .nav-tab {
-        font-size: 1.2vw;
+        font-size: 4vw;
       }
     }
 
@@ -174,22 +167,121 @@
       }
     }
 
-    .loader span {
-      display: inline-block;
+    .loader span:nth-child(n) {
+      animation-delay: calc(0.1s * var(--n));
     }
 
-    .loader span:nth-child(n) {
-      animation-delay: calc(0.1s * (var(--n) - 1));
+    /* Gallery */
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1em;
+    }
+
+    .gallery img {
+      width: 300px;
+      height: 200px;
+      object-fit: cover;
+      border: 2px solid #03dac6;
+      transition: transform 0.3s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Blog */
+    .blog-post {
+      max-width: 800px;
+      margin: 1em;
+      text-align: left;
+    }
+
+    .blog-post h3 {
+      font-size: 2em;
+      color: #03dac6;
+    }
+
+    .blog-post p {
+      font-size: 1em;
+      color: #faebd7;
+    }
+
+    /* Video Gallery */
+    .video-gallery {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2em;
+    }
+
+    .video-gallery iframe {
+      border: 2px solid #03dac6;
+    }
+
+    /* Form */
+    form {
+      display: flex;
+      flex-direction: column;
+      max-width: 500px;
+      width: 100%;
+      margin: 1em auto;
+      gap: 0.5em;
+    }
+
+    form label {
+      font-size: 1.2em;
+    }
+
+    form input,
+    form textarea {
+      padding: 0.5em;
+      font-size: 1em;
+      border: 1px solid #03dac6;
+      background-color: #1e1f26;
+      color: #faebd7;
+    }
+
+    form button {
+      padding: 0.7em;
+      font-size: 1.2em;
+      color: #1e1f26;
+      background-color: #03dac6;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    form button:hover {
+      background-color: #ff0266;
     }
   </style>
 </head>
-
 <body>
   <section class="nav">
     <h1>Abandoned Muse</h1>
     <h3 class="span loader">
-      <!-- Loader Text -->
-      <span style="--n:1">W</span><span style="--n:2">E</span><span style="--n:3">B</span><span style="--n:4">S</span><span style="--n:5">I</span><span style="--n:6">T</span><span style="--n:7">E</span><span style="--n:8">S</span><span style="--n:9">&nbsp;</span><span style="--n:10">o</span><span style="--n:11">f</span><span style="--n:12">&nbsp;</span><span style="--n:13">T</span><span style="--n:14">H</span><span style="--n:15">E</span><span style="--n:16">&nbsp;</span><span style="--n:17">M</span><span style="--n:18">U</span><span style="--n:19">S</span><span style="--n:20">E</span><span style="--n:21">S</span>
+      <span class="m" style="--n:1;">W</span>
+      <span class="m" style="--n:2;">E</span>
+      <span class="m" style="--n:3;">B</span>
+      <span class="m" style="--n:4;">S</span>
+      <span class="m" style="--n:5;">I</span>
+      <span class="m" style="--n:6;">T</span>
+      <span class="m" style="--n:7;">E</span>
+      <span class="m">&nbsp;</span>
+      <span class="m" style="--n:8;">O</span>
+      <span class="m" style="--n:9;">F</span>
+      <span class="m">&nbsp;</span>
+      <span class="m" style="--n:10;">T</span>
+      <span class="m" style="--n:11;">H</span>
+      <span class="m" style="--n:12;">E</span>
+      <span class="m">&nbsp;</span>
+      <span class="m" style="--n:13;">M</span>
+      <span class="m" style="--n:14;">U</span>
+      <span class="m" style="--n:15;">S</span>
+      <span class="m" style="--n:16;">E</span>
+      <span class="m" style="--n:17;">S</span>
     </h3>
     <div class="nav-container">
       <a class="nav-tab" href="#tab-about">ABOUT</a>
@@ -201,158 +293,211 @@
     </div>
   </section>
   <main class="main">
+    <!-- ABOUT Section -->
     <section class="slider" id="tab-about">
       <h1>ABOUT</h1>
-      <h2>Abandoned Muse</h2>
+      <h2>Welcome to Abandoned Muse</h2>
+      <p>
+        Abandoned Muse is a collective of artists and storytellers dedicated to exploring the forgotten corners of creativity. We delve into neglected ideas, rediscovering and reimagining them into new forms of artistic expression. Our mission is to shine a light on the unseen and unheard, giving voice to musings left behind.
+      </p>
     </section>
+    <!-- CONTACT Section -->
     <section class="slider" id="tab-contact">
       <h1>CONTACT</h1>
-      <h2>Contact form goes here</h2>
+      <h2>Get in Touch with Us</h2>
+      <form action="https://yourdomain.com/contact" method="post">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+      
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+      
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+      
+        <button type="submit">Send Message</button>
+      </form>
     </section>
+    <!-- GALLERY Section -->
     <section class="slider" id="tab-gallery">
       <h1>GALLERY</h1>
-      <h2>Photo gallery goes here</h2>
+      <h2>Our Collection of Works</h2>
+      <div class="gallery">
+        <img src="https://via.placeholder.com/300x200" alt="Abstract painting of a cityscape" width="300" height="200">
+        <img src="https://via.placeholder.com/300x200" alt="Black and white photograph of an old building" width="300" height="200">
+        <img src="https://via.placeholder.com/300x200" alt="Surreal illustration of a floating island" width="300" height="200">
+        <img src="https://via.placeholder.com/300x200" alt="Colorful mural depicting a dreamscape" width="300" height="200">
+        <img src="https://via.placeholder.com/300x200" alt="Digital art piece with vibrant fractals" width="300" height="200">
+      </div>
     </section>
+    <!-- BLOG Section -->
     <section class="slider" id="tab-blog">
       <h1>BLOG</h1>
-      <h2>Link to blog goes here</h2>
+      <h2>Latest Musings</h2>
+      <article class="blog-post">
+        <h3><a href="https://yourdomain.com/blog/rediscovering-forgotten-art">Rediscovering Forgotten Art</a></h3>
+        <p>
+          Join us as we explore lost art forms and bring them back to life in today's world. We delve into techniques and styles that have been overshadowed by modern trends, shedding light on their unique beauty and relevance.
+        </p>
+        <a href="https://yourdomain.com/blog/rediscovering-forgotten-art">Read more</a>
+      </article>
+      <article class="blog-post">
+        <h3><a href="https://yourdomain.com/blog/the-beauty-of-decay">The Beauty of Decay</a></h3>
+        <p>
+          An introspective look at the aesthetics of deterioration and its impact on modern art. Discover how decay can inspire new creations and evoke profound emotions.
+        </p>
+        <a href="https://yourdomain.com/blog/the-beauty-of-decay">Read more</a>
+      </article>
+      <article class="blog-post">
+        <h3><a href="https://yourdomain.com/blog/sounds-of-silence">Sounds of Silence</a></h3>
+        <p>
+          Exploring the power of silence in music and composition. We examine how pauses and minimalistic approaches can create a profound auditory experience.
+        </p>
+        <a href="https://yourdomain.com/blog/sounds-of-silence">Read more</a>
+      </article>
     </section>
+    <!-- VIDEOS Section -->
     <section class="slider" id="tab-video">
       <h1>VIDEOS</h1>
-      <h2>Videos go here</h2>
+      <h2>Watch Our Latest Creations</h2>
+      <div class="video-gallery">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Journey through Abandoned Spaces" frameborder="0" allowfullscreen></iframe>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/5NV6Rdv1a3I" title="The Muse Awakens" frameborder="0" allowfullscreen></iframe>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/3tmd-ClpJxA" title="Forgotten Melodies" frameborder="0" allowfullscreen></iframe>
+      </div>
     </section>
   </main>
   <canvas class="background"></canvas>
-
-  <!-- Scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/particlesjs/2.2.3/particles.min.js"></script>
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // Initialize Particles.js
+    document.addEventListener("DOMContentLoaded", function() {
+      // Initialize particles.js
       Particles.init({
-        selector: '.background',
-        color: ['#03dac6', '#ff0266', '#000000'],
+        selector: ".background",
+        maxParticles: 100,
+        color: ["#03dac6", "#ff0266", "#faebd7"],
         connectParticles: true,
-        responsive: [{
-          breakpoint: 768,
-          options: {
-            color: ['#faebd7', '#03dac6', '#ff0266'],
-            maxParticles: 43,
-            connectParticles: false
-          }
-        }]
+        responsive: [
+          {
+            breakpoint: 768,
+            options: {
+              maxParticles: 50,
+              connectParticles: false,
+            },
+          },
+        ],
       });
 
-      // Initialize Navigation
+      class NavigationPage {
+        constructor() {
+          this.currentId = null;
+          this.currentTab = null;
+          this.tabContainerHeight = 75;
+          this.lastScroll = 0;
+
+          this.navTabs = document.querySelectorAll(".nav-tab");
+          this.navContainer = document.querySelector(".nav-container");
+          this.nav = document.querySelector(".nav");
+          this.navTabSlider = document.querySelector(".nav-tab-slider");
+          this.init();
+        }
+
+        init() {
+          this.navTabs.forEach((tab) => {
+            tab.addEventListener("click", (event) => this.onTabClick(event, tab));
+          });
+
+          window.addEventListener("scroll", () => this.onScroll());
+          window.addEventListener("resize", () => this.onResize());
+        }
+
+        onTabClick(event, element) {
+          event.preventDefault();
+          const targetId = element.getAttribute("href");
+          const targetPosition =
+            document.querySelector(targetId).offsetTop - this.tabContainerHeight + 1;
+          window.scrollTo({
+            top: targetPosition,
+            behavior: "smooth",
+          });
+        }
+
+        onScroll() {
+          this.checkHeaderPosition();
+          this.findCurrentTabSelector();
+          this.lastScroll = window.pageYOffset;
+        }
+
+        onResize() {
+          if (this.currentId) {
+            this.setSliderCss();
+          }
+        }
+
+        checkHeaderPosition() {
+          const headerHeight = 75;
+          if (window.pageYOffset > headerHeight) {
+            this.navContainer.classList.add("nav-container--scrolled");
+          } else {
+            this.navContainer.classList.remove("nav-container--scrolled");
+          }
+
+          const offset =
+            this.nav.offsetTop + this.nav.offsetHeight - this.tabContainerHeight - headerHeight;
+
+          if (window.pageYOffset > this.lastScroll && window.pageYOffset > offset) {
+            this.navContainer.classList.add("nav-container--move-up");
+            this.navContainer.classList.remove("nav-container--top-first");
+            this.navContainer.classList.add("nav-container--top-second");
+          } else if (window.pageYOffset < this.lastScroll && window.pageYOffset > offset) {
+            this.navContainer.classList.remove("nav-container--move-up");
+            this.navContainer.classList.remove("nav-container--top-second");
+            this.navContainer.classList.add("nav-container--top-first");
+          } else {
+            this.navContainer.classList.remove("nav-container--move-up");
+            this.navContainer.classList.remove("nav-container--top-first");
+            this.navContainer.classList.remove("nav-container--top-second");
+          }
+        }
+
+        findCurrentTabSelector() {
+          let newCurrentId = null;
+          let newCurrentTab = null;
+
+          this.navTabs.forEach((tab) => {
+            const id = tab.getAttribute("href");
+            const section = document.querySelector(id);
+            const offsetTop = section.offsetTop - this.tabContainerHeight;
+            const offsetBottom = section.offsetTop + section.offsetHeight - this.tabContainerHeight;
+
+            if (
+              window.pageYOffset > offsetTop &&
+              window.pageYOffset < offsetBottom
+            ) {
+              newCurrentId = id;
+              newCurrentTab = tab;
+            }
+          });
+
+          if (this.currentId !== newCurrentId || this.currentId === null) {
+            this.currentId = newCurrentId;
+            this.currentTab = newCurrentTab;
+            this.setSliderCss();
+          }
+        }
+
+        setSliderCss() {
+          if (this.currentTab) {
+            const width = this.currentTab.offsetWidth;
+            const left = this.currentTab.offsetLeft;
+            this.navTabSlider.style.width = `${width}px`;
+            this.navTabSlider.style.left = `${left}px`;
+          }
+        }
+      }
+
       new NavigationPage();
     });
-
-    class NavigationPage {
-      constructor() {
-        this.currentId = null;
-        this.currentTab = null;
-        this.tabContainerHeight = 70;
-        this.lastScroll = 0;
-        this.init();
-      }
-
-      init() {
-        this.cacheSelectors();
-        this.bindEvents();
-        this.checkHeaderPosition();
-        this.findCurrentTabSelector();
-      }
-
-      cacheSelectors() {
-        this.$window = $(window);
-        this.$navTabs = $('.nav-tab');
-        this.$navContainer = $('.nav-container');
-        this.$nav = $('.nav');
-        this.$navTabSlider = $('.nav-tab-slider');
-      }
-
-      bindEvents() {
-        const self = this;
-        this.$navTabs.on('click', function (event) {
-          self.onTabClick(event, $(this));
-        });
-
-        this.$window.on('scroll', () => this.onScroll());
-        this.$window.on('resize', () => this.onResize());
-      }
-
-      onTabClick(event, element) {
-        event.preventDefault();
-        let scrollTop = $(element.attr('href')).offset().top - this.tabContainerHeight + 1;
-        $('html, body').animate({ scrollTop: scrollTop }, 600);
-      }
-
-      onScroll() {
-        this.checkHeaderPosition();
-        this.findCurrentTabSelector();
-        this.lastScroll = this.$window.scrollTop();
-      }
-
-      onResize() {
-        if (this.currentId) {
-          this.setSliderCss();
-        }
-      }
-
-      checkHeaderPosition() {
-        const headerHeight = 75;
-        if (this.$window.scrollTop() > headerHeight) {
-          this.$navContainer.addClass('nav-container--scrolled');
-        } else {
-          this.$navContainer.removeClass('nav-container--scrolled');
-        }
-
-        let offset = this.$nav.offset().top + this.$nav.height() - this.tabContainerHeight - headerHeight;
-
-        if (this.$window.scrollTop() > this.lastScroll && this.$window.scrollTop() > offset) {
-          this.$navContainer.addClass('nav-container--move-up');
-          this.$navContainer.removeClass('nav-container--top-first');
-          this.$navContainer.addClass('nav-container--top-second');
-        } else if (this.$window.scrollTop() < this.lastScroll && this.$window.scrollTop() > offset) {
-          this.$navContainer.removeClass('nav-container--move-up nav-container--top-second');
-          this.$navContainer.addClass('nav-container--top-first');
-        } else {
-          this.$navContainer.removeClass('nav-container--move-up nav-container--top-first nav-container--top-second');
-        }
-      }
-
-      findCurrentTabSelector() {
-        let newCurrentId;
-        let newCurrentTab;
-        const self = this;
-
-        this.$navTabs.each(function () {
-          let id = $(this).attr('href');
-          let offsetTop = $(id).offset().top - self.tabContainerHeight;
-          let offsetBottom = $(id).offset().top + $(id).height() - self.tabContainerHeight;
-
-          if (self.$window.scrollTop() > offsetTop && self.$window.scrollTop() < offsetBottom) {
-            newCurrentId = id;
-            newCurrentTab = $(this);
-          }
-        });
-
-        if (this.currentId !== newCurrentId || this.currentId === null) {
-          this.currentId = newCurrentId;
-          this.currentTab = newCurrentTab;
-          this.setSliderCss();
-        }
-      }
-
-      setSliderCss() {
-        if (this.currentTab) {
-          let width = this.currentTab.css('width');
-          let left = this.currentTab.offset().left;
-          this.$navTabSlider.css({ width: width, left: left });
-        }
-      }
-    }
   </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
