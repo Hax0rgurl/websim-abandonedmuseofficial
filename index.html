@@ -7,6 +7,8 @@
 
 body {
   font-family: "Roboto", sans-serif;
+  color: #faebd7;
+  background-color: #1e1f26;
 }
 
 .nav,
@@ -65,6 +67,7 @@ span:hover {
 
 a {
   text-decoration: none;
+  color: #ffcc00;
 }
 
 .nav-container {
@@ -119,49 +122,6 @@ a {
 
 .background {
   position: absolute;
-  height: 90vh;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: auto;
-}
-
-@media (min-width: 800px) {
-  .nav h1,
-  .slider h1 {
-    font-size: 5vw;
-  }
-
-  .nav h2,
-  .slider h2 {
-    font-size: 3vw;
-  }
-
-  .nav-tab {
-    font-size: 3vw;
-  }
-}
-
-@media screen and (min-width: 360px) {
-  .nav h1,
-  .slider h1 {
-    font-size: 8vw;
-  }
-
-  .nav h2,
-  .slider h2 {
-    font-size: 2vw;
-    letter-spacing: 0.2vw;
-  }
-
-  .nav-tab {
-    font-size: 1.2vw;
-  }
-}
-
-.background {
-  position: absolute;
   height: 100vh;
   top: 0;
   bottom: 0;
@@ -186,85 +146,144 @@ a {
 .loader span:nth-child(2) {
   -webkit-animation-delay: 0.1s;
 }
-
 .loader span:nth-child(3) {
   -webkit-animation-delay: 0.2s;
 }
-
 .loader span:nth-child(4) {
   -webkit-animation-delay: 0.3s;
 }
-
 .loader span:nth-child(5) {
   -webkit-animation-delay: 0.4s;
 }
-
 .loader span:nth-child(6) {
   -webkit-animation-delay: 0.5s;
 }
-
 .loader span:nth-child(7) {
   -webkit-animation-delay: 0.6s;
 }
-
 .loader span:nth-child(8) {
   -webkit-animation-delay: 0.7s;
 }
-
 .loader span:nth-child(9) {
   -webkit-animation-delay: 0.8s;
 }
-
 .loader span:nth-child(10) {
   -webkit-animation-delay: 0.9s;
 }
-
 .loader span:nth-child(11) {
   -webkit-animation-delay: 1s;
 }
-
 .loader span:nth-child(12) {
   -webkit-animation-delay: 1.1s;
 }
-
 .loader span:nth-child(13) {
   -webkit-animation-delay: 1.2s;
 }
-
 .loader span:nth-child(14) {
   -webkit-animation-delay: 1.3s;
 }
-
 .loader span:nth-child(15) {
   -webkit-animation-delay: 1.4s;
 }
-
 .loader span:nth-child(16) {
   -webkit-animation-delay: 1.5s;
 }
-
 .loader span:nth-child(17) {
   -webkit-animation-delay: 1.6s;
 }
-
 .loader span:nth-child(18) {
   -webkit-animation-delay: 1.7s;
 }
-
 .loader span:nth-child(19) {
   -webkit-animation-delay: 1.8s;
 }
-
 .loader span:nth-child(20) {
   -webkit-animation-delay: 1.9s;
 }
-
 .loader span:nth-child(21) {
   -webkit-animation-delay: 2s;
 }
-
 .loader span:nth-child(22) {
   -webkit-animation-delay: 2.1s;
+}
+
+.slider-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.gallery-item {
+  width: 100%;
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 10px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 500px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  margin-bottom: 15px;
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+  background-color: rgba(250, 235, 215, 0.1);
+  color: #faebd7;
+}
+
+.contact-form button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  background-color: #03dac6;
+  color: #1e1f26;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.contact-form button:hover {
+  background-color: #ff0266;
+}
+
+.blog-post {
+  text-align: left;
+  margin-bottom: 30px;
+}
+
+.blog-post h3 {
+  color: #03dac6;
+  margin-bottom: 10px;
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+}
+
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
 }
 </style></head>
 
@@ -286,23 +305,68 @@ a {
   <main class="main">
     <section class="slider" id="tab-about">
       <h1>ABOUT</h1>
-      <h2>Abandoned Muse</h2>
+      <div class="slider-content">
+        <h2>Abandoned Muse</h2>
+        <p>Welcome to Abandoned Muse, a portal into the forgotten realms of creativity and inspiration. Here, we explore the beauty and mystery of abandoned places, lost art, and neglected ideas. Our mission is to revive these dormant muses and breathe new life into the abandoned corners of imagination.</p>
+        <p>Through photography, writing, and multimedia art, we aim to inspire others to find beauty in the overlooked and potential in the discarded. Join us on this journey of rediscovery and reinvention.</p>
+      </div>
     </section>
     <section class="slider" id="tab-contact">
       <h1>CONTACT</h1>
-      <h2>contact form goes here</h2>
+      <div class="slider-content">
+        <h2>Get in Touch</h2>
+        <form class="contact-form">
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Your Email" required>
+          <textarea placeholder="Your Message" rows="5" required></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
     </section>
     <section class="slider" id="tab-gallery">
       <h1>GALLERY</h1>
-      <h2>photo gallery goes here</h2>
+      <div class="slider-content">
+        <h2>Abandoned Beauty</h2>
+        <div class="gallery-grid">
+          <div class="gallery-item" style="background-image: url('https://source.unsplash.com/random/400x400?abandoned')"></div>
+          <div class="gallery-item" style="background-image: url('https://source.unsplash.com/random/400x400?ruins')"></div>
+          <div class="gallery-item" style="background-image: url('https://source.unsplash.com/random/400x400?decay')"></div>
+          <div class="gallery-item" style="background-image: url('https://source.unsplash.com/random/400x400?forgotten')"></div>
+          <div class="gallery-item" style="background-image: url('https://source.unsplash.com/random/400x400?lost')"></div>
+          <div class="gallery-item" style="background-image: url('https://source.unsplash.com/random/400x400?neglected')"></div>
+        </div>
+      </div>
     </section>
     <section class="slider" id="tab-blog">
       <h1>BLOG</h1>
-      <h2>link to blog goes here</h2>
+      <div class="slider-content">
+        <h2>Latest Posts</h2>
+        <div class="blog-post">
+          <h3>The Beauty of Decay: Finding Art in Abandonment</h3>
+          <p>In this post, we explore how abandoned places can serve as a canvas for new forms of artistic expression...</p>
+          <a href="#">Read More</a>
+        </div>
+        <div class="blog-post">
+          <h3>Forgotten Melodies: The Lost Music of Abandoned Places</h3>
+          <p>Discover the haunting sounds and musical inspiration found in deserted concert halls and abandoned instruments...</p>
+          <a href="#">Read More</a>
+        </div>
+        <div class="blog-post">
+          <h3>Reclaiming the Muse: Stories of Creative Rebirth</h3>
+          <p>We share inspiring tales of artists who found their muse in unexpected places, breathing new life into abandoned ideas...</p>
+          <a href="#">Read More</a>
+        </div>
+      </div>
     </section>
     <section class="slider" id="tab-video">
       <h1>VIDEOS</h1>
-      <h2>videos go here</h2>
+      <div class="slider-content">
+        <h2>Abandoned Muse in Motion</h2>
+        <div class="video-container">
+          <iframe width="560" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+        <p>Experience the haunting beauty of abandoned places through our curated video content. Join us on virtual explorations of forgotten spaces and witness the rebirth of creativity in unexpected places.</p>
+      </div>
     </section>
   </main>
   <canvas class="background"></canvas>
