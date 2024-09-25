@@ -1,8 +1,8 @@
 <html>
 <head>
   <base href=""/>
-  <link href="https://fonts.googleapis.com/css2?family=Monoton&family=VT323&display=swap" rel="stylesheet">
   <title>Abandoned Muse</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono&family=Orbitron:wght@700&family=Press+Start+2P&display=swap" rel="stylesheet">
   <style>
     /* Global styles */
     * {
@@ -12,7 +12,7 @@
     }
 
     body {
-      font-family: 'VT323', monospace;
+      font-family: 'Space Mono', monospace;
       background-color: #1e1f26;
       color: #faebd7;
     }
@@ -32,7 +32,7 @@
 
     .nav h1,
     .slider h1 {
-      font-family: 'Monoton', cursive;
+      font-family: 'Orbitron', sans-serif;
       font-size: 5vw;
       margin: 0;
       padding-bottom: 0.5rem;
@@ -48,10 +48,12 @@
       color: #ff0266;
     }
 
-    .slider h2 {
+    .slider h2,
+    .nav h2,
+    .nav-tab {
+      font-family: 'Press Start 2P', cursive;
       font-size: 2vw;
       letter-spacing: 0.3rem;
-      font-family: "Roboto", sans-serif;
       font-weight: 300;
       color: #faebd7;
       z-index: 4;
@@ -60,7 +62,7 @@
     h3.span {
       font-size: 2vw;
       letter-spacing: 0.7em;
-      font-family: "Roboto", sans-serif;
+      font-family: 'Roboto', sans-serif;
       font-weight: 300;
       color: #faebd7;
       z-index: 4;
@@ -334,10 +336,8 @@
     /* Glitch Effect */
     .glitch {
       position: relative;
-      font-family: 'Monoton', cursive;
-      font-size: 5vw;
       color: #03dac6;
-      animation: glitch 1s linear infinite;
+      font-size: 5vw;
     }
 
     .glitch::before,
@@ -345,67 +345,79 @@
       content: attr(data-text);
       position: absolute;
       left: 0;
+      width: 100%;
+      background: transparent;
+      overflow: hidden;
+      color: #ff0266;
+      clip: rect(0, 900px, 0, 0);
     }
 
     .glitch::before {
-      animation: glitchTop 1s linear infinite;
-      clip: rect(2px, 9999px, 44px, 0);
-      color: #ff0266;
+      animation: glitchTop 2s infinite linear alternate-reverse;
     }
 
     .glitch::after {
-      animation: glitchBottom 1.5s linear infinite;
-      clip: rect(85px, 9999px, 140px, 0);
-      color: #faebd7;
-    }
-
-    @keyframes glitch {
-      0% {
-        transform: translate(0);
-      }
-      20% {
-        transform: translate(-2px, 2px);
-      }
-      40% {
-        transform: translate(-2px, -2px);
-      }
-      60% {
-        transform: translate(2px, 2px);
-      }
-      80% {
-        transform: translate(2px, -2px);
-      }
-      100% {
-        transform: translate(0);
-      }
+      animation: glitchBottom 3s infinite linear alternate-reverse;
     }
 
     @keyframes glitchTop {
       0% {
-        clip: rect(42px, 9999px, 44px, 0);
+        clip: rect(0, 9999px, 0, 0);
         transform: translate(0);
       }
+      10% {
+        clip: rect(10px, 9999px, 85px, 0);
+        transform: translate(-2px, -2px);
+      }
+      20% {
+        clip: rect(85px, 9999px, 140px, 0);
+        transform: translate(2px, -2px);
+      }
+      30% {
+        clip: rect(140px, 9999px, 210px, 0);
+        transform: translate(-2px, 2px);
+      }
+      40% {
+        clip: rect(210px, 9999px, 250px, 0);
+        transform: translate(2px, 2px);
+      }
       50% {
-        clip: rect(10px, 9999px, 44px, 0);
-        transform: translate(-5px, -5px);
+        clip: rect(250px, 9999px, 300px, 0);
+        transform: translate(0);
       }
       100% {
-        clip: rect(42px, 9999px, 44px, 0);
+        clip: rect(0, 9999px, 0, 0);
         transform: translate(0);
       }
     }
 
     @keyframes glitchBottom {
       0% {
-        clip: rect(85px, 9999px, 140px, 0);
+        clip: rect(0, 9999px, 0, 0);
         transform: translate(0);
       }
+      10% {
+        clip: rect(300px, 9999px, 350px, 0);
+        transform: translate(2px, 2px);
+      }
+      20% {
+        clip: rect(350px, 9999px, 400px, 0);
+        transform: translate(-2px, 2px);
+      }
+      30% {
+        clip: rect(400px, 9999px, 450px, 0);
+        transform: translate(2px, -2px);
+      }
+      40% {
+        clip: rect(450px, 9999px, 500px, 0);
+        transform: translate(-2px, -2px);
+      }
       50% {
-        clip: rect(85px, 9999px, 120px, 0);
-        transform: translate(5px, 5px);
+        clip: rect(500px, 9999px, 550px, 0);
+        transform: translate(0);
       }
       100% {
-        clip: rect(85px, 9999px, 140px, 0);
+        clip: rect(0, 9999px, 0, 0);
         transform: translate(0);
       }
     }
