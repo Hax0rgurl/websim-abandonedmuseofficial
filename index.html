@@ -1,4 +1,6 @@
-<html><head><base href=""/>
+<html>
+<head>
+  <base href=""/>
   <title>Abandoned Muse</title>
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono&family=Orbitron:wght@700&family=Press+Start+2P&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://use.typekit.net/qey0tbg.css">
@@ -30,9 +32,19 @@
       padding: 0 2em;
     }
 
-    .nav h1,
+    .nav h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 5vw;
+      margin: 0;
+      padding-bottom: 0.5rem;
+      letter-spacing: 0.5rem;
+      color: #03dac6;
+      transition: all 0.3s ease;
+      z-index: 3;
+    }
+
     .slider h1 {
-      font-family: "disalina", sans-serif;
+      font-family: 'disalina', sans-serif;
       font-weight: 700;
       font-style: normal;
       font-size: 5vw;
@@ -336,35 +348,86 @@
     }
 
     /* Glitch Effect */
-    @keyframes glitch {
+    .glitch {
+      position: relative;
+      color: #03dac6;
+      font-size: 5vw;
+      overflow: hidden;
+      font-family: 'disalina', sans-serif;
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      width: 100%;
+      background: transparent;
+    }
+
+    .glitch::before {
+      animation: glitchTop 3s infinite ease-in-out;
+      color: #ff0266;
+      clip: rect(0, 9999px, 0, 0);
+    }
+
+    .glitch::after {
+      animation: glitchBottom 2s infinite ease-in-out;
+      color: #03dac6;
+      clip: rect(0, 9999px, 0, 0);
+    }
+
+    /* Updated Glitch Animations */
+    @keyframes glitchTop {
       0% {
-        text-shadow: 2px 0 red, -2px 0 cyan;
-        transform: translate(0);
+        clip: rect(10px, 9999px, 15px, 0);
+        transform: translate(-3px, -3px);
       }
       20% {
-        text-shadow: -2px 0 red, 2px 0 cyan;
-        transform: translate(-2px, 2px);
+        clip: rect(15px, 9999px, 20px, 0);
+        transform: translate(3px, -3px);
       }
       40% {
-        text-shadow: -2px 0 red, -2px 0 cyan;
-        transform: translate(-2px, -2px);
+        clip: rect(20px, 9999px, 25px, 0);
+        transform: translate(-3px, 3px);
       }
       60% {
-        text-shadow: 2px 0 red, 2px 0 cyan;
-        transform: translate(2px, 2px);
+        clip: rect(25px, 9999px, 30px, 0);
+        transform: translate(3px, 3px);
       }
       80% {
-        text-shadow: 2px 0 red, -2px 0 cyan;
-        transform: translate(2px, -2px);
+        clip: rect(30px, 9999px, 35px, 0);
+        transform: translate(-1px, -1px);
       }
       100% {
-        text-shadow: 0 0 red, 0 0 cyan;
-        transform: translate(0);
+        clip: rect(35px, 9999px, 40px, 0);
+        transform: translate(1px, -1px);
       }
     }
 
-    .glitch-effect {
-      animation: glitch 0.5s;
+    @keyframes glitchBottom {
+      0% {
+        clip: rect(40px, 9999px, 45px, 0);
+        transform: translate(3px, 3px);
+      }
+      25% {
+        clip: rect(45px, 9999px, 50px, 0);
+        transform: translate(-3px, 3px);
+      }
+      50% {
+        clip: rect(50px, 9999px, 55px, 0);
+        transform: translate(3px, -3px);
+      }
+      75% {
+        clip: rect(55px, 9999px, 60px, 0);
+        transform: translate(-3px, -3px);
+      }
+      100% {
+        clip: rect(60px, 9999px, 65px, 0);
+        transform: translate(1px, 1px);
+      }
     }
 
     /* CRT Effect Styles */
@@ -730,20 +793,6 @@
       }
 
       new NavigationPage();
-
-      // Select all elements with the class 'glitch'
-      document.querySelectorAll('.glitch').forEach(function(element) {
-        // Add a click event listener to each element
-        element.addEventListener('click', function() {
-          // Add the 'glitch-effect' class to trigger the animation
-          element.classList.add('glitch-effect');
-
-          // Remove the 'glitch-effect' class after the animation completes (0.5 seconds)
-          setTimeout(function() {
-            element.classList.remove('glitch-effect');
-          }, 500);
-        });
-      });
     });
   </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
