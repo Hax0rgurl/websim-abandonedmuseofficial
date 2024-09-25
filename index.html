@@ -1,8 +1,8 @@
 <html>
 <head>
   <base href=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Monoton&family=VT323&display=swap" rel="stylesheet">
   <title>Abandoned Muse</title>
-  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Press+Start+2P&display=swap" rel="stylesheet">
   <style>
     /* Global styles */
     * {
@@ -12,7 +12,7 @@
     }
 
     body {
-      font-family: 'Bungee', 'Press Start 2P', sans-serif;
+      font-family: 'VT323', monospace;
       background-color: #1e1f26;
       color: #faebd7;
     }
@@ -32,7 +32,7 @@
 
     .nav h1,
     .slider h1 {
-      font-family: 'Bungee', 'Press Start 2P', sans-serif;
+      font-family: 'Monoton', cursive;
       font-size: 5vw;
       margin: 0;
       padding-bottom: 0.5rem;
@@ -51,7 +51,7 @@
     .slider h2 {
       font-size: 2vw;
       letter-spacing: 0.3rem;
-      font-family: 'Bungee', 'Press Start 2P', sans-serif;
+      font-family: "Roboto", sans-serif;
       font-weight: 300;
       color: #faebd7;
       z-index: 4;
@@ -60,7 +60,7 @@
     h3.span {
       font-size: 2vw;
       letter-spacing: 0.7em;
-      font-family: 'Bungee', 'Press Start 2P', sans-serif;
+      font-family: "Roboto", sans-serif;
       font-weight: 300;
       color: #faebd7;
       z-index: 4;
@@ -75,69 +75,6 @@
     a {
       text-decoration: none;
       color: inherit;
-    }
-
-    /* Glitch Effect */
-    .glitch {
-      position: relative;
-      color: #03dac6;
-      font-family: 'Bungee', 'Press Start 2P', sans-serif;
-      font-size: 5vw;
-      margin: 0;
-      padding-bottom: 0.5rem;
-      letter-spacing: 0.5rem;
-      z-index: 1;
-      animation: glitch 1s infinite;
-      overflow: hidden;
-    }
-
-    .glitch::before,
-    .glitch::after {
-      content: attr(data-text);
-      position: absolute;
-      left: 0;
-      right: 0;
-    }
-
-    .glitch::before {
-      left: 2px;
-      text-shadow: -2px 0 #ff0266;
-      clip: rect(44px, 450px, 56px, 0);
-      animation: glitch 2s infinite linear alternate-reverse;
-    }
-
-    .glitch::after {
-      left: -2px;
-      text-shadow: -2px 0 #03dac6;
-      clip: rect(85px, 550px, 140px, 0);
-      animation: glitch 3s infinite linear alternate-reverse;
-    }
-
-    @keyframes glitch {
-      0% {
-        clip: rect(42px, 9999px, 44px, 0);
-        transform: translate(0);
-      }
-      20% {
-        clip: rect(10px, 9999px, 50px, 0);
-        transform: translate(-5px, -2px);
-      }
-      40% {
-        clip: rect(85px, 9999px, 140px, 0);
-        transform: translate(-5px, 0);
-      }
-      60% {
-        clip: rect(50px, 9999px, 60px, 0);
-        transform: translate(0, 5px);
-      }
-      80% {
-        clip: rect(85px, 9999px, 90px, 0);
-        transform: translate(5px, 0);
-      }
-      100% {
-        clip: rect(60px, 9999px, 65px, 0);
-        transform: translate(0);
-      }
     }
 
     /* Navigation Container */
@@ -393,6 +330,85 @@
       border: none;
       margin: 0 auto;
     }
+
+    /* Glitch Effect */
+    .glitch {
+      position: relative;
+      font-family: 'Monoton', cursive;
+      font-size: 5vw;
+      color: #03dac6;
+      animation: glitch 1s linear infinite;
+    }
+
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+    }
+
+    .glitch::before {
+      animation: glitchTop 1s linear infinite;
+      clip: rect(2px, 9999px, 44px, 0);
+      color: #ff0266;
+    }
+
+    .glitch::after {
+      animation: glitchBottom 1.5s linear infinite;
+      clip: rect(85px, 9999px, 140px, 0);
+      color: #faebd7;
+    }
+
+    @keyframes glitch {
+      0% {
+        transform: translate(0);
+      }
+      20% {
+        transform: translate(-2px, 2px);
+      }
+      40% {
+        transform: translate(-2px, -2px);
+      }
+      60% {
+        transform: translate(2px, 2px);
+      }
+      80% {
+        transform: translate(2px, -2px);
+      }
+      100% {
+        transform: translate(0);
+      }
+    }
+
+    @keyframes glitchTop {
+      0% {
+        clip: rect(42px, 9999px, 44px, 0);
+        transform: translate(0);
+      }
+      50% {
+        clip: rect(10px, 9999px, 44px, 0);
+        transform: translate(-5px, -5px);
+      }
+      100% {
+        clip: rect(42px, 9999px, 44px, 0);
+        transform: translate(0);
+      }
+    }
+
+    @keyframes glitchBottom {
+      0% {
+        clip: rect(85px, 9999px, 140px, 0);
+        transform: translate(0);
+      }
+      50% {
+        clip: rect(85px, 9999px, 120px, 0);
+        transform: translate(5px, 5px);
+      }
+      100% {
+        clip: rect(85px, 9999px, 140px, 0);
+        transform: translate(0);
+      }
+    }
   </style>
 </head>
 <body>
@@ -435,7 +451,7 @@
     <!-- ABOUT Section -->
     <section class="slider" id="tab-about">
       <h1 class="glitch" data-text="ABOUT">ABOUT</h1>
-      <h2 class="glitch" data-text="Welcome to Abandoned Muse">Welcome to Abandoned Muse</h2>
+      <h2>Welcome to Abandoned Muse</h2>
       <p>
         Abandoned Muse is a collective of artists and storytellers dedicated to exploring the forgotten corners of creativity. We delve into neglected ideas, rediscovering and reimagining them into new forms of artistic expression. Our mission is to shine a light on the unseen and unheard, giving voice to musings left behind.
       </p>
@@ -449,7 +465,7 @@
     <!-- CONTACT Section -->
     <section class="slider" id="tab-contact">
       <h1 class="glitch" data-text="CONTACT">CONTACT</h1>
-      <h2 class="glitch" data-text="Get in Touch with Us">Get in Touch with Us</h2>
+      <h2>Get in Touch with Us</h2>
       <form action="https://yourdomain.com/contact" method="post">
         <label for="name">Name:</label>
         <input type="text" id="name" name="name" required>
@@ -466,7 +482,7 @@
     <!-- GALLERY Section -->
     <section class="slider" id="tab-gallery">
       <h1 class="glitch" data-text="GALLERY">GALLERY</h1>
-      <h2 class="glitch" data-text="Our Collection of Works">Our Collection of Works</h2>
+      <h2>Our Collection of Works</h2>
       <div class="gallery">
         <img src="https://via.placeholder.com/300x200" alt="Abstract painting of a cityscape" width="300" height="200">
         <img src="https://via.placeholder.com/300x200" alt="Black and white photograph of an old building" width="300" height="200">
@@ -478,7 +494,7 @@
     <!-- BLOG Section -->
     <section class="slider" id="tab-blog">
       <h1 class="glitch" data-text="BLOG">BLOG</h1>
-      <h2 class="glitch" data-text="Latest Musings">Latest Musings</h2>
+      <h2>Latest Musings</h2>
       <article class="blog-post">
         <h3><a href="https://yourdomain.com/blog/rediscovering-forgotten-art">Rediscovering Forgotten Art</a></h3>
         <p>
@@ -504,7 +520,7 @@
     <!-- VIDEOS Section -->
     <section class="slider" id="tab-video">
       <h1 class="glitch" data-text="VIDEOS">VIDEOS</h1>
-      <h2 class="glitch" data-text="Watch Our Latest Creations">Watch Our Latest Creations</h2>
+      <h2>Watch Our Latest Creations</h2>
       <div class="video-gallery">
         <iframe width="560" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Journey through Abandoned Spaces" frameborder="0" allowfullscreen></iframe>
         <iframe width="560" height="315" src="https://www.youtube.com/embed/5NV6Rdv1a3I" title="The Muse Awakens" frameborder="0" allowfullscreen></iframe>
@@ -514,7 +530,7 @@
     <!-- BOOKS Section -->
     <section class="slider" id="tab-books">
       <h1 class="glitch" data-text="BOOKS">BOOKS</h1>
-      <h2 class="glitch" data-text="Explore My Writings">Explore My Writings</h2>
+      <h2>Explore My Writings</h2>
       <div class="books-gallery">
         <!-- Book Item -->
         <article class="book-item">
@@ -529,7 +545,7 @@
     <!-- MUSIC Section -->
     <section class="slider" id="tab-music">
       <h1 class="glitch" data-text="MUSIC">MUSIC</h1>
-      <h2 class="glitch" data-text="Listen to My Music">Listen to My Music</h2>
+      <h2>Listen to My Music</h2>
       <div class="music-embeds">
         <!-- Spotify Embed -->
         <iframe src="https://open.spotify.com/embed/artist/your-spotify-artist-id" width="300" height="380" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe>
