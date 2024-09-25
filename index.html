@@ -32,19 +32,9 @@
       padding: 0 2em;
     }
 
-    .nav h1 {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 5vw;
-      margin: 0;
-      padding-bottom: 0.5rem;
-      letter-spacing: 0.5rem;
-      color: #03dac6;
-      transition: all 0.3s ease;
-      z-index: 3;
-    }
-
+    .nav h1,
     .slider h1 {
-      font-family: 'disalina', sans-serif;
+      font-family: "disalina", sans-serif;
       font-weight: 700;
       font-style: normal;
       font-size: 5vw;
@@ -347,86 +337,100 @@
       margin: 0 auto;
     }
 
-    /* Glitch Effect */
-    .glitch {
+    /* Glitch Effect CSS */
+    .glitch-item {
       position: relative;
-      color: #03dac6;
-      font-size: 5vw;
+      display: inline-block;
       overflow: hidden;
-      font-family: 'disalina', sans-serif;
-      font-weight: 700;
-      font-style: normal;
     }
 
-    .glitch::before,
-    .glitch::after {
+    .glitch-item .glitch-content {
+      position: relative;
+      color: inherit;
+    }
+
+    .glitch-item .glitch-content::before,
+    .glitch-item .glitch-content::after {
       content: attr(data-text);
       position: absolute;
       left: 0;
+      top: 0;
       width: 100%;
-      background: transparent;
     }
 
-    .glitch::before {
-      animation: glitchTop 3s infinite ease-in-out;
-      color: #ff0266;
-      clip: rect(0, 9999px, 0, 0);
+    .glitch-item .glitch-content::before {
+      color: red;
+      z-index: -2;
+      animation: glitchTop 1s infinite ease-in-out alternate-reverse;
     }
 
-    .glitch::after {
-      animation: glitchBottom 2s infinite ease-in-out;
-      color: #03dac6;
-      clip: rect(0, 9999px, 0, 0);
+    .glitch-item .glitch-content::after {
+      color: blue;
+      z-index: -1;
+      animation: glitchBottom 1s infinite ease-in-out alternate-reverse;
     }
 
-    /* Updated Glitch Animations */
+    .glitch-item.is-glitching .glitch-content::before,
+    .glitch-item.is-glitching .glitch-content::after {
+      animation-play-state: running;
+    }
+
+    .glitch-item .glitch-content::before,
+    .glitch-item .glitch-content::after {
+      animation-play-state: paused;
+    }
+
     @keyframes glitchTop {
       0% {
-        clip: rect(10px, 9999px, 15px, 0);
-        transform: translate(-3px, -3px);
+        clip: rect(0, 900px, 0, 0);
+        transform: translate(0, 0);
       }
       20% {
-        clip: rect(15px, 9999px, 20px, 0);
-        transform: translate(3px, -3px);
+        clip: rect(0, 900px, 10px, 0);
+        transform: translate(-2px, -2px);
       }
       40% {
-        clip: rect(20px, 9999px, 25px, 0);
-        transform: translate(-3px, 3px);
+        clip: rect(5px, 900px, 15px, 0);
+        transform: translate(2px, -2px);
       }
       60% {
-        clip: rect(25px, 9999px, 30px, 0);
-        transform: translate(3px, 3px);
+        clip: rect(10px, 900px, 20px, 0);
+        transform: translate(-2px, 2px);
       }
       80% {
-        clip: rect(30px, 9999px, 35px, 0);
-        transform: translate(-1px, -1px);
+        clip: rect(15px, 900px, 25px, 0);
+        transform: translate(2px, 2px);
       }
       100% {
-        clip: rect(35px, 9999px, 40px, 0);
-        transform: translate(1px, -1px);
+        clip: rect(20px, 900px, 30px, 0);
+        transform: translate(0, 0);
       }
     }
 
     @keyframes glitchBottom {
       0% {
-        clip: rect(40px, 9999px, 45px, 0);
-        transform: translate(3px, 3px);
+        clip: rect(25px, 900px, 25px, 0);
+        transform: translate(0, 0);
       }
-      25% {
-        clip: rect(45px, 9999px, 50px, 0);
-        transform: translate(-3px, 3px);
+      20% {
+        clip: rect(20px, 900px, 30px, 0);
+        transform: translate(2px, 2px);
       }
-      50% {
-        clip: rect(50px, 9999px, 55px, 0);
-        transform: translate(3px, -3px);
+      40% {
+        clip: rect(15px, 900px, 35px, 0);
+        transform: translate(-2px, 2px);
       }
-      75% {
-        clip: rect(55px, 9999px, 60px, 0);
-        transform: translate(-3px, -3px);
+      60% {
+        clip: rect(10px, 900px, 40px, 0);
+        transform: translate(2px, -2px);
+      }
+      80% {
+        clip: rect(5px, 900px, 45px, 0);
+        transform: translate(-2px, -2px);
       }
       100% {
-        clip: rect(60px, 9999px, 65px, 0);
-        transform: translate(1px, 1px);
+        clip: rect(0, 900px, 50px, 0);
+        transform: translate(0, 0);
       }
     }
 
@@ -510,7 +514,9 @@
 </head>
 <body>
   <section class="nav">
-    <h1 class="glitch" data-text="Abandoned Muse">Abandoned Muse</h1>
+    <div class="glitch-item">
+      <h1 class="glitch-content" data-text="Abandoned Muse">Abandoned Muse</h1>
+    </div>
     <h3 class="span loader">
       <span class="m" style="--n:1;">W</span>
       <span class="m" style="--n:2;">E</span>
@@ -534,20 +540,36 @@
       <span class="m" style="--n:17;">S</span>
     </h3>
     <div class="nav-container">
-      <a class="nav-tab" href="#tab-about">ABOUT</a>
-      <a class="nav-tab" href="#tab-contact">CONTACT</a>
-      <a class="nav-tab" href="#tab-gallery">GALLERY</a>
-      <a class="nav-tab" href="#tab-blog">BLOG</a>
-      <a class="nav-tab" href="#tab-video">VIDEO</a>
-      <a class="nav-tab" href="#tab-books">BOOKS</a>
-      <a class="nav-tab" href="#tab-music">MUSIC</a>
+      <div class="glitch-item">
+        <a class="nav-tab glitch-content" href="#tab-about" data-text="ABOUT">ABOUT</a>
+      </div>
+      <div class="glitch-item">
+        <a class="nav-tab glitch-content" href="#tab-contact" data-text="CONTACT">CONTACT</a>
+      </div>
+      <div class="glitch-item">
+        <a class="nav-tab glitch-content" href="#tab-gallery" data-text="GALLERY">GALLERY</a>
+      </div>
+      <div class="glitch-item">
+        <a class="nav-tab glitch-content" href="#tab-blog" data-text="BLOG">BLOG</a>
+      </div>
+      <div class="glitch-item">
+        <a class="nav-tab glitch-content" href="#tab-video" data-text="VIDEO">VIDEO</a>
+      </div>
+      <div class="glitch-item">
+        <a class="nav-tab glitch-content" href="#tab-books" data-text="BOOKS">BOOKS</a>
+      </div>
+      <div class="glitch-item">
+        <a class="nav-tab glitch-content" href="#tab-music" data-text="MUSIC">MUSIC</a>
+      </div>
       <span class="nav-tab-slider"></span>
     </div>
   </section>
   <main class="main">
     <!-- ABOUT Section -->
     <section class="slider" id="tab-about">
-      <h1 class="glitch" data-text="ABOUT">ABOUT</h1>
+      <div class="glitch-item">
+        <h1 class="glitch-content" data-text="ABOUT">ABOUT</h1>
+      </div>
       <h2>Welcome to Abandoned Muse</h2>
       <p>
         Abandoned Muse is a collective of artists and storytellers dedicated to exploring the forgotten corners of creativity. We delve into neglected ideas, rediscovering and reimagining them into new forms of artistic expression. Our mission is to shine a light on the unseen and unheard, giving voice to musings left behind.
@@ -561,7 +583,9 @@
     </section>
     <!-- CONTACT Section -->
     <section class="slider" id="tab-contact">
-      <h1 class="glitch" data-text="CONTACT">CONTACT</h1>
+      <div class="glitch-item">
+        <h1 class="glitch-content" data-text="CONTACT">CONTACT</h1>
+      </div>
       <h2>Get in Touch with Us</h2>
       <form action="https://yourdomain.com/contact" method="post">
         <label for="name">Name:</label>
@@ -578,7 +602,9 @@
     </section>
     <!-- GALLERY Section -->
     <section class="slider" id="tab-gallery">
-      <h1 class="glitch" data-text="GALLERY">GALLERY</h1>
+      <div class="glitch-item">
+        <h1 class="glitch-content" data-text="GALLERY">GALLERY</h1>
+      </div>
       <h2>Our Collection of Works</h2>
       <div class="gallery">
         <img src="https://via.placeholder.com/300x200" alt="Abstract painting of a cityscape" width="300" height="200">
@@ -590,7 +616,9 @@
     </section>
     <!-- BLOG Section -->
     <section class="slider" id="tab-blog">
-      <h1 class="glitch" data-text="BLOG">BLOG</h1>
+      <div class="glitch-item">
+        <h1 class="glitch-content" data-text="BLOG">BLOG</h1>
+      </div>
       <h2>Latest Musings</h2>
       <article class="blog-post">
         <h3><a href="https://yourdomain.com/blog/rediscovering-forgotten-art">Rediscovering Forgotten Art</a></h3>
@@ -616,7 +644,9 @@
     </section>
     <!-- VIDEOS Section -->
     <section class="slider" id="tab-video">
-      <h1 class="glitch" data-text="VIDEOS">VIDEOS</h1>
+      <div class="glitch-item">
+        <h1 class="glitch-content" data-text="VIDEOS">VIDEOS</h1>
+      </div>
       <h2>Watch Our Latest Creations</h2>
       <div class="video-gallery">
         <iframe width="560" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Journey through Abandoned Spaces" frameborder="0" allowfullscreen></iframe>
@@ -626,7 +656,9 @@
     </section>
     <!-- BOOKS Section -->
     <section class="slider" id="tab-books">
-      <h1 class="glitch" data-text="BOOKS">BOOKS</h1>
+      <div class="glitch-item">
+        <h1 class="glitch-content" data-text="BOOKS">BOOKS</h1>
+      </div>
       <h2>Explore My Writings</h2>
       <div class="books-gallery">
         <!-- Book Item -->
@@ -641,7 +673,9 @@
     </section>
     <!-- MUSIC Section -->
     <section class="slider" id="tab-music">
-      <h1 class="glitch" data-text="MUSIC">MUSIC</h1>
+      <div class="glitch-item">
+        <h1 class="glitch-content" data-text="MUSIC">MUSIC</h1>
+      </div>
       <h2>Listen to My Music</h2>
       <div class="music-embeds">
         <!-- Spotify Embed -->
@@ -666,6 +700,27 @@
   </footer>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/particlesjs/2.2.3/particles.min.js"></script>
   <script>
+    function startGlitch(element, duration = 1000) {
+      element.classList.add('is-glitching');
+      setTimeout(() => {
+        element.classList.remove('is-glitching');
+      }, duration);
+    }
+
+    // Apply glitch effect to desired elements on event triggers (e.g., click or hover)
+    document.querySelectorAll('.glitch-item').forEach((item) => {
+      // Trigger glitch on hover
+      item.addEventListener('mouseenter', () => {
+        startGlitch(item);
+      });
+      // Uncomment the below lines to trigger glitch on click
+      /*
+      item.addEventListener('click', () => {
+        startGlitch(item);
+      });
+      */
+    });
+
     document.addEventListener("DOMContentLoaded", function() {
       // Initialize particles.js
       Particles.init({
