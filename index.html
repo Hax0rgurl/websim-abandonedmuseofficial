@@ -4,7 +4,6 @@
   <title>Abandoned Muse</title>
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono&family=Orbitron:wght@700&family=Press+Start+2P&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://use.typekit.net/qey0tbg.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     /* Global styles */
     * {
@@ -347,19 +346,14 @@
       gap: 2em;
     }
 
-    .social-links a {
-      color: #03dac6;
-      font-size: 1.5em;
-      text-decoration: none;
-      transition: color 0.3s;
+    .social-links a svg {
+      fill: #faebd7;
+      transition: transform 0.3s, fill 0.3s;
     }
 
-    .social-links a:hover {
-      color: #ff0266;
-    }
-
-    .social-links i {
-      margin-right: 0.5em;
+    .social-links a:hover svg {
+      transform: scale(1.2);
+      fill: #03dac6;
     }
 
     /* Glitch Effect */
@@ -608,11 +602,20 @@
   <canvas class="background"></canvas>
   <footer class="social-footer">
     <div class="social-links">
-      <a href="https://www.instagram.com/abandonedmuseofficial/" target="_blank" rel="noopener noreferrer">
-        <i class="fab fa-instagram"></i> @abandonedmuseofficial
+      <!-- Instagram Link -->
+      <a href="https://instagram.com/abandonedmuseofficial" target="_blank" rel="noopener">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="#faebd7" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2.163c3.204 0 3.584.013 4.85.07 1.366.062 2.633.415 3.608 1.39.975.975 1.328 2.242 1.39 3.608.057 1.266.07 1.646.07 4.85s-.013 3.584-.07 4.85c-.062 1.366-.415 2.633-1.39 3.608-.975.975-2.242 1.328-3.608 1.39-1.266.057-1.646.07-4.85.07s-3.584-.013-4.85-.07c-1.366-.062-2.633-.415-3.608-1.39-.975-.975-1.328-2.242-1.39-3.608C2.176 15.584 2.163 15.204 2.163 12s.013-3.584.07-4.85c.062-1.366.415-2.633 1.39-3.608.975-.975 2.242-1.328 3.608-1.39C8.416 2.176 8.796 2.163 12 2.163zm0-2.163C8.74 0 8.332.014 7.052.072 5.765.13 4.608.499 3.675 1.432 2.742 2.365 2.373 3.522 2.315 4.81 2.257 6.09 2.243 6.5 2.243 10s.014 3.91.072 5.19c.058 1.288.427 2.445 1.36 3.378.933.933 2.09 1.302 3.378 1.36C8.332 21.986 8.74 22 12 22s3.668-.014 4.948-.072c1.288-.058 2.445-.427 3.378-1.36.933-.933 1.302-2.09 1.36-3.378.058-1.28.072-1.69.072-5.19s-.014-3.91-.072-5.19c-.058-1.288-.427-2.445-1.36-3.378-.933-.933-2.09-1.302-3.378-1.36C15.668.014 15.26 0 12 0z"/>
+          <path d="M12 5.838A6.162 6.162 0 1 0 18.162 12 6.171 6.171 0 0 0 12 5.838zm0 10.162A3.999 3.999 0 1 1 16 12a4.008 4.008 0 0 1-4 4z"/>
+          <circle cx="18.406" cy="5.594" r="1.44"/>
+        </svg>
       </a>
-      <a href="https://twitter.com/_abandonedmuse" target="_blank" rel="noopener noreferrer">
-        <i class="fab fa-twitter"></i> @_abandonedmuse
+
+      <!-- Twitter Link -->
+      <a href="https://twitter.com/_abandonedmuse" target="_blank" rel="noopener">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="#faebd7" xmlns="http://www.w3.org/2000/svg">
+          <path d="M23.954 4.569c-.885.392-1.83.654-2.825.775 1.014-.611 1.794-1.574 2.163-2.724-.949.555-2.005.959-3.127 1.184-.897-.957-2.178-1.555-3.594-1.555-2.72 0-4.92 2.205-4.92 4.924 0 .39.045.765.127 1.124C7.69 8.094 4.064 6.13 1.64 3.161c-.427.722-.666 1.561-.666 2.475 0 1.71.87 3.213 2.188 4.096-.807-.026-1.566-.247-2.228-.616v.062c0 2.385 1.693 4.374 3.946 4.827-.413.111-.848.171-1.296.171-.314 0-.615-.03-.916-.085.631 1.953 2.445 3.376 4.6 3.415-1.68 1.32-3.808 2.105-6.102 2.105-.392 0-.779-.023-1.17-.068 2.189 1.394 4.768 2.209 7.557 2.209 9.054 0 14-7.496 14-13.986 0-.21 0-.42-.015-.63.962-.695 1.8-1.562 2.46-2.549z"/>
+        </svg>
       </a>
     </div>
   </footer>
