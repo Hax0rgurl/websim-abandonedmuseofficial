@@ -4,6 +4,7 @@
   <title>Abandoned Muse</title>
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono&family=Orbitron:wght@700&family=Press+Start+2P&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://use.typekit.net/qey0tbg.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     /* Global styles */
     * {
@@ -340,17 +341,25 @@
       text-align: center;
     }
 
-    .social-embeds {
+    .social-links {
       display: flex;
-      flex-direction: column;
-      align-items: center;
+      justify-content: center;
       gap: 2em;
     }
 
-    .social-embeds iframe,
-    .social-embeds .twitter-timeline {
-      border: none;
-      margin: 0 auto;
+    .social-links a {
+      color: #03dac6;
+      font-size: 1.5em;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .social-links a:hover {
+      color: #ff0266;
+    }
+
+    .social-links i {
+      margin-right: 0.5em;
     }
 
     /* Glitch Effect */
@@ -598,13 +607,13 @@
   </main>
   <canvas class="background"></canvas>
   <footer class="social-footer">
-    <div class="social-embeds">
-      <!-- Instagram Embed -->
-      <iframe src="https://www.instagram.com/p/your-instagram-post-id/embed" width="400" height="480" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
-
-      <!-- Twitter Embed -->
-      <a class="twitter-timeline" data-width="400" data-height="600" href="https://twitter.com/your-twitter-handle?ref_src=twsrc%5Etfw">Tweets by @your-twitter-handle</a>
-      <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+    <div class="social-links">
+      <a href="https://www.instagram.com/abandonedmuseofficial/" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-instagram"></i> @abandonedmuseofficial
+      </a>
+      <a href="https://twitter.com/_abandonedmuse" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-twitter"></i> @_abandonedmuse
+      </a>
     </div>
   </footer>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/particlesjs/2.2.3/particles.min.js"></script>
