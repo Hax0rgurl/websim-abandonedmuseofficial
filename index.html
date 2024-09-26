@@ -45,6 +45,7 @@
       color: #03dac6;
       transition: all 0.3s ease;
       z-index: 3;
+      margin-bottom: 1rem;
     }
 
     .nav h1:hover,
@@ -62,6 +63,7 @@
       font-weight: 300;
       color: #faebd7;
       z-index: 4;
+      margin-bottom: 1rem;
     }
 
     h3.span {
@@ -147,16 +149,22 @@
     @media (max-width: 800px) {
       .nav h1,
       .slider h1 {
-        font-size: 8vw;
+        font-size: 10vw;
       }
 
       .nav h2,
       .slider h2 {
-        font-size: 4vw;
+        font-size: 6vw;
         letter-spacing: 0.2vw;
       }
 
       .nav-tab {
+        font-size: 5vw;
+      }
+
+      .slider p,
+      .slider .blog-post p,
+      .book-item p {
         font-size: 4vw;
       }
     }
@@ -185,6 +193,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 1em;
+      margin-bottom: 2rem;
     }
 
     .gallery img {
@@ -204,6 +213,7 @@
       max-width: 800px;
       margin: 1em;
       text-align: left;
+      margin-bottom: 2rem;
     }
 
     .blog-post h3 {
@@ -212,7 +222,7 @@
     }
 
     .blog-post p {
-      font-size: 1em;
+      font-size: 1.2em;
       color: #faebd7;
     }
 
@@ -222,6 +232,7 @@
       flex-direction: column;
       align-items: center;
       gap: 2em;
+      margin-bottom: 2rem;
     }
 
     .video-gallery iframe {
@@ -236,10 +247,11 @@
       width: 100%;
       margin: 1em auto;
       gap: 0.5em;
+      margin-bottom: 2rem;
     }
 
     form label {
-      font-size: 1.2em;
+      font-size: 1.1em;
     }
 
     form input,
@@ -271,6 +283,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 2em;
+      margin-bottom: 2rem;
     }
 
     .book-item {
@@ -296,7 +309,7 @@
     }
 
     .book-item p {
-      font-size: 1em;
+      font-size: 1.2em;
       color: #faebd7;
     }
 
@@ -313,6 +326,7 @@
       justify-content: center;
       align-items: flex-start;
       gap: 2em;
+      margin-bottom: 2rem;
     }
 
     .music-embeds iframe {
@@ -713,15 +727,17 @@
           this.navTabs.forEach((tab) => {
             const id = tab.getAttribute("href");
             const section = document.querySelector(id);
-            const offsetTop = section.offsetTop - this.tabContainerHeight;
-            const offsetBottom = section.offsetTop + section.offsetHeight - this.tabContainerHeight;
+            if (section) {
+              const offsetTop = section.offsetTop - this.tabContainerHeight;
+              const offsetBottom = offsetTop + section.offsetHeight;
 
-            if (
-              window.pageYOffset > offsetTop &&
-              window.pageYOffset < offsetBottom
-            ) {
-              newCurrentId = id;
-              newCurrentTab = tab;
+              if (
+                window.pageYOffset >= offsetTop &&
+                window.pageYOffset < offsetBottom
+              ) {
+                newCurrentId = id;
+                newCurrentTab = tab;
+              }
             }
           });
 
