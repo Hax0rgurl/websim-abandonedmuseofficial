@@ -17,6 +17,7 @@
       background-color: #1e1f26;
       color: #faebd7;
       animation: flicker 0.15s infinite;
+      filter: contrast(1.1) brightness(1.05);
     }
 
     /* Navigation and Slider */
@@ -337,186 +338,102 @@
       margin: 0 auto;
     }
 
-    /* Glitch Effect CSS */
-    .glitch-item {
+    /* Glitch Effect */
+    .glitch {
       position: relative;
-      display: inline-block;
+      color: #03dac6;
+      font-size: 5vw;
       overflow: hidden;
     }
 
-    .glitch-item .glitch-content {
-      position: relative;
-      color: inherit;
-    }
-
-    .glitch-item .glitch-content::before,
-    .glitch-item .glitch-content::after {
+    .glitch::before,
+    .glitch::after {
       content: attr(data-text);
       position: absolute;
       left: 0;
       top: 0;
       width: 100%;
+      color: inherit;
     }
 
-    .glitch-item .glitch-content::before {
-      color: red;
-      z-index: -2;
-      animation: glitchTop 1s infinite ease-in-out alternate-reverse;
-    }
-
-    .glitch-item .glitch-content::after {
-      color: blue;
+    .glitch::before {
       z-index: -1;
-      animation: glitchBottom 1s infinite ease-in-out alternate-reverse;
+      animation: glitchRed 2s infinite;
+      color: red;
     }
 
-    .glitch-item.is-glitching .glitch-content::before,
-    .glitch-item.is-glitching .glitch-content::after {
-      animation-play-state: running;
+    .glitch::after {
+      z-index: -2;
+      animation: glitchBlue 2s infinite;
+      color: blue;
     }
 
-    .glitch-item .glitch-content::before,
-    .glitch-item .glitch-content::after {
-      animation-play-state: paused;
-    }
-
-    @keyframes glitchTop {
+    @keyframes glitchRed {
       0% {
-        clip: rect(0, 900px, 0, 0);
         transform: translate(0, 0);
+        opacity: 1;
       }
       20% {
-        clip: rect(0, 900px, 10px, 0);
         transform: translate(-2px, -2px);
+        opacity: 0.8;
       }
       40% {
-        clip: rect(5px, 900px, 15px, 0);
-        transform: translate(2px, -2px);
+        transform: translate(-4px, 0);
+        opacity: 0.6;
       }
       60% {
-        clip: rect(10px, 900px, 20px, 0);
         transform: translate(-2px, 2px);
+        opacity: 0.4;
       }
       80% {
-        clip: rect(15px, 900px, 25px, 0);
-        transform: translate(2px, 2px);
+        transform: translate(0, 0);
+        opacity: 0.2;
       }
       100% {
-        clip: rect(20px, 900px, 30px, 0);
         transform: translate(0, 0);
+        opacity: 1;
       }
     }
 
-    @keyframes glitchBottom {
-      0% {
-        clip: rect(25px, 900px, 25px, 0);
-        transform: translate(0, 0);
-      }
-      20% {
-        clip: rect(20px, 900px, 30px, 0);
-        transform: translate(2px, 2px);
-      }
-      40% {
-        clip: rect(15px, 900px, 35px, 0);
-        transform: translate(-2px, 2px);
-      }
-      60% {
-        clip: rect(10px, 900px, 40px, 0);
-        transform: translate(2px, -2px);
-      }
-      80% {
-        clip: rect(5px, 900px, 45px, 0);
-        transform: translate(-2px, -2px);
-      }
-      100% {
-        clip: rect(0, 900px, 50px, 0);
-        transform: translate(0, 0);
-      }
-    }
-
-    /* CRT Effect Styles */
-
-    /* Overlay for Static Noise */
-    body::before {
-      content: "";
-      position: fixed;
-      top: -10%;
-      left: -10%;
-      width: 120%;
-      height: 120%;
-      background: rgba(0, 0, 0, 0);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' width='100%25' height='100%25'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='4' stitchTiles='stitch'%3E%3C/feTurbulence%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'%3E%3C/rect%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 1000;
-      animation: noise-animation 0.2s infinite;
-    }
-
-    /* Overlay for Scanlines */
-    body::after {
-      content: "";
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: repeating-linear-gradient(
-        to bottom,
-        transparent,
-        transparent 1px,
-        rgba(255, 255, 255, 0.02) 2px
-      );
-      pointer-events: none;
-      z-index: 999;
-    }
-
-    /* Noise Movement Animation */
-    @keyframes noise-animation {
+    @keyframes glitchBlue {
       0% {
         transform: translate(0, 0);
-      }
-      10% {
-        transform: translate(-5%, -5%);
+        opacity: 1;
       }
       20% {
-        transform: translate(5%, -5%);
-      }
-      30% {
-        transform: translate(-5%, 5%);
+        transform: translate(2px, 2px);
+        opacity: 0.8;
       }
       40% {
-        transform: translate(5%, 5%);
-      }
-      50% {
-        transform: translate(-2%, -2%);
+        transform: translate(4px, 0);
+        opacity: 0.6;
       }
       60% {
-        transform: translate(2%, -2%);
-      }
-      70% {
-        transform: translate(-2%, 2%);
+        transform: translate(2px, -2px);
+        opacity: 0.4;
       }
       80% {
-        transform: translate(2%, 2%);
-      }
-      90% {
         transform: translate(0, 0);
+        opacity: 0.2;
       }
       100% {
         transform: translate(0, 0);
+        opacity: 1;
       }
     }
 
-    /* Optional: Slight Color Adjustments for CRT Feel */
-    body {
-      filter: contrast(1.1) brightness(1.05);
+    .glitch-active::before {
+      animation: glitchRed 0.2s infinite;
+    }
+
+    .glitch-active::after {
+      animation: glitchBlue 0.2s infinite;
     }
   </style>
 </head>
 <body>
   <section class="nav">
-    <div class="glitch-item">
-      <h1 class="glitch-content" data-text="Abandoned Muse">Abandoned Muse</h1>
-    </div>
+    <h1 class="glitch" data-text="Abandoned Muse">Abandoned Muse</h1>
     <h3 class="span loader">
       <span class="m" style="--n:1;">W</span>
       <span class="m" style="--n:2;">E</span>
@@ -540,36 +457,20 @@
       <span class="m" style="--n:17;">S</span>
     </h3>
     <div class="nav-container">
-      <div class="glitch-item">
-        <a class="nav-tab glitch-content" href="#tab-about" data-text="ABOUT">ABOUT</a>
-      </div>
-      <div class="glitch-item">
-        <a class="nav-tab glitch-content" href="#tab-contact" data-text="CONTACT">CONTACT</a>
-      </div>
-      <div class="glitch-item">
-        <a class="nav-tab glitch-content" href="#tab-gallery" data-text="GALLERY">GALLERY</a>
-      </div>
-      <div class="glitch-item">
-        <a class="nav-tab glitch-content" href="#tab-blog" data-text="BLOG">BLOG</a>
-      </div>
-      <div class="glitch-item">
-        <a class="nav-tab glitch-content" href="#tab-video" data-text="VIDEO">VIDEO</a>
-      </div>
-      <div class="glitch-item">
-        <a class="nav-tab glitch-content" href="#tab-books" data-text="BOOKS">BOOKS</a>
-      </div>
-      <div class="glitch-item">
-        <a class="nav-tab glitch-content" href="#tab-music" data-text="MUSIC">MUSIC</a>
-      </div>
+      <a class="nav-tab" href="#tab-about">ABOUT</a>
+      <a class="nav-tab" href="#tab-contact">CONTACT</a>
+      <a class="nav-tab" href="#tab-gallery">GALLERY</a>
+      <a class="nav-tab" href="#tab-blog">BLOG</a>
+      <a class="nav-tab" href="#tab-video">VIDEO</a>
+      <a class="nav-tab" href="#tab-books">BOOKS</a>
+      <a class="nav-tab" href="#tab-music">MUSIC</a>
       <span class="nav-tab-slider"></span>
     </div>
   </section>
   <main class="main">
     <!-- ABOUT Section -->
     <section class="slider" id="tab-about">
-      <div class="glitch-item">
-        <h1 class="glitch-content" data-text="ABOUT">ABOUT</h1>
-      </div>
+      <h1 class="glitch" data-text="ABOUT">ABOUT</h1>
       <h2>Welcome to Abandoned Muse</h2>
       <p>
         Abandoned Muse is a collective of artists and storytellers dedicated to exploring the forgotten corners of creativity. We delve into neglected ideas, rediscovering and reimagining them into new forms of artistic expression. Our mission is to shine a light on the unseen and unheard, giving voice to musings left behind.
@@ -583,9 +484,7 @@
     </section>
     <!-- CONTACT Section -->
     <section class="slider" id="tab-contact">
-      <div class="glitch-item">
-        <h1 class="glitch-content" data-text="CONTACT">CONTACT</h1>
-      </div>
+      <h1 class="glitch" data-text="CONTACT">CONTACT</h1>
       <h2>Get in Touch with Us</h2>
       <form action="https://yourdomain.com/contact" method="post">
         <label for="name">Name:</label>
@@ -602,9 +501,7 @@
     </section>
     <!-- GALLERY Section -->
     <section class="slider" id="tab-gallery">
-      <div class="glitch-item">
-        <h1 class="glitch-content" data-text="GALLERY">GALLERY</h1>
-      </div>
+      <h1 class="glitch" data-text="GALLERY">GALLERY</h1>
       <h2>Our Collection of Works</h2>
       <div class="gallery">
         <img src="https://via.placeholder.com/300x200" alt="Abstract painting of a cityscape" width="300" height="200">
@@ -616,9 +513,7 @@
     </section>
     <!-- BLOG Section -->
     <section class="slider" id="tab-blog">
-      <div class="glitch-item">
-        <h1 class="glitch-content" data-text="BLOG">BLOG</h1>
-      </div>
+      <h1 class="glitch" data-text="BLOG">BLOG</h1>
       <h2>Latest Musings</h2>
       <article class="blog-post">
         <h3><a href="https://yourdomain.com/blog/rediscovering-forgotten-art">Rediscovering Forgotten Art</a></h3>
@@ -644,9 +539,7 @@
     </section>
     <!-- VIDEOS Section -->
     <section class="slider" id="tab-video">
-      <div class="glitch-item">
-        <h1 class="glitch-content" data-text="VIDEOS">VIDEOS</h1>
-      </div>
+      <h1 class="glitch" data-text="VIDEOS">VIDEOS</h1>
       <h2>Watch Our Latest Creations</h2>
       <div class="video-gallery">
         <iframe width="560" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Journey through Abandoned Spaces" frameborder="0" allowfullscreen></iframe>
@@ -656,9 +549,7 @@
     </section>
     <!-- BOOKS Section -->
     <section class="slider" id="tab-books">
-      <div class="glitch-item">
-        <h1 class="glitch-content" data-text="BOOKS">BOOKS</h1>
-      </div>
+      <h1 class="glitch" data-text="BOOKS">BOOKS</h1>
       <h2>Explore My Writings</h2>
       <div class="books-gallery">
         <!-- Book Item -->
@@ -673,17 +564,14 @@
     </section>
     <!-- MUSIC Section -->
     <section class="slider" id="tab-music">
-      <div class="glitch-item">
-        <h1 class="glitch-content" data-text="MUSIC">MUSIC</h1>
-      </div>
+      <h1 class="glitch" data-text="MUSIC">MUSIC</h1>
       <h2>Listen to My Music</h2>
       <div class="music-embeds">
         <!-- Spotify Embed -->
         <iframe src="https://open.spotify.com/embed/artist/your-spotify-artist-id" width="300" height="380" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe>
 
         <!-- SoundCloud Embed -->
-        <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay"
-          src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/your-soundcloud-track-id&color=%2303dac6&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"></iframe>
+        <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/your-soundcloud-track-id&color=%2303dac6&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"></iframe>
       </div>
     </section>
   </main>
@@ -700,27 +588,6 @@
   </footer>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/particlesjs/2.2.3/particles.min.js"></script>
   <script>
-    function startGlitch(element, duration = 1000) {
-      element.classList.add('is-glitching');
-      setTimeout(() => {
-        element.classList.remove('is-glitching');
-      }, duration);
-    }
-
-    // Apply glitch effect to desired elements on event triggers (e.g., click or hover)
-    document.querySelectorAll('.glitch-item').forEach((item) => {
-      // Trigger glitch on hover
-      item.addEventListener('mouseenter', () => {
-        startGlitch(item);
-      });
-      // Uncomment the below lines to trigger glitch on click
-      /*
-      item.addEventListener('click', () => {
-        startGlitch(item);
-      });
-      */
-    });
-
     document.addEventListener("DOMContentLoaded", function() {
       // Initialize particles.js
       Particles.init({
@@ -737,6 +604,27 @@
             },
           },
         ],
+      });
+
+      function triggerGlitch(element) {
+        element.classList.add('glitch-active');
+        setTimeout(function() {
+          element.classList.remove('glitch-active');
+        }, 1000); // Duration of the glitch effect in milliseconds
+      }
+
+      const glitchElements = document.querySelectorAll('.glitch');
+
+      // Trigger glitch on click
+      glitchElements.forEach(function(el) {
+        el.addEventListener('click', function() {
+          triggerGlitch(el);
+        });
+      });
+
+      // Or trigger glitch on page load
+      glitchElements.forEach(function(el) {
+        triggerGlitch(el);
       });
 
       class NavigationPage {
