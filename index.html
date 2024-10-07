@@ -82,7 +82,6 @@
     /* Navigation Container */
     .nav-container {
       display: flex;
-      justify-content: space-evenly; /* Added this line */
       position: absolute;
       bottom: 0;
       width: 100%;
@@ -105,14 +104,15 @@
 
     /* Navigation Tabs */
     .nav-tab {
+      flex: 1;
       display: flex;
       justify-content: center;
       align-items: center;
-      margin: 0 15px; /* Added margin for spacing */
       color: #03dac6;
       letter-spacing: 0.1rem;
       transition: all 0.5s ease;
       font-size: 2vw;
+      padding: 0 1em; /* Added padding to create spacing */
     }
 
     .nav-tab:hover {
@@ -334,7 +334,7 @@
       margin: 0 auto;
     }
 
-    /* Updated Glitch Effect */
+    /* Glitch Effect */
     .glitch {
       position: relative;
       color: #03dac6;
@@ -411,7 +411,7 @@
       }
       40% {
         clip: rect(450px, 9999px, 500px, 0);
-        transform: translate(-2px, -2px);  
+        transform: translate(-2px, -2px);
       }
       50% {
         clip: rect(500px, 9999px, 550px, 0);
@@ -419,8 +419,13 @@
       }
       100% {
         clip: rect(0, 9999px, 0, 0);
-        transform: translate(0);  
+        transform: translate(0);
       }
+    }
+
+    /* Add top padding to slider sections */
+    .slider {
+      padding-top: 75px; /* Added padding to account for fixed nav bar height */
     }
   </style>
 </head>
@@ -604,7 +609,7 @@
         constructor() {
           this.currentId = null;
           this.currentTab = null;
-          this.tabContainerHeight = 75; // Update this value if the nav-container height has changed
+          this.tabContainerHeight = 75;
           this.lastScroll = 0;
 
           this.navTabs = document.querySelectorAll(".nav-tab");
@@ -626,12 +631,8 @@
         onTabClick(event, element) {
           event.preventDefault();
           const targetId = element.getAttribute("href");
-          const targetPosition =
-            document.querySelector(targetId).offsetTop - this.tabContainerHeight + 1;
-          window.scrollTo({
-            top: targetPosition,
-            behavior: "smooth",
-          });
+          const targetElement = document.querySelector(targetId);
+          targetElement.scrollIntoView({ behavior: "smooth", block: "start" }); // Uses scrollIntoView for smooth scrolling
         }
 
         onScroll() {
