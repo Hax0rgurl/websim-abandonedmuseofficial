@@ -40,6 +40,7 @@
       color: #03dac6;
       transition: all 0.3s ease;
       z-index: 3;
+      text-shadow: 0 0 5px #03dac6, 0 0 10px #03dac6, 0 0 20px #03dac6, 0 0 40px #ff0266, 0 0 80px #ff0266, 0 0 90px #ff0266, 0 0 100px #ff0266, 0 0 150px #ff0266;
     }
 
     .nav h1:hover,
@@ -310,6 +311,10 @@
       gap: 2em;
     }
 
+    .music-embeds iframe {
+      border: none;
+    }
+
     /* Footer Styles */
     .social-footer {
       background-color: #1e1f26;
@@ -324,92 +329,188 @@
       gap: 2em;
     }
 
+    .social-embeds iframe,
+    .social-embeds .twitter-timeline {
+      border: none;
+      margin: 0 auto;
+    }
+
     /* Glitch Effect */
     .glitch {
       position: relative;
       color: #03dac6;
       font-size: 5vw;
+      animation: glitch 1s linear infinite;
     }
 
-    .glitch::before,
-    .glitch::after {
+    @keyframes glitch {
+      2%, 64% {
+        transform: translate(2px, 0) skew(0deg);
+      }
+      4%, 60% {
+        transform: translate(-2px, 0) skew(0deg);
+      }
+      62% {
+        transform: translate(0, 0) skew(5deg);
+      }
+    }
+
+    .glitch:before,
+    .glitch:after {
       content: attr(data-text);
       position: absolute;
       left: 0;
-      width: 100%;
-      background: transparent;
-      overflow: hidden;
-      color: #ff0266;
-      clip: rect(0, 900px, 0, 0);
     }
 
-    .glitch::before {
-      animation: glitchTop 2s infinite linear alternate-reverse;
-    }
-
-    .glitch::after {
-      animation: glitchBottom 3s infinite linear alternate-reverse;
+    .glitch:before {
+      animation: glitchTop 1s linear infinite;
+      clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%);
+      -webkit-clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%);
     }
 
     @keyframes glitchTop {
-      0% {
-        clip: rect(0, 9999px, 0, 0);
-        transform: translate(0);
-      }
-      10% {
-        clip: rect(10px, 9999px, 85px, 0);
-        transform: translate(-2px, -2px);
-      }
-      20% {
-        clip: rect(85px, 9999px, 140px, 0);
+      2%, 64% {
         transform: translate(2px, -2px);
       }
-      30% {
-        clip: rect(140px, 9999px, 210px, 0);
+      4%, 60% {
         transform: translate(-2px, 2px);
       }
-      40% {
-        clip: rect(210px, 9999px, 250px, 0);
-        transform: translate(2px, 2px);
-      }
-      50% {
-        clip: rect(250px, 9999px, 300px, 0);
-        transform: translate(0);
-      }
-      100% {
-        clip: rect(0, 9999px, 0, 0);
-        transform: translate(0);
+      62% {
+        transform: translate(13px, -1px) skew(-13deg);
       }
     }
 
+    .glitch:after {
+      animation: glitchBottom 1.5s linear infinite;
+      clip-path: polygon(0 67%, 100% 67%, 100% 100%, 0 100%);
+      -webkit-clip-path: polygon(0 67%, 100% 67%, 100% 100%, 0 100%);
+    }
+
     @keyframes glitchBottom {
+      2%, 64% {
+        transform: translate(-2px, 0);
+      }
+      4%, 60% {
+        transform: translate(-2px, 0);
+      }
+      62% {
+        transform: translate(-22px, 5px) skew(21deg);
+      }
+    }
+
+    /* Cyberpunk Scanlines Effect */
+    .nav,
+    .slider {
+      overflow: hidden;
+    }
+
+    .nav::before,
+    .slider::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        to bottom,
+        transparent 50%,
+        rgba(255, 255, 255, 0.1) 50%
+      );
+      background-size: 100% 4px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Retro CRT Effect */
+    .nav,
+    .slider {
+      animation: textShadow 1.6s infinite;
+    }
+
+    @keyframes textShadow {
       0% {
-        clip: rect(0, 9999px, 0, 0);
-        transform: translate(0);
+        text-shadow: 0.4389924193300864px 0 1px rgba(0, 30, 255, 0.5),
+          -0.4389924193300864px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      5% {
+        text-shadow: 2.7928974010788217px 0 1px rgba(0, 30, 255, 0.5),
+          -2.7928974010788217px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
       }
       10% {
-        clip: rect(300px, 9999px, 350px, 0);
-        transform: translate(2px, 2px);
+        text-shadow: 0.02956275843481219px 0 1px rgba(0, 30, 255, 0.5),
+          -0.02956275843481219px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      15% {
+        text-shadow: 0.40218538552878136px 0 1px rgba(0, 30, 255, 0.5),
+          -0.40218538552878136px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
       }
       20% {
-        clip: rect(350px, 9999px, 400px, 0);
-        transform: translate(-2px, 2px);
+        text-shadow: 3.4794037899852017px 0 1px rgba(0, 30, 255, 0.5),
+          -3.4794037899852017px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      25% {
+        text-shadow: 1.6125630401149584px 0 1px rgba(0, 30, 255, 0.5),
+          -1.6125630401149584px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
       }
       30% {
-        clip: rect(400px, 9999px, 450px, 0);
-        transform: translate(2px, -2px);
+        text-shadow: 0.7015590085143956px 0 1px rgba(0, 30, 255, 0.5),
+          -0.7015590085143956px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      35% {
+        text-shadow: 3.896914047650351px 0 1px rgba(0, 30, 255, 0.5),
+          -3.896914047650351px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
       }
       40% {
-        clip: rect(450px, 9999px, 500px, 0);
-        transform: translate(-2px, -2px);
+        text-shadow: 3.870905614848819px 0 1px rgba(0, 30, 255, 0.5),
+          -3.870905614848819px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      45% {
+        text-shadow: 2.231056963361899px 0 1px rgba(0, 30, 255, 0.5),
+          -2.231056963361899px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
       }
       50% {
-        clip: rect(500px, 9999px, 550px, 0);
-        transform: translate(0);
+        text-shadow: 0.08084290417898504px 0 1px rgba(0, 30, 255, 0.5),
+          -0.08084290417898504px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      55% {
+        text-shadow: 2.3758461067427543px 0 1px rgba(0, 30, 255, 0.5),
+          -2.3758461067427543px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      60% {
+        text-shadow: 2.202193051050636px 0 1px rgba(0, 30, 255, 0.5),
+          -2.202193051050636px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      65% {
+        text-shadow: 2.8638780614874975px 0 1px rgba(0, 30, 255, 0.5),
+          -2.8638780614874975px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      70% {
+        text-shadow: 0.48874025155497314px 0 1px rgba(0, 30, 255, 0.5),
+          -0.48874025155497314px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      75% {
+        text-shadow: 1.8948491305757957px 0 1px rgba(0, 30, 255, 0.5),
+          -1.8948491305757957px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      80% {
+        text-shadow: 0.0833037308038857px 0 1px rgba(0, 30, 255, 0.5),
+          -0.0833037308038857px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      85% {
+        text-shadow: 0.09769827255241735px 0 1px rgba(0, 30, 255, 0.5),
+          -0.09769827255241735px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      90% {
+        text-shadow: 3.443339761481782px 0 1px rgba(0, 30, 255, 0.5),
+          -3.443339761481782px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
+      }
+      95% {
+        text-shadow: 2.1841838852799786px 0 1px rgba(0, 30, 255, 0.5),
+          -2.1841838852799786px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
       }
       100% {
-        clip: rect(0, 9999px, 0, 0);
-        transform: translate(0);
+        text-shadow: 2.6208764473832513px 0 1px rgba(0, 30, 255, 0.5),
+          -2.6208764473832513px 0 1px rgba(255, 0, 80, 0.3), 0 0 3px;
       }
     }
 
@@ -504,25 +605,25 @@
       <h1 class="glitch" data-text="BLOG">BLOG</h1>
       <h2>Latest Musings</h2>
       <article class="blog-post">
-        <h3><a href="#">Rediscovering Forgotten Art</a></h3>
+        <h3><a href="https://yourdomain.com/blog/rediscovering-forgotten-art">Rediscovering Forgotten Art</a></h3>
         <p>
           Join us as we explore lost art forms and bring them back to life in today's world. We delve into techniques and styles that have been overshadowed by modern trends, shedding light on their unique beauty and relevance.
         </p>
-        <a href="#">Read more</a>
+        <a href="https://yourdomain.com/blog/rediscovering-forgotten-art">Read more</a>
       </article>
       <article class="blog-post">
-        <h3><a href="#">The Beauty of Decay</a></h3>
+        <h3><a href="https://yourdomain.com/blog/the-beauty-of-decay">The Beauty of Decay</a></h3>
         <p>
           An introspective look at the aesthetics of deterioration and its impact on modern art. Discover how decay can inspire new creations and evoke profound emotions.
         </p>
-        <a href="#">Read more</a>
+        <a href="https://yourdomain.com/blog/the-beauty-of-decay">Read more</a>
       </article>
       <article class="blog-post">
-        <h3><a href="#">Sounds of Silence</a></h3>
+        <h3><a href="https://yourdomain.com/blog/sounds-of-silence">Sounds of Silence</a></h3>
         <p>
           Exploring the power of silence in music and composition. We examine how pauses and minimalistic approaches can create a profound auditory experience.
         </p>
-        <a href="#">Read more</a>
+        <a href="https://yourdomain.com/blog/sounds-of-silence">Read more</a>
       </article>
     </section>
     <!-- VIDEOS Section -->
@@ -545,7 +646,7 @@
           <img src="https://via.placeholder.com/200x300" alt="Cover of Book Title" width="200" height="300">
           <h3>Book Title</h3>
           <p>A brief description of your book goes here.</p>
-          <a href="#">Learn More</a>
+          <a href="https://yourdomain.com/books/book-title">Learn More</a>
         </article>
         <!-- Add more book items as needed -->
       </div>
@@ -555,30 +656,40 @@
       <h1 class="glitch" data-text="MUSIC">MUSIC</h1>
       <h2>Listen to My Music</h2>
       <div class="music-embeds">
-        <!-- Spotify and SoundCloud embeds removed due to invalid placeholders -->
+        <!-- Spotify Embed -->
+        <iframe src="https://open.spotify.com/embed/artist/your-spotify-artist-id" width="300" height="380" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe>
+
+        <!-- SoundCloud Embed -->
+        <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay"
+          src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/your-soundcloud-track-id&color=%2303dac6&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"></iframe>
       </div>
     </section>
   </main>
   <canvas class="background"></canvas>
   <footer class="social-footer">
     <div class="social-embeds">
-      <!-- Instagram and Twitter embeds removed due to invalid placeholders -->
+      <!-- Instagram Embed -->
+      <iframe src="https://www.instagram.com/p/your-instagram-post-id/embed" width="400" height="480" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
+
+      <!-- Twitter Embed -->
+      <a class="twitter-timeline" data-width="400" data-height="600" href="https://twitter.com/your-twitter-handle?ref_src=twsrc%5Etfw">Tweets by @your-twitter-handle</a>
+      <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
     </div>
   </footer>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/particlesjs/2.2.3/particles.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/particlesjs/2.2.3/particles.min.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function() {
       // Initialize particles.js
       Particles.init({
         selector: ".background",
-        maxParticles: 50, // Reduced from 100
+        maxParticles: 100,
         color: ["#03dac6", "#ff0266", "#faebd7"],
         connectParticles: true,
         responsive: [
           {
             breakpoint: 768,
             options: {
-              maxParticles: 25, // Reduced from 50
+              maxParticles: 50,
               connectParticles: false,
             },
           },
