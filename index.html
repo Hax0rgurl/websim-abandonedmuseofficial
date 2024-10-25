@@ -15,7 +15,7 @@
       color: #faebd7;
     }
 
-    /* Add these styles to limit content width */
+    /* Update main content width and centering */
     .main {
       max-width: calc(100% - 2000px); /* Creates 1000px margins on each side */
       margin: 0 auto;
@@ -24,6 +24,16 @@
     .nav, .slider {
       max-width: calc(100% - 2000px);
       margin: 0 auto;
+    }
+
+    /* Make all content sections consistent */
+    .slider {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 2em;
+      min-height: auto;
     }
 
     /* Navigation and Slider */
@@ -251,90 +261,11 @@
       z-index: 0;
     }
 
-    /* Media Queries */
-    @media (max-width: 800px) {
-      .nav h1,
-      .slider h1 {
-        font-size: 8vw;
-      }
-
-      .nav h2,
-      .slider h2 {
-        font-size: 4vw;
-        letter-spacing: 0.2vw;
-      }
-
-      .nav-tab {
-        font-size: 4vw;
-      }
-    }
-
-    /* Max width for very large screens */
-    @media (max-width: 3000px) {
-      .main {
-        max-width: 1000px;
-      }
-      
-      .nav, .slider {
-        max-width: 1000px;
-      }
-    }
-
-    /* For smaller screens, allow content to be responsive */
-    @media (max-width: 1200px) {
-      .main {
-        max-width: 90%;
-      }
-      
-      .nav, .slider {
-        max-width: 90%;
-      }
-    }
-
-    /* Loader Animation */
-    .loader span {
-      color: #faebd7;
-      text-shadow: 0 0 0 #faebd7;
-      animation: loading 1s ease-in-out infinite alternate;
-    }
-
-    @keyframes loading {
-      to {
-        text-shadow: 20px 0 70px #ff0266;
-        color: #ff0266;
-      }
-    }
-
-    .loader span:nth-child(n) {
-      animation-delay: calc(0.1s * var(--n));
-    }
-
-    /* Gallery */
-    .gallery {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1em;
-    }
-
-    .gallery img {
-      width: 300px;
-      height: 200px;
-      object-fit: cover;
-      border: 2px solid #03dac6;
-      transition: transform 0.3s;
-      filter: sepia(100%) hue-rotate(180deg) saturate(200%);
-    }
-
-    .gallery img:hover {
-      transform: scale(1.05);
-    }
-
     /* Blog */
     .blog-post {
       max-width: 800px;
-      margin: 1em;
-      text-align: left;
+      margin: 1em auto;
+      text-align: center;
     }
 
     .blog-post h3 {
@@ -353,6 +284,8 @@
       flex-direction: column;
       align-items: center;
       gap: 2em;
+      max-width: 800px;
+      margin: 0 auto;
     }
 
     .video-gallery iframe {
@@ -402,6 +335,8 @@
       justify-content: center;
       gap: 2em;
       flex-wrap: wrap;
+      max-width: 800px;
+      margin: 0 auto;
     }
 
     .book-item {
@@ -421,14 +356,14 @@
 
     /* Music Embeds */
     .music-embeds {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 2em;
-    }
-
-    .music-embeds iframe {
-      border: none;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2em;
+      justify-items: center;
+      align-items: center;
     }
 
     /* Footer Styles */
@@ -438,17 +373,15 @@
       text-align: center;
     }
 
-    .social-embeds {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    .social-footer .social-embeds {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 2em;
-    }
-
-    .social-embeds iframe,
-    .social-embeds .twitter-timeline {
-      border: none;
+      max-width: 800px;
       margin: 0 auto;
+      padding: 2em;
+      justify-items: center;
+      align-items: center;
     }
 
     /* Glitch Effect */
@@ -524,6 +457,88 @@
     .slider {
       padding-top: 75px; /* Added padding to account for fixed nav bar height */
     }
+
+    /* Media Queries */
+    @media (max-width: 800px) {
+      .nav h1,
+      .slider h1 {
+        font-size: 8vw;
+      }
+
+      .nav h2,
+      .slider h2 {
+        font-size: 4vw;
+        letter-spacing: 0.2vw;
+      }
+
+      .nav-tab {
+        font-size: 4vw;
+      }
+    }
+
+    /* Max width for very large screens */
+    @media (max-width: 3000px) {
+      .main {
+        max-width: 1000px;
+      }
+      
+      .nav, .slider {
+        max-width: 1000px;
+      }
+    }
+
+    /* For smaller screens, allow content to be responsive */
+    @media (max-width: 1200px) {
+      .main {
+        max-width: 90%;
+      }
+      
+      .nav, .slider {
+        max-width: 90%;
+      }
+    }
+
+    /* Loader Animation */
+    .loader span {
+      color: #faebd7;
+      text-shadow: 0 0 0 #faebd7;
+      animation: loading 1s ease-in-out infinite alternate;
+    }
+
+    @keyframes loading {
+      to {
+        text-shadow: 20px 0 70px #ff0266;
+        color: #ff0266;
+      }
+    }
+
+    .loader span:nth-child(n) {
+      animation-delay: calc(0.1s * var(--n));
+    }
+
+    /* Gallery */
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1em;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .gallery img {
+      width: 300px;
+      height: 200px;
+      object-fit: cover;
+      border: 2px solid #03dac6;
+      transition: transform 0.3s;
+      filter: sepia(100%) hue-rotate(180deg) saturate(200%);
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
   </style>
 </head>
 <body>
@@ -563,7 +578,7 @@
   </section>
   <main class="main">
     <!-- ABOUT Section -->
-    <section class="slider" id="tab-about" style="text-align: justify; min-height: auto; padding: 2em 2em;">
+    <section class="slider" id="tab-about" style="text-align: justify; min-height: auto;">
       <h1 class="glitch" data-text="ABOUT">ABOUT</h1>
       <h2>Welcome to Abandoned Muse</h2>
       <p>
@@ -580,24 +595,24 @@
       </p>
     </section>
     <!-- CONTACT Section -->
-    <section class="slider" id="tab-contact" style="min-height: auto; padding: 2em;">
+    <section class="slider" id="tab-contact" style="min-height: auto;">
       <h1 class="glitch" data-text="CONTACT">CONTACT</h1>
       <h2>Get in Touch with Us</h2>
       <form action="https://abandonedmuse.com/contact.php" method="post">
         <label for="name">Name:</label>
         <input type="text" id="name" name="name" required="">
-      
+        
         <label for="email">Email:</label>
         <input type="email" id="email" name="email" required="">
-      
+        
         <label for="message">Message:</label>
         <textarea id="message" name="message" rows="5" required=""></textarea>
-      
+        
         <button type="submit">Send Message</button>
       </form>
     </section>
     <!-- GALLERY Section -->
-    <section class="slider" id="tab-gallery" style="min-height: auto; padding: 1em;">
+    <section class="slider" id="tab-gallery" style="min-height: auto;">
       <h1 class="glitch" data-text="GALLERY">GALLERY</h1>
       <h2>Our Collection of Works</h2>
       <div class="gallery">
@@ -626,7 +641,7 @@
       <article class="blog-post">
         <img src="https://static.wixstatic.com/media/128e2e_cc68e828a62c4b4e85af98d8aa5a1b97~mv2.jpeg/v1/fill/w_3040,h_1332,fp_0.50_0.50,q_90,enc_auto/128e2e_cc68e828a62c4b4e85af98d8aa5a1b97~mv2.jpeg" height="300">
         <h3><a href="https://tvelazcowriter.wixsite.com/main/post/the-scariest-abandoned-places-in-the-world">THE SCARIEST ABANDONED PLACES IN THE WORLD</a></h3>
-       
+        
         <p>
           Have you ever been curious about abandoned places? Do you love the thrill of urban exploring and uncovering forgotten stories? Then join me!
         </p>
@@ -660,7 +675,7 @@
       </div>
     </section>
     <!-- BOOKS Section -->
-    <section class="slider" id="tab-books" style="min-height: auto; padding: 2em;">
+    <section class="slider" id="tab-books" style="min-height: auto;">
       <h1 class="glitch" data-text="BOOKS">BOOKS</h1>
       <h2>Abandoned Miami Books</h2>
       <div class="books-gallery">
@@ -681,7 +696,7 @@
       <h1 class="glitch" data-text="MUSIC">MUSIC</h1>
       <p></p>
       <h2>Listen to My Music</h2>
-      <div class="music-embeds" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2em; max-width: 800px; margin: 0 auto; padding: 2em; justify-items: center; align-items: center;">
+      <div class="music-embeds">
         <!-- Spotify Embed -->
         <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/0X8twmNc81cZrPa8glQ7xI?utm_source=generator" width="350" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
 
@@ -692,7 +707,7 @@
   </main>
   <canvas class="background"></canvas>
   <footer class="social-footer">
-    <div class="social-embeds" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2em; max-width: 800px; margin: 0 auto; padding: 2em; justify-items: center; align-items: center;">
+    <div class="social-embeds">
       <!-- Twitter Embed -->
       <blockquote class="twitter-tweet" data-media-max-height="300" data-media-max-width="200"><p lang="en" dir="ltr">How did you end up here? <a href="https://t.co/Obginke62q">pic.twitter.com/Obginke62q</a></p>— Abandoned Muse (@_abandonedmuse) <a href="https://twitter.com/_abandonedmuse/status/1831411147540722124?ref_src=twsrc%5Etfw">September 4, 2024</a></blockquote> <script async="" src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 
