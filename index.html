@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><base href="">
+<html><head><base href="">
   <title>Abandoned Muse</title>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron&amp;family=Roboto&amp;display=swap" rel="stylesheet">
   <style>
@@ -45,7 +45,7 @@
     /* Make all content sections consistent */
     .slider {
       margin: 85px auto 20px; /* Add margin to account for fixed nav */
-      padding: 2em;
+      padding: 4em 2em; /* Consistent padding top/bottom and left/right */
       background: rgba(30, 31, 38, 0.95); /* Slightly transparent background */
       border: 1px solid #03dac6;
       border-radius: 8px;
@@ -494,6 +494,10 @@
         font-size: 8vw;
         letter-spacing: 0.3rem; /* Reduce letter spacing on small screens */
       }
+      
+      .slider {
+        padding: 3em 1.5em; /* Slightly reduced padding for smaller screens */
+      }
     }
 
     /* Add new media query for very small screens */
@@ -507,6 +511,11 @@
         font-size: 12px;
         padding: 0 8px;
         flex: 0 0 auto; /* Don't allow shrinking */
+      }
+      
+      .slider {
+        padding: 2em 1em; /* Further reduced padding for mobile */
+        margin: 75px auto 15px; /* Adjusted margins for mobile */
       }
     }
 
@@ -603,7 +612,7 @@
   </section>
   <main class="main">
     <!-- ABOUT Section -->
-    <section class="slider" id="tab-about" style="text-align: left; min-height: auto; padding-right: 2em;">
+    <section class="slider" id="tab-about" style="text-align: left; min-height: auto;">
       <h1 class="glitch" data-text="ABOUT">ABOUT</h1>
       <h2>Welcome to Abandoned Muse</h2>
       <p>
@@ -690,31 +699,31 @@
     </section>
     <!-- VIDEOS Section -->
     <section class="slider" id="tab-video" style="padding-bottom: 4em;">
-  <h1 class="glitch" data-text="VIDEOS">VIDEOS</h1>
-  <h2>Watch Our Latest Creations</h2>
-  <div class="video-gallery">
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/3oDl8rBv6v0?si=4I7-XIsSqtNEQf5Y" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/videoseries?si=S3HfX1P2Uf0Ub4KJ&amp;list=PLiR4pCmlm8vjPS6giJ4FaLN2Re4GPDO4Y" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/videoseries?si=shqV5PwiAW7xz3-6&amp;list=PLiR4pCmlm8vhiBxdpclT4BCfJN8JS1qky" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
-  </div>  
-</section>
+      <h1 class="glitch" data-text="VIDEOS">VIDEOS</h1>
+      <h2>Watch Our Latest Creations</h2>
+      <div class="video-gallery">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/3oDl8rBv6v0?si=4I7-XIsSqtNEQf5Y" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/videoseries?si=S3HfX1P2Uf0Ub4KJ&amp;list=PLiR4pCmlm8vjPS6giJ4FaLN2Re4GPDO4Y" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/videoseries?si=shqV5PwiAW7xz3-6&amp;list=PLiR4pCmlm8vhiBxdpclT4BCfJN8JS1qky" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+      </div>  
+    </section>
     <!-- BOOKS Section -->
     <section class="slider" id="tab-books" style="min-height: auto; padding-bottom: 4em;">
-  <h1 class="glitch" data-text="BOOKS">BOOKS</h1>
-  <h2>Abandoned Miami Books</h2>
-  <div class="books-gallery">
-    <div class="book-item">
-      <a href="https://www.amazon.com/stores/author/B07VZ1QD4Z/allbooks?ingress=0&amp;visitId=c1e8ff21-add8-43ed-9fd7-3a0585426d5c&amp;store_ref=ap_rdr&amp;ref_=ap_rdr">
-        <img src="https://m.media-amazon.com/images/I/41M61aLWuQL._SY291_BO1,204,203,200_QL40_ML2_.jpg" alt="Book cover" width="200" height="291">
-      </a>
-    </div>
-    <div class="book-item">
-      <a href="https://www.amazon.com/stores/author/B07VZ1QD4Z/allbooks?ingress=0&amp;visitId=c1e8ff21-add8-43ed-9fd7-3a0585426d5c&amp;store_ref=ap_rdr&amp;ref_=ap_rdr">
-        <img src="https://m.media-amazon.com/images/I/516L6MMuonL._SX349_BO1,204,203,200_.jpg" alt="Book cover" width="349" height="400">
-      </a>
-    </div>
-  </div>
-</section>
+      <h1 class="glitch" data-text="BOOKS">BOOKS</h1>
+      <h2>Abandoned Miami Books</h2>
+      <div class="books-gallery">
+        <div class="book-item">
+          <a href="https://www.amazon.com/stores/author/B07VZ1QD4Z/allbooks?ingress=0&amp;visitId=c1e8ff21-add8-43ed-9fd7-3a0585426d5c&amp;store_ref=ap_rdr&amp;ref_=ap_rdr">
+            <img src="https://m.media-amazon.com/images/I/41M61aLWuQL._SY291_BO1,204,203,200_QL40_ML2_.jpg" alt="Book cover" width="200" height="291">
+          </a>
+        </div>
+        <div class="book-item">
+          <a href="https://www.amazon.com/stores/author/B07VZ1QD4Z/allbooks?ingress=0&amp;visitId=c1e8ff21-add8-43ed-9fd7-3a0585426d5c&amp;store_ref=ap_rdr&amp;ref_=ap_rdr">
+            <img src="https://m.media-amazon.com/images/I/516L6MMuonL._SX349_BO1,204,203,200_.jpg" alt="Book cover" width="349" height="400">
+          </a>
+        </div>
+      </div>
+    </section>
     <!-- MUSIC Section -->
     <section class="slider" id="tab-music" style="min-height: 60vh;">
       <h1 class="glitch" data-text="MUSIC">MUSIC</h1>
