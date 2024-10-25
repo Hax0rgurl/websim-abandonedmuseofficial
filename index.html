@@ -643,23 +643,30 @@
   <h2>Our Collection of Works</h2>
   <div class="gallery">
     <style>
-      .gallery img {
+      /* Move filters to individual img elements to ensure they work */
+      .gallery img,
+      .gallery a img {
         width: 300px;
         height: 200px;
         object-fit: cover;
         border: 2px solid #03dac6;
         transition: transform 0.3s, filter 0.3s;
-        filter: sepia(100%) hue-rotate(180deg) saturate(200%);
+        filter: sepia(100%) hue-rotate(180deg) saturate(200%) !important;
+        -webkit-filter: sepia(100%) hue-rotate(180deg) saturate(200%) !important;
       }
 
-      .gallery img:hover {
+      .gallery img:hover,
+      .gallery a img:hover {
         transform: scale(1.05);
-        filter: sepia(100%) hue-rotate(180deg) saturate(200%);
+        filter: sepia(100%) hue-rotate(180deg) saturate(200%) !important;
+        -webkit-filter: sepia(100%) hue-rotate(180deg) saturate(200%) !important;
       }
 
-      /* Add a specific class for Flickr embeds to ensure filter persists */
+      /* Override any Flickr styles */
+      .flickr-embed-frame,
       .flickr-embed-frame img {
         filter: sepia(100%) hue-rotate(180deg) saturate(200%) !important;
+        -webkit-filter: sepia(100%) hue-rotate(180deg) saturate(200%) !important;
       }
     </style>
     <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53676844300/" title="Untitled"><img src="https://live.staticflickr.com/65535/53676844300_08ec72afe1_m.jpg" width="240" height="135" alt="Slides"></a>
