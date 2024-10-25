@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><base href="">
+<html><head><base href="">
   <title>Abandoned Muse</title>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron&amp;family=Roboto&amp;display=swap" rel="stylesheet">
   <style>
@@ -212,19 +212,10 @@
       background: #1e1f26;
       z-index: 10;
       transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+      align-items: center; /* Center items vertically */
     }
 
-    .nav-container--top-first {
-      position: fixed;
-      top: 75px;
-    }
-
-    .nav-container--top-second {
-      position: fixed;
-      top: 0;
-    }
-
-    /* Navigation Tabs */
+    /* Update the nav-tab styles to be more consistent */
     .nav-tab {
       flex: 1;
       display: flex;
@@ -233,8 +224,9 @@
       color: #03dac6;
       letter-spacing: 0.1rem;
       transition: all 0.5s ease;
-      font-size: 2vw;
+      font-size: 1.5vw; /* Set a consistent font size */
       padding: 0 1em; /* Added padding to create spacing */
+      white-space: nowrap; /* Prevent text wrapping */
     }
 
     .nav-tab:hover {
@@ -472,7 +464,8 @@
       }
 
       .nav-tab {
-        font-size: 4vw;
+        font-size: 2.5vw; /* Slightly larger but consistent on mobile */
+        padding: 0 0.5em;
       }
     }
 
@@ -567,8 +560,8 @@
     </h3>
     <div class="nav-container">
       <a class="nav-tab" href="#tab-about">ABOUT</a>
-      <a class="nav-tab" href="#tab-contact" style="font-size: 1.5vw;">CONTACT</a>
-      <a class="nav-tab" href="#tab-gallery" style="font-size: 1.5vw;">GALLERY</a>
+      <a class="nav-tab" href="#tab-contact">CONTACT</a>
+      <a class="nav-tab" href="#tab-gallery">GALLERY</a>
       <a class="nav-tab" href="#tab-blog">BLOG</a>
       <a class="nav-tab" href="#tab-video">VIDEO</a>
       <a class="nav-tab" href="#tab-books">BOOKS</a>
