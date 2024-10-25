@@ -13,8 +13,17 @@
       font-family: 'Roboto', sans-serif;
       background-color: #1e1f26;
       color: #faebd7;
-      max-width: calc(100% - 2000px); /* Account for left and right margins */
-      margin: 0 1000px; /* Add 1000px margins to left and right */
+    }
+
+    /* Add these styles to limit content width */
+    .main {
+      max-width: calc(100% - 2000px); /* Creates 1000px margins on each side */
+      margin: 0 auto;
+    }
+
+    .nav, .slider {
+      max-width: calc(100% - 2000px);
+      margin: 0 auto;
     }
 
     /* Navigation and Slider */
@@ -187,8 +196,7 @@
       display: flex;
       position: absolute;
       bottom: 0;
-      width: calc(100% - 2000px); /* Adjust nav container width to match body */
-      left: 1000px; /* Align with body margin */
+      width: 100%;
       height: 75px;
       box-shadow: 20px 20px 50px rgba(0, 0, 0, 0.5);
       background: #1e1f26;
@@ -261,15 +269,25 @@
       }
     }
 
-    @media (max-width: 3000px) { /* Add responsive breakpoint */
-      body {
-        max-width: calc(100% - 40px);
-        margin: 0 20px;
+    /* Max width for very large screens */
+    @media (max-width: 3000px) {
+      .main {
+        max-width: 1000px;
       }
+      
+      .nav, .slider {
+        max-width: 1000px;
+      }
+    }
 
-      .nav-container {
-        width: calc(100% - 40px);
-        left: 20px;
+    /* For smaller screens, allow content to be responsive */
+    @media (max-width: 1200px) {
+      .main {
+        max-width: 90%;
+      }
+      
+      .nav, .slider {
+        max-width: 90%;
       }
     }
 
@@ -546,59 +564,67 @@
   <main class="main">
     <!-- ABOUT Section -->
     <section class="slider" id="tab-about" style="text-align: justify; min-height: auto; padding: 2em 2em;">
-  <h1 class="glitch" data-text="ABOUT">ABOUT</h1>
-  <h2>Welcome to Abandoned Muse</h2>
-  <p>
-    Abandoned Muse is a liminal and abandoned artist that has been exploring abandoned places since 2004. 
-  </p>
-  <p>
-   I have a profound fascination with abandoned places and liminal spaces—those transient realms that exist on the threshold between the familiar and the unknown. Our journeys lead us through desolate buildings, overgrown structures, and silent corridors where time seems to stand still. By exploring these spaces, we seek to unveil the hidden narratives etched into their walls and the echoes of lives once lived.
-  </p>
-  <p>
-    Liminal places captivate us with their ambiguity and sense of transition. They are the in-between moments and locations that challenge our perceptions and inspire introspection. Through our art, we aim to capture the ephemeral beauty of these environments, inviting you to step into the void and embrace the unknown.
-  </p>
-  <p>
-    <iframe width="500" height="300" src="https://www.youtube.com/embed/8uQYUviGHAA?si=QDrdvgnitOvCwMZV" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
-</p></section>
+      <h1 class="glitch" data-text="ABOUT">ABOUT</h1>
+      <h2>Welcome to Abandoned Muse</h2>
+      <p>
+        Abandoned Muse is a liminal and abandoned artist that has been exploring abandoned places since 2004. 
+      </p>
+      <p>
+        I have a profound fascination with abandoned places and liminal spaces—those transient realms that exist on the threshold between the familiar and the unknown. Our journeys lead us through desolate buildings, overgrown structures, and silent corridors where time seems to stand still. By exploring these spaces, we seek to unveil the hidden narratives etched into their walls and the echoes of lives once lived.
+      </p>
+      <p>
+        Liminal places captivate us with their ambiguity and sense of transition. They are the in-between moments and locations that challenge our perceptions and inspire introspection. Through our art, we aim to capture the ephemeral beauty of these environments, inviting you to step into the void and embrace the unknown.
+      </p>
+      <p>
+        <iframe width="500" height="300" src="https://www.youtube.com/embed/8uQYUviGHAA?si=QDrdvgnitOvCwMZV" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+      </p>
+    </section>
     <!-- CONTACT Section -->
     <section class="slider" id="tab-contact" style="min-height: auto; padding: 2em;">
-  <h1 class="glitch" data-text="CONTACT">CONTACT</h1>
-  <h2>Get in Touch with Us</h2>
-  <form action="https://abandonedmuse.com/contact.php" method="post">
-    <label for="name">Name:</label>
-    <input type="text" id="name" name="name" required="">
-  
-    <label for="email">Email:</label>
-    <input type="email" id="email" name="email" required="">
-  
-    <label for="message">Message:</label>
-    <textarea id="message" name="message" rows="5" required=""></textarea>
-  
-    <button type="submit">Send Message</button>
-  </form>
-</section>
+      <h1 class="glitch" data-text="CONTACT">CONTACT</h1>
+      <h2>Get in Touch with Us</h2>
+      <form action="https://abandonedmuse.com/contact.php" method="post">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required="">
+      
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required="">
+      
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" rows="5" required=""></textarea>
+      
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
     <!-- GALLERY Section -->
-    
     <section class="slider" id="tab-gallery" style="min-height: auto; padding: 1em;">
-  <h1 class="glitch" data-text="GALLERY">GALLERY</h1>
-  <h2>Our Collection of Works</h2>
-  <div class="gallery">
-    <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53676844300/" title="Untitled"><img src="https://live.staticflickr.com/65535/53676844300_08ec72afe1_m.jpg" width="240" height="135" alt="Slides"></a><script async="" src="//embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
-    <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53657943407/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53657943407_5b05cfbc8a_m.jpg" width="240" height="135" alt="Twins"></a><script async="" src="//embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
-    <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53658803601/in/photostream/" title="Sinkhole"><img src="https://live.staticflickr.com/65535/53658803601_28b918a9c5_m.jpg" width="240" height="135" alt="Sinkhole"></a><script async="" src="//embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
-    <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53602500521/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53602500521_ebcd1a0312_m.jpg" width="240" height="135" alt="Glitch"></a><script async="" src="//embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
-    <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53326005253/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53326005253_b488356445_m.jpg" width="240" height="135" alt="Circus"></a><script async="" src="//embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
-    <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53324898312/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53324898312_02a999d24d_m.jpg" width="240" height="135" alt="Chair"></a><script async="" src="//embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
-    <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53326004398/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53326004398_f39c2c82d3_m.jpg" width="240" height="135" alt="Hands"></a><script async="" src="//embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
-    <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53326108869/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53326108869_d87b7031a6_m.jpg" width="240" height="135" alt="Motel"></a><script async="" src="//embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
-  </div>
-</section>
+      <h1 class="glitch" data-text="GALLERY">GALLERY</h1>
+      <h2>Our Collection of Works</h2>
+      <div class="gallery">
+        <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53676844300/" title="Untitled"><img src="https://live.staticflickr.com/65535/53676844300_08ec72afe1_m.jpg" width="240" height="135" alt="Slides"></a>
+        <script async="" src="//embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
+        <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53657943407/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53657943407_5b05cfbc8a_m.jpg" width="240" height="135" alt="Twins"></a>
+        <script async="" src="//embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
+        <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53658803601/in/photostream/" title="Sinkhole"><img src="https://live.staticflickr.com/65535/53658803601_28b918a9c5_m.jpg" width="240" height="135" alt="Sinkhole"></a>
+        <script async="" src="//embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
+        <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53602500521/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53602500521_ebcd1a0312_m.jpg" width="240" height="135" alt="Glitch"></a>
+        <script async="" src="//embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
+        <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53326005253/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53326005253_b488356445_m.jpg" width="240" height="135" alt="Circus"></a>
+        <script async="" src="//embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
+        <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53324898312/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53324898312_02a999d24d_m.jpg" width="240" height="135" alt="Chair"></a>
+        <script async="" src="//embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
+        <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53326004398/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53326004398_f39c2c82d3_m.jpg" width="240" height="135" alt="Hands"></a>
+        <script async="" src="//embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
+        <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53326108869/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53326108869_d87b7031a6_m.jpg" width="240" height="135" alt="Motel"></a>
+        <script async="" src="//embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
+      </div>
+    </section>
     <!-- BLOG Section add a table structure for the photos -->
     <section class="slider" id="tab-blog">
       <h1 class="glitch" data-text="BLOG">BLOG</h1>
       <h2>Latest Musings</h2>
       <article class="blog-post">
-         <img src="https://static.wixstatic.com/media/128e2e_cc68e828a62c4b4e85af98d8aa5a1b97~mv2.jpeg/v1/fill/w_3040,h_1332,fp_0.50_0.50,q_90,enc_auto/128e2e_cc68e828a62c4b4e85af98d8aa5a1b97~mv2.jpeg" height="300">
+        <img src="https://static.wixstatic.com/media/128e2e_cc68e828a62c4b4e85af98d8aa5a1b97~mv2.jpeg/v1/fill/w_3040,h_1332,fp_0.50_0.50,q_90,enc_auto/128e2e_cc68e828a62c4b4e85af98d8aa5a1b97~mv2.jpeg" height="300">
         <h3><a href="https://tvelazcowriter.wixsite.com/main/post/the-scariest-abandoned-places-in-the-world">THE SCARIEST ABANDONED PLACES IN THE WORLD</a></h3>
        
         <p>
@@ -610,12 +636,12 @@
         <img src="https://static.wixstatic.com/media/128e2e_f33313e464db4ce3a1be18f47381a857~mv2_d_2560_1440_s_2.jpg/v1/fill/w_2560,h_1122,fp_0.50_0.50,q_90,enc_auto/128e2e_f33313e464db4ce3a1be18f47381a857~mv2_d_2560_1440_s_2.jpg" height="300">
         <h3><a href="https://tvelazcowriter.wixsite.com/main/post/2018/04/03/out-of-body-dreams-and-the-black-eyed-children">OUT OF BODY DREAMS</a></h3>
         <p>
-        When I was younger, I used to meditate a lot. It got to a point where I got pretty good at it. I was able to go out of body several...
+          When I was younger, I used to meditate a lot. It got to a point where I got pretty good at it. I was able to go out of body several...
         </p>
         <a href="https://tvelazcowriter.wixsite.com/main/post/2018/04/03/out-of-body-dreams-and-the-black-eyed-children">Read more</a>
       </article>
       <article class="blog-post">
-         <img src="https://static.wixstatic.com/media/128e2e_ca7320fa497c495f9725f7a0abbd27aa~mv2_d_3724_2096_s_2.jpg/v1/fill/w_3040,h_1332,fp_0.50_0.50,q_90,enc_auto/128e2e_ca7320fa497c495f9725f7a0abbd27aa~mv2_d_3724_2096_s_2.jpg" height="300">
+        <img src="https://static.wixstatic.com/media/128e2e_ca7320fa497c495f9725f7a0abbd27aa~mv2_d_3724_2096_s_2.jpg/v1/fill/w_3040,h_1332,fp_0.50_0.50,q_90,enc_auto/128e2e_ca7320fa497c495f9725f7a0abbd27aa~mv2_d_3724_2096_s_2.jpg" height="300">
         <h3><a href="https://tvelazcowriter.wixsite.com/main/post/2018/04/03/how-to-develop-black-and-white-film">HOW TO DEVELOP BLACK AND WHITE FILM</a></h3>
         <p>
           This recipe is for 2 rolls of Tri-X 400 film. 8oz dektol 8oz water 72 degrees Timer at 8 minutes 15 seconds twist and invert Then leave...
@@ -628,52 +654,54 @@
       <h1 class="glitch" data-text="VIDEOS">VIDEOS</h1>
       <h2>Watch Our Latest Creations</h2>
       <div class="video-gallery">
-      <iframe width="560" height="315" src="https://www.youtube.com/embed/3oDl8rBv6v0?si=4I7-XIsSqtNEQf5Y" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
-<iframe width="560" height="315" src="https://www.youtube.com/embed/videoseries?si=S3HfX1P2Uf0Ub4KJ&amp;list=PLiR4pCmlm8vjPS6giJ4FaLN2Re4GPDO4Y" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/3oDl8rBv6v0?si=4I7-XIsSqtNEQf5Y" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/videoseries?si=S3HfX1P2Uf0Ub4KJ&amp;list=PLiR4pCmlm8vjPS6giJ4FaLN2Re4GPDO4Y" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
         <iframe width="560" height="315" src="https://www.youtube.com/embed/videoseries?si=shqV5PwiAW7xz3-6&amp;list=PLiR4pCmlm8vhiBxdpclT4BCfJN8JS1qky" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
       </div>
     </section>
     <!-- BOOKS Section -->
     <section class="slider" id="tab-books" style="min-height: auto; padding: 2em;">
-  <h1 class="glitch" data-text="BOOKS">BOOKS</h1>
-  <h2>Abandoned Miami Books</h2>
-  <div class="books-gallery">
-    <div class="book-item">
-      <a href="https://www.amazon.com/stores/author/B07VZ1QD4Z/allbooks?ingress=0&amp;visitId=c1e8ff21-add8-43ed-9fd7-3a0585426d5c&amp;store_ref=ap_rdr&amp;ref_=ap_rdr">
-        <img src="https://m.media-amazon.com/images/I/41M61aLWuQL._SY291_BO1,204,203,200_QL40_ML2_.jpg" alt="Book cover" width="200" height="291">
-      </a>
-    </div>
-    <div class="book-item">
-      <a href="https://www.amazon.com/stores/author/B07VZ1QD4Z/allbooks?ingress=0&amp;visitId=c1e8ff21-add8-43ed-9fd7-3a0585426d5c&amp;store_ref=ap_rdr&amp;ref_=ap_rdr">
-        <img src="https://m.media-amazon.com/images/I/516L6MMuonL._SX349_BO1,204,203,200_.jpg" alt="Book cover" width="349" height="400">
-      </a>
-    </div>
-  </div>
-</section>
+      <h1 class="glitch" data-text="BOOKS">BOOKS</h1>
+      <h2>Abandoned Miami Books</h2>
+      <div class="books-gallery">
+        <div class="book-item">
+          <a href="https://www.amazon.com/stores/author/B07VZ1QD4Z/allbooks?ingress=0&amp;visitId=c1e8ff21-add8-43ed-9fd7-3a0585426d5c&amp;store_ref=ap_rdr&amp;ref_=ap_rdr">
+            <img src="https://m.media-amazon.com/images/I/41M61aLWuQL._SY291_BO1,204,203,200_QL40_ML2_.jpg" alt="Book cover" width="200" height="291">
+          </a>
+        </div>
+        <div class="book-item">
+          <a href="https://www.amazon.com/stores/author/B07VZ1QD4Z/allbooks?ingress=0&amp;visitId=c1e8ff21-add8-43ed-9fd7-3a0585426d5c&amp;store_ref=ap_rdr&amp;ref_=ap_rdr">
+            <img src="https://m.media-amazon.com/images/I/516L6MMuonL._SX349_BO1,204,203,200_.jpg" alt="Book cover" width="349" height="400">
+          </a>
+        </div>
+      </div>
+    </section>
     <!-- MUSIC Section -->
     <section class="slider" id="tab-music" style="min-height: 60vh;">
-  <h1 class="glitch" data-text="MUSIC">MUSIC</h1><p></p>
-  <h2>Listen to My Music</h2>
-  <div class="music-embeds" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2em; max-width: 800px; margin: 0 auto; padding: 2em; justify-items: center; align-items: center;">
-    <!-- Spotify Embed -->
-    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/0X8twmNc81cZrPa8glQ7xI?utm_source=generator" width="350" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      <h1 class="glitch" data-text="MUSIC">MUSIC</h1>
+      <p></p>
+      <h2>Listen to My Music</h2>
+      <div class="music-embeds" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2em; max-width: 800px; margin: 0 auto; padding: 2em; justify-items: center; align-items: center;">
+        <!-- Spotify Embed -->
+        <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/0X8twmNc81cZrPa8glQ7xI?utm_source=generator" width="350" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
 
-    <!-- SoundCloud Embed -->
-    <iframe width="340" height="152" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1653730545&amp;color=%23ff5500&amp;auto_play=false&amp;hide_related=false&amp;show_comments=true&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=true&amp;visual=true"></iframe>
-</div>
-</section>
+        <!-- SoundCloud Embed -->
+        <iframe width="340" height="152" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1653730545&amp;color=%23ff5500&amp;auto_play=false&amp;hide_related=false&amp;show_comments=true&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=true&amp;visual=true"></iframe>
+      </div>
+    </section>
   </main>
   <canvas class="background"></canvas>
   <footer class="social-footer">
     <div class="social-embeds" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2em; max-width: 800px; margin: 0 auto; padding: 2em; justify-items: center; align-items: center;">
-  <!-- Twitter Embed -->
-  <blockquote class="twitter-tweet" data-media-max-height="300" data-media-max-width="200"><p lang="en" dir="ltr">How did you end up here? <a href="https://t.co/Obginke62q">pic.twitter.com/Obginke62q</a></p>— Abandoned Muse (@_abandonedmuse) <a href="https://twitter.com/_abandonedmuse/status/1831411147540722124?ref_src=twsrc%5Etfw">September 4, 2024</a></blockquote> <script async="" src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+      <!-- Twitter Embed -->
+      <blockquote class="twitter-tweet" data-media-max-height="300" data-media-max-width="200"><p lang="en" dir="ltr">How did you end up here? <a href="https://t.co/Obginke62q">pic.twitter.com/Obginke62q</a></p>— Abandoned Muse (@_abandonedmuse) <a href="https://twitter.com/_abandonedmuse/status/1831411147540722124?ref_src=twsrc%5Etfw">September 4, 2024</a></blockquote> <script async="" src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 
-  <!-- Additional social media embed can go in second column -->
-  <div style="width: 100%; height: 100%; display: flex; justify-content: center; align-items: center;">
-    <a class="twitter-timeline" data-width="340" data-height="500" href="https://twitter.com/_abandonedmuse?ref_src=twsrc%5Etfw">Tweets by Abandoned Muse</a>
-  </div>
-</div></footer>
+      <!-- Additional social media embed can go in second column -->
+      <div style="width: 100%; height: 100%; display: flex; justify-content: center; align-items: center;">
+        <a class="twitter-timeline" data-width="340" data-height="500" href="https://twitter.com/_abandonedmuse?ref_src=twsrc%5Etfw">Tweets by Abandoned Muse</a>
+      </div>
+    </div>
+  </footer>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/particlesjs/2.2.3/particles.min.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function() {
