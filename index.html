@@ -204,7 +204,7 @@
     /* Navigation Container */
     .nav-container {
       display: flex;
-      position: absolute;
+      position: fixed; /* Changed from absolute to fixed */
       bottom: 0;
       width: 100%;
       height: 75px;
@@ -213,9 +213,11 @@
       z-index: 10;
       transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
       align-items: center; /* Center items vertically */
+      justify-content: center; /* Added center justification */
+      padding: 0 20px; /* Added padding */
     }
 
-    /* Update the nav-tab styles to be more consistent */
+    /* Update the nav-tab styles for better responsiveness */
     .nav-tab {
       flex: 1;
       display: flex;
@@ -224,9 +226,10 @@
       color: #03dac6;
       letter-spacing: 0.1rem;
       transition: all 0.5s ease;
-      font-size: 1.5vw; /* Set a consistent font size */
-      padding: 0 1em; /* Added padding to create spacing */
+      font-size: 16px; /* Changed to fixed pixel size */
+      padding: 0 15px;
       white-space: nowrap; /* Prevent text wrapping */
+      min-width: fit-content; /* Ensures text doesn't get cut off */
     }
 
     .nav-tab:hover {
@@ -464,8 +467,23 @@
       }
 
       .nav-tab {
-        font-size: 2.5vw; /* Slightly larger but consistent on mobile */
-        padding: 0 0.5em;
+        font-size: 14px; /* Slightly smaller but still readable on mobile */
+        padding: 0 10px;
+        letter-spacing: 0.05rem;
+      }
+    }
+
+    /* Add new media query for very small screens */
+    @media (max-width: 480px) {
+      .nav-container {
+        overflow-x: auto; /* Allow horizontal scrolling if needed */
+        justify-content: flex-start; /* Start from left when scrolling */
+      }
+      
+      .nav-tab {
+        font-size: 12px;
+        padding: 0 8px;
+        flex: 0 0 auto; /* Don't allow shrinking */
       }
     }
 
