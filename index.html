@@ -649,6 +649,17 @@
         padding: 15px;
         border: 2px solid #222;
         border-radius: 5px;
+        width: 100%;
+        aspect-ratio: 16/9;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .cctv-container img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover;
       }
 
       .cctv-header {
@@ -657,7 +668,7 @@
         left: 10px;
         color: #fff;
         font-family: 'Courier New', monospace;
-        font-size: 12px;
+        font-size: clamp(10px, 1vw, 14px);
         z-index: 2;
         text-shadow: 0 0 2px #fff;
         display: flex;
@@ -679,8 +690,26 @@
         right: 10px;
         color: #fff;
         font-family: 'Courier New', monospace;
-        font-size: 12px;
+        font-size: clamp(10px, 1vw, 14px);
         z-index: 2;
+      }
+
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      @media (max-width: 768px) {
+        .gallery {
+          grid-template-columns: 1fr;
+        }
+        
+        .cctv-container {
+          max-width: 100%;
+        }
       }
 
       @keyframes blink {
@@ -710,7 +739,7 @@
         CAM_01 [RECORDING]
       </div>
       <div class="cctv-scan"></div>
-      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53676844300/" title="Untitled"><img src="https://live.staticflickr.com/65535/53676844300_08ec72afe1_m.jpg" width="240" height="135" alt="Slides"></a>
+      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53676844300/" title="Untitled"><img src="https://live.staticflickr.com/65535/53676844300_08ec72afe1_m.jpg" alt="Slides"></a>
       <div class="cctv-timestamp" id="timestamp1"></div>
     </div>
     <div class="cctv-container">
@@ -719,17 +748,16 @@
         CAM_02 [RECORDING]
       </div>
       <div class="cctv-scan"></div>
-      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53657943407/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53657943407_5b05cfbc8a_m.jpg" width="240" height="135" alt="Twins"></a>
+      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53657943407/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53657943407_5b05cfbc8a_m.jpg" alt="Twins"></a>
       <div class="cctv-timestamp" id="timestamp2"></div>
     </div>
-    <!-- Repeat for all other images while preserving their links -->
     <div class="cctv-container">
       <div class="cctv-header">
         <span class="recording-dot"></span>
         CAM_03 [RECORDING]
       </div>
       <div class="cctv-scan"></div>
-      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53658803601/in/photostream/" title="Sinkhole"><img src="https://live.staticflickr.com/65535/53658803601_28b918a9c5_m.jpg" width="240" height="135" alt="Sinkhole"></a>
+      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53658803601/in/photostream/" title="Sinkhole"><img src="https://live.staticflickr.com/65535/53658803601_28b918a9c5_m.jpg" alt="Sinkhole"></a>
       <div class="cctv-timestamp" id="timestamp3"></div>
     </div>
     <div class="cctv-container">
@@ -738,7 +766,7 @@
         CAM_04 [RECORDING]
       </div>
       <div class="cctv-scan"></div>
-      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53602500521/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53602500521_ebcd1a0312_m.jpg" width="240" height="135" alt="Glitch"></a>
+      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53602500521/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53602500521_ebcd1a0312_m.jpg" alt="Glitch"></a>
       <div class="cctv-timestamp" id="timestamp4"></div>
     </div>
     <div class="cctv-container">
@@ -747,7 +775,7 @@
         CAM_05 [RECORDING]
       </div>
       <div class="cctv-scan"></div>
-      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53326005253/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53326005253_b488356445_m.jpg" width="240" height="135" alt="Circus"></a>
+      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53326005253/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53326005253_b488356445_m.jpg" alt="Circus"></a>
       <div class="cctv-timestamp" id="timestamp5"></div>
     </div>
     <div class="cctv-container">
@@ -756,7 +784,7 @@
         CAM_06 [RECORDING]
       </div>
       <div class="cctv-scan"></div>
-      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53324898312/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53324898312_02a999d24d_m.jpg" width="240" height="135" alt="Chair"></a>
+      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53324898312/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53324898312_02a999d24d_m.jpg" alt="Chair"></a>
       <div class="cctv-timestamp" id="timestamp6"></div>
     </div>
     <div class="cctv-container">
@@ -765,7 +793,7 @@
         CAM_07 [RECORDING]
       </div>
       <div class="cctv-scan"></div>
-      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53326004398/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53326004398_f39c2c82d3_m.jpg" width="240" height="135" alt="Hands"></a>
+      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53326004398/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53326004398_f39c2c82d3_m.jpg" alt="Hands"></a>
       <div class="cctv-timestamp" id="timestamp7"></div>
     </div>
     <div class="cctv-container">
@@ -774,30 +802,10 @@
         CAM_08 [RECORDING]
       </div>
       <div class="cctv-scan"></div>
-      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53326108869/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53326108869_d87b7031a6_m.jpg" width="240" height="135" alt="Motel"></a>
+      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53326108869/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53326108869_d87b7031a6_m.jpg" alt="Motel"></a>
       <div class="cctv-timestamp" id="timestamp8"></div>
     </div>
   </div>
-  <script>
-    function updateTimestamps() {
-      const now = new Date();
-      const timestampElements = document.querySelectorAll('.cctv-timestamp');
-      timestampElements.forEach(el => {
-        el.textContent = now.toLocaleString('en-US', {
-          year: 'numeric',
-          month: '2-digit',
-          day: '2-digit',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: false
-        });
-      });
-    }
-    
-    setInterval(updateTimestamps, 1000);
-    updateTimestamps();
-  </script>
 </section>
     <!-- BLOG Section add a table structure for the photos -->
     <section class="slider" id="tab-blog" style="min-height: auto; padding: 4em 2em;">
