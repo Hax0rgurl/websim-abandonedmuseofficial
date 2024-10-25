@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><base href="">
+<html><head><base href="">
   <title>Abandoned Muse</title>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron&amp;family=Roboto&amp;display=swap" rel="stylesheet">
   <style>
@@ -17,7 +17,8 @@
 
     /* Update main content width and centering */
     .main {
-      max-width: calc(100% - 2000px); /* Creates 1000px margins on each side */
+      padding-top: 75px; /* Add padding to account for fixed nav */
+      max-width: 1200px; /* Updated max-width */
       margin: 0 auto;
     }
 
@@ -26,14 +27,44 @@
       margin: 0 auto;
     }
 
+    /* Update nav-container positioning and style */
+    .nav-container {
+      display: flex;
+      position: fixed;
+      top: 0; /* Change from bottom to top */
+      width: 100%;
+      height: 75px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      background: #1e1f26;
+      z-index: 1000; /* Ensure it stays on top */
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+    }
+
     /* Make all content sections consistent */
     .slider {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
+      margin: 85px auto 20px; /* Add margin to account for fixed nav */
       padding: 2em;
+      background: rgba(30, 31, 38, 0.95); /* Slightly transparent background */
+      border: 1px solid #03dac6;
+      border-radius: 8px;
+      box-shadow: 0 0 20px rgba(3, 218, 198, 0.2);
       min-height: auto;
+      max-width: calc(100% - 40px); /* Add some side margins */
+      backdrop-filter: blur(5px);
+    }
+
+    /* Update main content spacing */
+    .main {
+      padding-top: 75px; /* Add padding to account for fixed nav */
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Add dividers between sections */
+    .slider:not(:last-child) {
+      margin-bottom: 30px; /* Space between sections */
     }
 
     /* Navigation and Slider */
@@ -213,22 +244,6 @@
     a {
       text-decoration: none;
       color: inherit;
-    }
-
-    /* Navigation Container */
-    .nav-container {
-      display: flex;
-      position: fixed; /* Changed from absolute to fixed */
-      bottom: 0;
-      width: 100%;
-      height: 75px;
-      box-shadow: 20px 20px 50px rgba(0, 0, 0, 0.5);
-      background: #1e1f26;
-      z-index: 10;
-      transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
-      align-items: center; /* Center items vertically */
-      justify-content: center; /* Added center justification */
-      padding: 0 20px; /* Added padding */
     }
 
     /* Update the nav-tab styles for better responsiveness */
@@ -585,7 +600,7 @@
       <a class="nav-tab" href="#tab-music">MUSIC</a>
       <span class="nav-tab-slider"></span>
     </div>
-</section>
+  </section>
   <main class="main">
     <!-- ABOUT Section -->
     <section class="slider" id="tab-about" style="text-align: left; min-height: auto; padding-right: 2em;">
@@ -646,34 +661,33 @@
     </section>
     <!-- BLOG Section add a table structure for the photos -->
     <section class="slider" id="tab-blog" style="min-height: auto; padding: 4em 2em;">
-  <h1 class="glitch" data-text="BLOG">BLOG</h1>
-  <h2>Latest Musings</h2>
-  <article class="blog-post" style="text-align: left; margin: 2em auto; max-width: 100%;">
-    <img src="https://static.wixstatic.com/media/128e2e_cc68e828a62c4b4e85af98d8aa5a1b97~mv2.jpeg/v1/fill/w_3040,h_1332,fp_0.50_0.50,q_90,enc_auto/128e2e_cc68e828a62c4b4e85af98d8aa5a1b97~mv2.jpeg" style="max-width: 100%; height: auto; margin-bottom: 1em;">
-    <h3><a href="https://tvelazcowriter.wixsite.com/main/post/the-scariest-abandoned-places-in-the-world">THE SCARIEST ABANDONED PLACES IN THE WORLD</a></h3>
-    
-    <p style="margin: 1em 0;">
-      Have you ever been curious about abandoned places? Do you love the thrill of urban exploring and uncovering forgotten stories? Then join me!
-    </p>
-    <a href="https://tvelazcowriter.wixsite.com/main/post/the-scariest-abandoned-places-in-the-world">Read more</a>
-  </article>
-  <article class="blog-post" style="text-align: left; margin: 2em auto; max-width: 100%;">
-    <img src="https://static.wixstatic.com/media/128e2e_f33313e464db4ce3a1be18f47381a857~mv2_d_2560_1440_s_2.jpg/v1/fill/w_2560,h_1122,fp_0.50_0.50,q_90,enc_auto/128e2e_f33313e464db4ce3a1be18f47381a857~mv2_d_2560_1440_s_2.jpg" style="max-width: 100%; height: auto; margin-bottom: 1em;">
-    <h3><a href="https://tvelazcowriter.wixsite.com/main/post/2018/04/03/out-of-body-dreams-and-the-black-eyed-children">OUT OF BODY DREAMS</a></h3>
-    <p style="margin: 1em 0;">
-      When I was younger, I used to meditate a lot. It got to a point where I got pretty good at it. I was able to go out of body several...
-    </p>
-    <a href="https://tvelazcowriter.wixsite.com/main/post/2018/04/03/out-of-body-dreams-and-the-black-eyed-children">Read more</a>
-  </article>
-  <article class="blog-post" style="text-align: left; margin: 2em auto; max-width: 100%;">
-    <img src="https://static.wixstatic.com/media/128e2e_ca7320fa497c495f9725f7a0abbd27aa~mv2_d_3724_2096_s_2.jpg/v1/fill/w_3040,h_1332,fp_0.50_0.50,q_90,enc_auto/128e2e_ca7320fa497c495f9725f7a0abbd27aa~mv2_d_3724_2096_s_2.jpg" style="max-width: 100%; height: auto; margin-bottom: 1em;">
-    <h3><a href="https://tvelazcowriter.wixsite.com/main/post/2018/04/03/how-to-develop-black-and-white-film">HOW TO DEVELOP BLACK AND WHITE FILM</a></h3>
-    <p style="margin: 1em 0;">
-      This recipe is for 2 rolls of Tri-X 400 film. 8oz dektol 8oz water 72 degrees Timer at 8 minutes 15 seconds twist and invert Then leave...
-    </p>
-    <a href="https://tvelazcowriter.wixsite.com/main/post/2018/04/03/how-to-develop-black-and-white-film">Read more</a>
-  </article>
-</section>
+      <h1 class="glitch" data-text="BLOG">BLOG</h1>
+      <h2>Latest Musings</h2>
+      <article class="blog-post" style="text-align: left; margin: 2em auto; max-width: 100%;">
+        <img src="https://static.wixstatic.com/media/128e2e_cc68e828a62c4b4e85af98d8aa5a1b97~mv2.jpeg/v1/fill/w_3040,h_1332,fp_0.50_0.50,q_90,enc_auto/128e2e_cc68e828a62c4b4e85af98d8aa5a1b97~mv2.jpeg" style="max-width: 100%; height: auto; margin-bottom: 1em;">
+        <h3><a href="https://tvelazcowriter.wixsite.com/main/post/the-scariest-abandoned-places-in-the-world">THE SCARIEST ABANDONED PLACES IN THE WORLD</a></h3>
+        <p style="margin: 1em 0;">
+          Have you ever been curious about abandoned places? Do you love the thrill of urban exploring and uncovering forgotten stories? Then join me!
+        </p>
+        <a href="https://tvelazcowriter.wixsite.com/main/post/the-scariest-abandoned-places-in-the-world">Read more</a>
+      </article>
+      <article class="blog-post" style="text-align: left; margin: 2em auto; max-width: 100%;">
+        <img src="https://static.wixstatic.com/media/128e2e_f33313e464db4ce3a1be18f47381a857~mv2_d_2560_1440_s_2.jpg/v1/fill/w_2560,h_1122,fp_0.50_0.50,q_90,enc_auto/128e2e_f33313e464db4ce3a1be18f47381a857~mv2_d_2560_1440_s_2.jpg" style="max-width: 100%; height: auto; margin-bottom: 1em;">
+        <h3><a href="https://tvelazcowriter.wixsite.com/main/post/2018/04/03/out-of-body-dreams-and-the-black-eyed-children">OUT OF BODY DREAMS</a></h3>
+        <p style="margin: 1em 0;">
+          When I was younger, I used to meditate a lot. It got to a point where I got pretty good at it. I was able to go out of body several...
+        </p>
+        <a href="https://tvelazcowriter.wixsite.com/main/post/2018/04/03/out-of-body-dreams-and-the-black-eyed-children">Read more</a>
+      </article>
+      <article class="blog-post" style="text-align: left; margin: 2em auto; max-width: 100%;">
+        <img src="https://static.wixstatic.com/media/128e2e_ca7320fa497c495f9725f7a0abbd27aa~mv2_d_3724_2096_s_2.jpg/v1/fill/w_3040,h_1332,fp_0.50_0.50,q_90,enc_auto/128e2e_ca7320fa497c495f9725f7a0abbd27aa~mv2_d_3724_2096_s_2.jpg" style="max-width: 100%; height: auto; margin-bottom: 1em;">
+        <h3><a href="https://tvelazcowriter.wixsite.com/main/post/2018/04/03/how-to-develop-black-and-white-film">HOW TO DEVELOP BLACK AND WHITE FILM</a></h3>
+        <p style="margin: 1em 0;">
+          This recipe is for 2 rolls of Tri-X 400 film. 8oz dektol 8oz water 72 degrees Timer at 8 minutes 15 seconds twist and invert Then leave...
+        </p>
+        <a href="https://tvelazcowriter.wixsite.com/main/post/2018/04/03/how-to-develop-black-and-white-film">Read more</a>
+      </article>
+    </section>
     <!-- VIDEOS Section -->
     <section class="slider" id="tab-video">
       <h1 class="glitch" data-text="VIDEOS">VIDEOS</h1>
