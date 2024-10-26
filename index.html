@@ -592,16 +592,20 @@
       width: 100%;
       max-width: 800px;
       margin: 0 auto;
-      padding: 20px;
+      padding: 20px 40px 20px 20px;
     }
 
+    /* Add media queries for gallery responsiveness */
     @media (max-width: 768px) {
       .gallery {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        padding: 15px;
       }
+      
       .cctv-container {
         width: 100%;
       }
+      
       .cctv-container img {
         width: 100%;
         height: auto;
@@ -611,6 +615,8 @@
     @media (max-width: 480px) {
       .gallery {
         grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 10px;
       }
     }
 
@@ -763,7 +769,7 @@
     <section class="slider" id="tab-gallery">
   <h1 class="glitch" data-text="LIVE FEED">LIVE FEED</h1>
   <h2>CCTV MONITORING STATION</h2>
-  <div class="gallery" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; width: 100%; max-width: 800px;">
+  <div class="gallery">
     <div class="cctv-container">
       <div class="cctv-header">
         <span class="recording-dot"></span>
