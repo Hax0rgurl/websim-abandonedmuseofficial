@@ -22,24 +22,17 @@
 
     /* Update the spacing for the hero section */
     section.slider.nav#home {
-      margin-bottom: 20px;
+      margin-bottom: 20px; /* Reduced from 40px */
     }
 
     /* Update main content spacing */
     .main {
-      padding-top: 20px;
-      max-width: 1000px;
-      margin: 0 auto;
-      width: calc(100% - 40px);
+      padding-top: 20px; /* Reduced from 75px */
     }
 
     /* Update general section spacing */
     .nav, .slider {
-      margin: 20px auto;
-      max-width: calc(100% - 40px);
-      width: calc(100% - 40px);
-      margin-left: auto;
-      margin-right: auto;
+      margin: 20px auto; /* Standardize margins between sections */
     }
 
     /* First section after nav should have less top margin */
@@ -47,10 +40,16 @@
       margin-top: 0;
     }
 
-    /* Make slider sections more compact */
-    .slider {
-      padding: 2em 1.5em;
-      min-height: auto;
+    /* Update main content width and centering */
+    .main {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .nav, .slider {
+      max-width: 1000px;
+      width: calc(100% - 40px);
+      margin: 85px auto 20px;
     }
 
     /* Update nav-container positioning and style */
@@ -403,16 +402,14 @@
 
     /* Music Embeds */
     .music-embeds {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 2em;
-      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2em;
+      justify-items: center;
       align-items: center;
-    }
-
-    .music-embeds iframe {
-      width: 100%;
-      max-width: 350px;
     }
 
     /* Footer Styles */
@@ -502,6 +499,11 @@
       animation: textShadow 1.6s infinite;
     }
 
+    /* Add top padding to slider sections */
+    .slider {
+      padding-top: 75px;
+    }
+
     /* Media Queries */
     @media (max-width: 800px) {
       .glitch:before,
@@ -512,58 +514,90 @@
       .nav h1,
       .slider h1 {
         font-size: 8vw;
-        letter-spacing: 0.3rem;
-      }
-      
-      .slider {
-        padding: 3em 1.5em;
-      }
-    }
-
-    /* Add new media query for very small screens */
-    @media (max-width: 480px) {
-      .nav-container {
-        overflow-x: auto;
-        justify-content: flex-start;
-      }
-      
-      .nav-tab {
-        font-size: 12px;
-        padding: 0 8px;
-        flex: 0 0 auto;
+        letter-spacing: 0.2rem;
       }
       
       .slider {
         padding: 2em 1em;
-        margin: 75px auto 15px;
-      }
-      
-      iframe {
-        max-width: 100%;
-        height: auto;
-      }
-      
-      .blog-post img {
-        height: auto;
-      }
-    }
-
-    /* Max width for very large screens */
-    @media (max-width: 3000px) {
-      .main {
-        max-width: 1000px;
-      }
-      
-      .nav, .slider {
-        max-width: 1000px;
-      }
-    }
-
-    /* For smaller screens, allow content to be responsive */
-    @media (max-width: 1200px) {
-      .main, .nav, .slider {
-        max-width: calc(100% - 40px);
+        margin: 75px 20px 20px;
         width: calc(100% - 40px);
+      }
+
+      .nav-container {
+        padding: 0 10px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .nav-tab {
+        font-size: 14px;
+        padding: 0 10px;
+        white-space: nowrap;
+      }
+
+      .music-embeds {
+        grid-template-columns: 1fr;
+        gap: 1em;
+      }
+
+      .books-gallery {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+        padding: 10px;
+      }
+
+      .social-embeds {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav h1,
+      .slider h1 {
+        font-size: 10vw;
+      }
+
+      .slider {
+        padding: 1.5em 1em;
+        margin: 75px 10px 15px;
+        width: calc(100% - 20px);
+      }
+
+      .nav-tab {
+        font-size: 12px;
+        padding: 0 8px;
+      }
+
+      iframe {
+        width: 100% !important;
+        max-width: 340px;
+      }
+
+      .cctv-container {
+        width: 100%;
+      }
+    }
+
+    /* Base container responsiveness */
+    .main, .nav, .slider {
+      width: 100%;
+      max-width: 1000px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 20px;
+      padding-right: 20px;
+      box-sizing: border-box;
+    }
+
+    @media (min-width: 1200px) {
+      .main, .nav, .slider {
+        padding-left: 0;
+        padding-right: 0;
       }
     }
 
@@ -837,7 +871,7 @@
         CAM_09 [RECORDING]
       </div>
       <div class="cctv-scan"></div>
-      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53326098747/in/photostream/" title="Untitled"><img data-src="https://live.staticflickr.com/65535/53326098747_4df4e6cdb0_m.jpg" width="200" height="112" alt="Abandoned Hospital"></a>
+      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53324898747/in/photostream/" title="Untitled"><img data-src="https://live.staticflickr.com/65535/53324898747_4df4e6cdb0_m.jpg" width="200" height="112" alt="Abandoned Hospital"></a>
       <div class="cctv-timestamp" id="timestamp9"></div>
     </div>
   </div>
