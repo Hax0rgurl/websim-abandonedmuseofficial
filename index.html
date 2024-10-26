@@ -17,14 +17,14 @@
 
     /* Update main content width and centering */
     .main {
-      padding-top: 75px; /* Add padding to account for fixed nav */
-      max-width: 1000px; /* Updated max-width */
+      padding-top: 75px;
+      max-width: 1000px;
       margin: 0 auto;
     }
 
     .nav, .slider {
-      max-width: 1000px; /* Set consistent max-width */
-      width: calc(100% - 40px); /* Add consistent side margins */
+      max-width: 1000px;
+      width: calc(100% - 40px);
       margin: 85px auto 20px;
     }
 
@@ -32,13 +32,13 @@
     .nav-container {
       display: flex;
       position: fixed;
-      top: 0; /* Change from bottom to top */
-      width: 100%; /* Full width for nav container */
-      max-width: none; /* Remove max-width constraint */
+      top: 0;
+      width: 100%;
+      max-width: none;
       height: 75px;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
       background: #1e1f26;
-      z-index: 1000; /* Ensure it stays on top */
+      z-index: 1000;
       align-items: center;
       justify-content: center;
       padding: 0 20px;
@@ -46,20 +46,19 @@
 
     /* Make all content sections consistent */
     .slider {
-      margin: 85px auto 20px; /* Add margin to account for fixed nav */
-      padding: 4em 2em; /* Consistent padding top/bottom and left/right */
-      background: rgba(30, 31, 38, 0.95); /* Slightly transparent background */
+      padding: 4em 2em;
+      background: rgba(30, 31, 38, 0.95);
       border: 1px solid #03dac6;
       border-radius: 8px;
       box-shadow: 0 0 20px rgba(3, 218, 198, 0.2);
       min-height: auto;
-      max-width: calc(100% - 40px); /* Add some side margins */
+      max-width: calc(100% - 40px);
       backdrop-filter: blur(5px);
     }
 
     /* Add dividers between sections */
     .slider:not(:last-child) {
-      margin-bottom: 30px; /* Space between sections */
+      margin-bottom: 30px;
     }
 
     /* Navigation and Slider */
@@ -72,7 +71,6 @@
       min-height: 100vh;
       position: relative;
       text-align: center;
-      padding: 0 2em;
       overflow: hidden;
     }
 
@@ -115,9 +113,9 @@
       z-index: 3;
       text-shadow: 0 0 5px #03dac6, 0 0 10px #03dac6, 0 0 20px #03dac6, 0 0 40px #ff0266, 0 0 80px #ff0266, 0 0 90px #ff0266, 0 0 100px #ff0266, 0 0 150px #ff0266;
       animation: textShadow 1.6s infinite;
-      position: relative; /* Add this */
-      overflow: hidden; /* Add this */
-      white-space: nowrap; /* Add this */
+      position: relative;
+      overflow: hidden;
+      white-space: nowrap;
     }
 
     /* Update the glitch effect to prevent doubling */
@@ -126,9 +124,9 @@
       content: attr(data-text);
       position: absolute;
       left: 0;
-      top: 0; /* Add this */
-      width: 100%; /* Add this */
-      height: 100%; /* Add this */
+      top: 0;
+      width: 100%;
+      height: 100%;
     }
 
     @keyframes textShadow {
@@ -250,10 +248,10 @@
       color: #03dac6;
       letter-spacing: 0.1rem;
       transition: all 0.5s ease;
-      font-size: 16px; /* Changed to fixed pixel size */
+      font-size: 16px;
       padding: 0 15px;
-      white-space: nowrap; /* Prevent text wrapping */
-      min-width: fit-content; /* Ensures text doesn't get cut off */
+      white-space: nowrap;
+      min-width: fit-content;
     }
 
     .nav-tab:hover {
@@ -282,9 +280,9 @@
 
     /* Blog */
     .blog-post {
-      max-width: 800px;
-      margin: 1em auto;
-      text-align: center;
+      text-align: left;
+      margin: 2em auto;
+      max-width: 100%;
     }
 
     .blog-post h3 {
@@ -292,9 +290,14 @@
       color: #03dac6;
     }
 
+    .blog-post img {
+      max-width: 100%;
+      height: auto;
+      margin-bottom: 1em;
+    }
+
     .blog-post p {
-      font-size: 1em;
-      color: #faebd7;
+      margin: 1em 0;
     }
 
     /* Video Gallery */
@@ -474,43 +477,43 @@
 
     /* Add top padding to slider sections */
     .slider {
-      padding-top: 75px; /* Added padding to account for fixed nav bar height */
+      padding-top: 75px;
     }
 
     /* Media Queries */
     @media (max-width: 800px) {
       .glitch:before,
       .glitch:after {
-        display: none; /* Hide pseudo-elements on small screens */
+        display: none;
       }
       
       .nav h1,
       .slider h1 {
         font-size: 8vw;
-        letter-spacing: 0.3rem; /* Reduce letter spacing on small screens */
+        letter-spacing: 0.3rem;
       }
       
       .slider {
-        padding: 3em 1.5em; /* Slightly reduced padding for smaller screens */
+        padding: 3em 1.5em;
       }
     }
 
     /* Add new media query for very small screens */
     @media (max-width: 480px) {
       .nav-container {
-        overflow-x: auto; /* Allow horizontal scrolling if needed */
-        justify-content: flex-start; /* Start from left when scrolling */
+        overflow-x: auto;
+        justify-content: flex-start;
       }
       
       .nav-tab {
         font-size: 12px;
         padding: 0 8px;
-        flex: 0 0 auto; /* Don't allow shrinking */
+        flex: 0 0 auto;
       }
       
       .slider {
-        padding: 2em 1em; /* Further reduced padding for mobile */
-        margin: 75px auto 15px; /* Adjusted margins for mobile */
+        padding: 2em 1em;
+        margin: 75px auto 15px;
       }
     }
 
@@ -650,7 +653,7 @@
     <a class="nav-tab" href="#tab-music">MUSIC</a>
     <span class="nav-tab-slider"></span>
   </div>
-  <section class="nav" style="border: 1px solid #03dac6; border-radius: 8px; box-shadow: 0 0 20px rgba(3, 218, 198, 0.2); backdrop-filter: blur(5px); margin: 85px auto 20px; padding: 2em 2em; max-width: calc(100% - 40px); min-height: 50vh;">
+  <section class="nav">
     <h3 class="span loader">
       <span class="m" style="--n:1;">W</span>
       <span class="m" style="--n:2;">E</span>
@@ -667,7 +670,7 @@
 </section>
   <main class="main">
     <!-- ABOUT Section -->
-    <section class="slider" id="tab-about" style="text-align: left; min-height: auto; padding-bottom: 4em; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+    <section class="slider" id="tab-about" style="text-align: left; min-height: auto;">
   <h1 class="glitch" data-text="ABOUT">ABOUT</h1>
   <h2>Welcome to Abandoned Muse</h2>
   <p>
@@ -684,7 +687,7 @@
   </p>
 </section>
     <!-- CONTACT Section -->
-    <section class="slider" id="tab-contact" style="min-height: auto;">
+    <section class="slider" id="tab-contact">
       <h1 class="glitch" data-text="CONTACT">CONTACT</h1>
       <h2>Get in Touch with Us</h2>
       <form action="https://abandonedmuse.com/contact.php" method="post">
@@ -701,10 +704,10 @@
       </form>
     </section>
     <!-- GALLERY Section -->
-    <section class="slider" id="tab-gallery" style="min-height: auto; padding: 4em 2em; background: #0a0a0a;">
+    <section class="slider" id="tab-gallery">
   <h1 class="glitch" data-text="LIVE FEED">LIVE FEED</h1>
   <h2>CCTV MONITORING STATION</h2>
-  <div class="gallery" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; padding: 20px 40px 20px 20px;">
+  <div class="gallery">
     <div class="cctv-container">
       <div class="cctv-header">
         <span class="recording-dot"></span>
@@ -808,37 +811,31 @@
     updateTimestamps();
   </script>
 </section>
-    <!-- BLOG Section add a table structure for the photos -->
-    <section class="slider" id="tab-blog" style="min-height: auto; padding: 4em 2em;">
+    <!-- BLOG Section -->
+    <section class="slider" id="tab-blog">
       <h1 class="glitch" data-text="BLOG">BLOG</h1>
       <h2>Latest Musings</h2>
-      <article class="blog-post" style="text-align: left; margin: 2em auto; max-width: 100%;">
-        <img src="https://static.wixstatic.com/media/128e2e_cc68e828a62c4b4e85af98d8aa5a1b97~mv2.jpeg/v1/fill/w_3040,h_1332,fp_0.50_0.50,q_90,enc_auto/128e2e_cc68e828a62c4b4e85af98d8aa5a1b97~mv2.jpeg" style="max-width: 100%; height: auto; margin-bottom: 1em;">
+      <article class="blog-post">
+        <img src="https://static.wixstatic.com/media/128e2e_cc68e828a62c4b4e85af98d8aa5a1b97~mv2.jpeg/v1/fill/w_3040,h_1332,fp_0.50_0.50,q_90,enc_auto/128e2e_cc68e828a62c4b4e85af98d8aa5a1b97~mv2.jpeg" alt="Blog Image">
         <h3><a href="https://tvelazcowriter.wixsite.com/main/post/the-scariest-abandoned-places-in-the-world">THE SCARIEST ABANDONED PLACES IN THE WORLD</a></h3>
-        <p style="margin: 1em 0;">
-          Have you ever been curious about abandoned places? Do you love the thrill of urban exploring and uncovering forgotten stories? Then join me!
-        </p>
+        <p>Have you ever been curious about abandoned places? Do you love the thrill of urban exploring and uncovering forgotten stories? Then join me!</p>
         <a href="https://tvelazcowriter.wixsite.com/main/post/the-scariest-abandoned-places-in-the-world">Read more</a>
       </article>
-      <article class="blog-post" style="text-align: left; margin: 2em auto; max-width: 100%;">
-        <img src="https://static.wixstatic.com/media/128e2e_f33313e464db4ce3a1be18f47381a857~mv2_d_2560_1440_s_2.jpg/v1/fill/w_2560,h_1122,fp_0.50_0.50,q_90,enc_auto/128e2e_f33313e464db4ce3a1be18f47381a857~mv2_d_2560_1440_s_2.jpg" style="max-width: 100%; height: auto; margin-bottom: 1em;">
+      <article class="blog-post">
+        <img src="https://static.wixstatic.com/media/128e2e_f33313e464db4ce3a1be18f47381a857~mv2_d_2560_1440_s_2.jpg/v1/fill/w_2560,h_1122,fp_0.50_0.50,q_90,enc_auto/128e2e_f33313e464db4ce3a1be18f47381a857~mv2_d_2560_1440_s_2.jpg" alt="Blog Image">
         <h3><a href="https://tvelazcowriter.wixsite.com/main/post/2018/04/03/out-of-body-dreams-and-the-black-eyed-children">OUT OF BODY DREAMS</a></h3>
-        <p style="margin: 1em 0;">
-          When I was younger, I used to meditate a lot. It got to a point where I got pretty good at it. I was able to go out of body several...
-        </p>
+        <p>When I was younger, I used to meditate a lot. It got to a point where I got pretty good at it. I was able to go out of body several...</p>
         <a href="https://tvelazcowriter.wixsite.com/main/post/2018/04/03/out-of-body-dreams-and-the-black-eyed-children">Read more</a>
       </article>
-      <article class="blog-post" style="text-align: left; margin: 2em auto; max-width: 100%;">
-        <img src="https://static.wixstatic.com/media/128e2e_ca7320fa497c495f9725f7a0abbd27aa~mv2_d_3724_2096_s_2.jpg/v1/fill/w_3040,h_1332,fp_0.50_0.50,q_90,enc_auto/128e2e_ca7320fa497c495f9725f7a0abbd27aa~mv2_d_3724_2096_s_2.jpg" style="max-width: 100%; height: auto; margin-bottom: 1em;">
+      <article class="blog-post">
+        <img src="https://static.wixstatic.com/media/128e2e_ca7320fa497c495f9725f7a0abbd27aa~mv2_d_3724_2096_s_2.jpg/v1/fill/w_3040,h_1332,fp_0.50_0.50,q_90,enc_auto/128e2e_ca7320fa497c495f9725f7a0abbd27aa~mv2_d_3724_2096_s_2.jpg" alt="Blog Image">
         <h3><a href="https://tvelazcowriter.wixsite.com/main/post/2018/04/03/how-to-develop-black-and-white-film">HOW TO DEVELOP BLACK AND WHITE FILM</a></h3>
-        <p style="margin: 1em 0;">
-          This recipe is for 2 rolls of Tri-X 400 film. 8oz dektol 8oz water 72 degrees Timer at 8 minutes 15 seconds twist and invert Then leave...
-        </p>
+        <p>This recipe is for 2 rolls of Tri-X 400 film. 8oz dektol 8oz water 72 degrees Timer at 8 minutes 15 seconds twist and invert Then leave...</p>
         <a href="https://tvelazcowriter.wixsite.com/main/post/2018/04/03/how-to-develop-black-and-white-film">Read more</a>
       </article>
     </section>
     <!-- VIDEOS Section -->
-    <section class="slider" id="tab-video" style="padding-bottom: 4em;">
+    <section class="slider" id="tab-video">
       <h1 class="glitch" data-text="VIDEOS">VIDEOS</h1>
       <h2>Watch Our Latest Creations</h2>
       <div class="video-gallery">
@@ -848,7 +845,7 @@
       </div>  
     </section>
     <!-- BOOKS Section -->
-    <section class="slider" id="tab-books" style="min-height: auto; padding-bottom: 4em;">
+    <section class="slider" id="tab-books">
       <h1 class="glitch" data-text="BOOKS">BOOKS</h1>
       <h2>Abandoned Miami Books</h2>
       <div class="books-gallery">
@@ -865,9 +862,8 @@
       </div>
     </section>
     <!-- MUSIC Section -->
-    <section class="slider" id="tab-music" style="min-height: 60vh;">
+    <section class="slider" id="tab-music">
       <h1 class="glitch" data-text="MUSIC">MUSIC</h1>
-      <p></p>
       <h2>Listen to My Music</h2>
       <div class="music-embeds">
         <!-- Spotify Embed -->
@@ -879,14 +875,14 @@
     </section>
   </main>
   <canvas class="background" style="z-index: -1; position: fixed; top: 0; left: 0; width: 100%; height: 100%;"></canvas>
-  <footer class="slider" style="min-height: auto; margin-bottom: 20px; padding: 2em;">
+  <footer class="slider">
     <h1 class="glitch" data-text="SOCIAL">SOCIAL</h1>
-    <div class="social-embeds" style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-top: 2em;">
+    <div class="social-embeds">
       <!-- Twitter Embed -->
       <blockquote class="twitter-tweet" data-media-max-height="300" data-media-max-width="200"><p lang="en" dir="ltr">How did you end up here? <a href="https://t.co/Obginke62q">pic.twitter.com/Obginke62q</a></p>— Abandoned Muse (@_abandonedmuse) <a href="https://twitter.com/_abandonedmuse/status/1831411147540722124?ref_src=twsrc%5Etfw">September 4, 2024</a></blockquote> <script async="" src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 
       <!-- Additional social media embed -->
-      <div style="width: 340px; height: 500px; display: flex; justify-content: center; align-items: flex-start; margin-left: 40px;">
+      <div class="twitter-embed">
         <a class="twitter-timeline" data-width="340" data-height="500" href="https://twitter.com/_abandonedmuse?ref_src=twsrc%5Etfw">Tweets by Abandoned Muse</a>
       </div>
     </div>
@@ -938,7 +934,7 @@
           event.preventDefault();
           const targetId = element.getAttribute("href");
           const targetElement = document.querySelector(targetId);
-          targetElement.scrollIntoView({ behavior: "smooth", block: "start" }); // Uses scrollIntoView for smooth scrolling
+          targetElement.scrollIntoView({ behavior: "smooth", block: "start" }); 
         }
 
         onScroll() {
