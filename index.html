@@ -1,5 +1,10 @@
 <!DOCTYPE html><html><head><base href="">
   <title>Abandoned Muse</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Abandoned Muse - Exploring abandoned places and liminal spaces through photography and art">
+  <meta name="keywords" content="abandoned places, urban exploration, photography, art, liminal spaces">
+  <meta name="author" content="Abandoned Muse">
   <link href="https://fonts.googleapis.com/css2?family=Orbitron&amp;family=Roboto&amp;display=swap" rel="stylesheet">
   <style>
     /* Global styles */
@@ -15,16 +20,35 @@
       color: #faebd7;
     }
 
+    /* Update the spacing for the hero section */
+    section.slider.nav#home {
+      margin-bottom: 20px; /* Reduced from 40px */
+    }
+
+    /* Update main content spacing */
+    .main {
+      padding-top: 20px; /* Reduced from 75px */
+    }
+
+    /* Update general section spacing */
+    .nav, .slider {
+      margin: 20px auto; /* Standardize margins between sections */
+    }
+
+    /* First section after nav should have less top margin */
+    .main section:first-child {
+      margin-top: 0;
+    }
+
     /* Update main content width and centering */
     .main {
-      padding-top: 75px; /* Add padding to account for fixed nav */
-      max-width: 1000px; /* Updated max-width */
+      max-width: 1000px;
       margin: 0 auto;
     }
 
     .nav, .slider {
-      max-width: 1000px; /* Set consistent max-width */
-      width: calc(100% - 40px); /* Add consistent side margins */
+      max-width: 1000px;
+      width: calc(100% - 40px);
       margin: 85px auto 20px;
     }
 
@@ -32,13 +56,13 @@
     .nav-container {
       display: flex;
       position: fixed;
-      top: 0; /* Change from bottom to top */
-      width: 100%; /* Full width for nav container */
-      max-width: none; /* Remove max-width constraint */
+      top: 0;
+      width: 100%;
+      max-width: none;
       height: 75px;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
       background: #1e1f26;
-      z-index: 1000; /* Ensure it stays on top */
+      z-index: 1000;
       align-items: center;
       justify-content: center;
       padding: 0 20px;
@@ -46,20 +70,19 @@
 
     /* Make all content sections consistent */
     .slider {
-      margin: 85px auto 20px; /* Add margin to account for fixed nav */
-      padding: 4em 2em; /* Consistent padding top/bottom and left/right */
-      background: rgba(30, 31, 38, 0.95); /* Slightly transparent background */
+      padding: 4em 2em;
+      background: rgba(30, 31, 38, 0.95);
       border: 1px solid #03dac6;
       border-radius: 8px;
       box-shadow: 0 0 20px rgba(3, 218, 198, 0.2);
       min-height: auto;
-      max-width: calc(100% - 40px); /* Add some side margins */
+      max-width: calc(100% - 40px);
       backdrop-filter: blur(5px);
     }
 
     /* Add dividers between sections */
     .slider:not(:last-child) {
-      margin-bottom: 30px; /* Space between sections */
+      margin-bottom: 30px;
     }
 
     /* Navigation and Slider */
@@ -72,7 +95,6 @@
       min-height: 100vh;
       position: relative;
       text-align: center;
-      padding: 0 2em;
       overflow: hidden;
     }
 
@@ -115,9 +137,9 @@
       z-index: 3;
       text-shadow: 0 0 5px #03dac6, 0 0 10px #03dac6, 0 0 20px #03dac6, 0 0 40px #ff0266, 0 0 80px #ff0266, 0 0 90px #ff0266, 0 0 100px #ff0266, 0 0 150px #ff0266;
       animation: textShadow 1.6s infinite;
-      position: relative; /* Add this */
-      overflow: hidden; /* Add this */
-      white-space: nowrap; /* Add this */
+      position: relative;
+      overflow: hidden;
+      white-space: nowrap;
     }
 
     /* Update the glitch effect to prevent doubling */
@@ -126,9 +148,9 @@
       content: attr(data-text);
       position: absolute;
       left: 0;
-      top: 0; /* Add this */
-      width: 100%; /* Add this */
-      height: 100%; /* Add this */
+      top: 0;
+      width: 100%;
+      height: 100%;
     }
 
     @keyframes textShadow {
@@ -250,10 +272,10 @@
       color: #03dac6;
       letter-spacing: 0.1rem;
       transition: all 0.5s ease;
-      font-size: 16px; /* Changed to fixed pixel size */
+      font-size: 16px;
       padding: 0 15px;
-      white-space: nowrap; /* Prevent text wrapping */
-      min-width: fit-content; /* Ensures text doesn't get cut off */
+      white-space: nowrap;
+      min-width: fit-content;
     }
 
     .nav-tab:hover {
@@ -282,9 +304,9 @@
 
     /* Blog */
     .blog-post {
-      max-width: 800px;
-      margin: 1em auto;
-      text-align: center;
+      text-align: left;
+      margin: 2em auto;
+      max-width: 100%;
     }
 
     .blog-post h3 {
@@ -292,9 +314,14 @@
       color: #03dac6;
     }
 
+    .blog-post img {
+      max-width: 100%;
+      height: auto;
+      margin-bottom: 1em;
+    }
+
     .blog-post p {
-      font-size: 1em;
-      color: #faebd7;
+      margin: 1em 0;
     }
 
     /* Video Gallery */
@@ -356,6 +383,7 @@
       flex-wrap: wrap;
       max-width: 800px;
       margin: 0 auto;
+      padding: 0 1em;
     }
 
     .book-item {
@@ -474,62 +502,62 @@
 
     /* Add top padding to slider sections */
     .slider {
-      padding-top: 75px; /* Added padding to account for fixed nav bar height */
+      padding-top: 75px;
     }
 
     /* Media Queries */
     @media (max-width: 800px) {
-      .glitch:before,
-      .glitch:after {
-        display: none; /* Hide pseudo-elements on small screens */
+      .gallery {
+        grid-template-columns: repeat(2, 1fr) !important; /* Force 2 columns on tablets */
+        gap: 10px !important;
+        padding: 10px !important;
       }
-      
-      .nav h1,
-      .slider h1 {
-        font-size: 8vw;
-        letter-spacing: 0.3rem; /* Reduce letter spacing on small screens */
+
+      .cctv-container {
+        width: 100% !important;
+        max-width: none !important;
       }
-      
-      .slider {
-        padding: 3em 1.5em; /* Slightly reduced padding for smaller screens */
+
+      .cctv-container img {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 112px !important;
+        object-fit: cover !important;
       }
     }
 
-    /* Add new media query for very small screens */
     @media (max-width: 480px) {
-      .nav-container {
-        overflow-x: auto; /* Allow horizontal scrolling if needed */
-        justify-content: flex-start; /* Start from left when scrolling */
+      .gallery {
+        grid-template-columns: 1fr !important; /* Force single column on mobile */
+        gap: 15px !important;
       }
-      
-      .nav-tab {
-        font-size: 12px;
-        padding: 0 8px;
-        flex: 0 0 auto; /* Don't allow shrinking */
-      }
-      
+
       .slider {
-        padding: 2em 1em; /* Further reduced padding for mobile */
-        margin: 75px auto 15px; /* Adjusted margins for mobile */
+        padding: 1.5em 1em !important;
+        margin: 75px 10px 15px !important;
+        width: calc(100% - 20px) !important;
+      }
+
+      .cctv-container {
+        margin-bottom: 15px !important;
       }
     }
 
-    /* Max width for very large screens */
-    @media (max-width: 3000px) {
-      .main {
-        max-width: 1000px;
-      }
-      
-      .nav, .slider {
-        max-width: 1000px;
-      }
+    /* Base container responsiveness */
+    .main, .nav, .slider {
+      width: 100% !important;
+      max-width: 1000px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      padding-left: 20px !important;
+      padding-right: 20px !important;
+      box-sizing: border-box !important;
     }
 
-    /* For smaller screens, allow content to be responsive */
-    @media (max-width: 1200px) {
+    @media (min-width: 1200px) {
       .main, .nav, .slider {
-        max-width: calc(100% - 40px);
-        width: calc(100% - 40px);
+        padding-left: 0 !important;
+        padding-right: 0 !important;
       }
     }
 
@@ -559,11 +587,12 @@
       gap: 1em;
       max-width: 1000px;
       margin: 0 auto;
+      padding: 20px 40px 20px 20px;
     }
 
     .gallery img {
-      width: 300px;
-      height: 200px;
+      width: 250px;
+      height: 150px;
       object-fit: cover;
       border: 2px solid #03dac6;
       transition: transform 0.3s;
@@ -574,6 +603,117 @@
       transform: scale(1.05);
     }
 
+    /* CCTV Styles */
+    .cctv-container {
+      position: relative;
+      background: #111;
+      padding: 15px;
+      border: 2px solid #222;
+      border-radius: 5px;
+    }
+
+    .cctv-header {
+      position: absolute;
+      top: 5px;
+      left: 10px;
+      color: #fff;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      z-index: 2;
+      text-shadow: 0 0 2px #fff;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .recording-dot {
+      width: 8px;
+      height: 8px;
+      background: #f00;
+      border-radius: 50%;
+      animation: blink 1s infinite;
+    }
+
+    .cctv-timestamp {
+      position: absolute;
+      bottom: 5px;
+      right: 10px;
+      color: #fff;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      z-index: 2;
+    }
+
+    @keyframes blink {
+      0% { opacity: 1; }
+      50% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    .cctv-scan {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.1);
+      animation: scan 3s linear infinite;
+    }
+
+    @keyframes scan {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(100%); }
+    }
+
+    /* Footer Links */
+    .footer-links {
+      margin-top: 30px;
+      font-size: 14px;
+    }
+
+    .footer-links a {
+      color: #03dac6;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+
+    .footer-links a:hover {
+      color: #ff0266;
+    }
+
+    .footer-links .separator {
+      color: #03dac6;
+    }
+
+    /* Add to the existing CSS */
+    .bottom-footer {
+      background-color: #000;
+      color: #666;
+      height: 30px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+      font-size: 12px;
+      position: relative;
+      z-index: 1001;
+    }
+
+    .bottom-footer a {
+      color: #888;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+
+    .bottom-footer a:hover {
+      color: #03dac6;
+    }
+
+    .bottom-footer .separator {
+      color: #444;
+      margin: 0 5px;
+    }
   </style>
 </head>
 <body>
@@ -587,7 +727,7 @@
     <a class="nav-tab" href="#tab-music">MUSIC</a>
     <span class="nav-tab-slider"></span>
   </div>
-  <section class="nav" style="border: 1px solid #03dac6; border-radius: 8px; box-shadow: 0 0 20px rgba(3, 218, 198, 0.2); backdrop-filter: blur(5px); background: rgba(30, 31, 38, 0.95); margin: 85px auto 20px; padding: 2em 2em; max-width: calc(100% - 40px); min-height: 50vh;">
+  <section class="slider nav" id="home" style="min-height: 50vh; margin-bottom: 20px;">
     <h3 class="span loader">
       <span class="m" style="--n:1;">W</span>
       <span class="m" style="--n:2;">E</span>
@@ -604,113 +744,53 @@
 </section>
   <main class="main">
     <!-- ABOUT Section -->
-    <section class="slider" id="tab-about" style="text-align: left; min-height: auto; padding-bottom: 4em; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+    <section class="slider" id="tab-about" style="text-align: left; min-height: auto; margin-top: 0; max-width: 800px; margin-left: auto; margin-right: auto;">
   <h1 class="glitch" data-text="ABOUT">ABOUT</h1>
-  <h2>Welcome to Abandoned Muse</h2>
-  <p>
-    Abandoned Muse is a liminal and abandoned artist that has been exploring abandoned places since 2004. 
-  </p>
-  <p>
-    I have a profound fascination with abandoned places and liminal spaces—those transient realms that exist on the threshold between the familiar and the unknown. Our journeys lead us through desolate buildings, overgrown structures, and silent corridors where time seems to stand still. By exploring these spaces, we seek to unveil the hidden narratives etched into their walls and the echoes of lives once lived.
-  </p>
-  <p>
-    Liminal places captivate us with their ambiguity and sense of transition. They are the in-between moments and locations that challenge our perceptions and inspire introspection. Through our art, we aim to capture the ephemeral beauty of these environments, inviting you to step into the void and embrace the unknown.
-  </p>
+  <h2 style="margin-bottom: 30px;">Welcome to Abandoned Muse</h2>
+  <div style="max-width: 90%; margin: 0 auto;">
+    <p style="margin-bottom: 20px;">
+      Abandoned Muse is a liminal and abandoned artist that has been exploring abandoned places since 2004. 
+    </p>
+    <p style="margin-bottom: 20px;">
+      I have a profound fascination with abandoned places and liminal spaces—those transient realms that exist on the threshold between the familiar and the unknown. Our journeys lead us through desolate buildings, overgrown structures, and silent corridors where time seems to stand still. By exploring these spaces, we seek to unveil the hidden narratives etched into their walls and the echoes of lives once lived.
+    </p>
+    <p style="margin-bottom: 40px;">
+      Liminal places captivate us with their ambiguity and sense of transition. They are the in-between moments and locations that challenge our perceptions and inspire introspection. Through our art, we aim to capture the ephemeral beauty of these environments, inviting you to step into the void and embrace the unknown.
+    </p>
+  </div>
   <p>
     <iframe width="500" height="300" src="https://www.youtube.com/embed/8uQYUviGHAA?si=QDrdvgnitOvCwMZV" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
   </p>
 </section>
     <!-- CONTACT Section -->
-    <section class="slider" id="tab-contact" style="min-height: auto;">
-      <h1 class="glitch" data-text="CONTACT">CONTACT</h1>
-      <h2>Get in Touch with Us</h2>
-      <form action="https://abandonedmuse.com/contact.php" method="post">
-        <label for="name">Name:</label>
-        <input type="text" id="name" name="name" required="">
-        
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email" required="">
-        
-        <label for="message">Message:</label>
-        <textarea id="message" name="message" rows="5" required=""></textarea>
-        
-        <button type="submit">Send Message</button>
-      </form>
-    </section>
+    <section class="slider" id="tab-contact" style="min-height: auto; padding: 2em;">
+  <h1 class="glitch" data-text="CONTACT">CONTACT</h1>
+  <h2>Get in Touch with Us</h2>
+  <form action="https://abandonedmuse.com/contact.php" method="post">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" required="">
+    
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required="">
+    
+    <label for="message">Message:</label>
+    <textarea id="message" name="message" rows="5" required=""></textarea>
+    
+    <button type="submit">Send Message</button>
+  </form>
+</section>
     <!-- GALLERY Section -->
-    <section class="slider" id="tab-gallery" style="min-height: auto; padding: 4em 2em; background: #0a0a0a;">
+    <section class="slider" id="tab-gallery">
   <h1 class="glitch" data-text="LIVE FEED">LIVE FEED</h1>
   <h2>CCTV MONITORING STATION</h2>
-  <div class="gallery" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; padding: 20px 40px 20px 20px;">
-    <style>
-      .cctv-container {
-        position: relative;
-        background: #111;
-        padding: 15px;
-        border: 2px solid #222;
-        border-radius: 5px;
-      }
-
-      .cctv-header {
-        position: absolute;
-        top: 5px;
-        left: 10px;
-        color: #fff;
-        font-family: 'Courier New', monospace;
-        font-size: 12px;
-        z-index: 2;
-        text-shadow: 0 0 2px #fff;
-        display: flex;
-        align-items: center;
-        gap: 5px;
-      }
-
-      .recording-dot {
-        width: 8px;
-        height: 8px;
-        background: #f00;
-        border-radius: 50%;
-        animation: blink 1s infinite;
-      }
-
-      .cctv-timestamp {
-        position: absolute;
-        bottom: 5px;
-        right: 10px;
-        color: #fff;
-        font-family: 'Courier New', monospace;
-        font-size: 12px;
-        z-index: 2;
-      }
-
-      @keyframes blink {
-        0% { opacity: 1; }
-        50% { opacity: 0; }
-        100% { opacity: 1; }
-      }
-
-      .cctv-scan {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 2px;
-        background: rgba(255, 255, 255, 0.1);
-        animation: scan 3s linear infinite;
-      }
-
-      @keyframes scan {
-        0% { transform: translateY(0); }
-        100% { transform: translateY(100%); }
-      }
-    </style>
+  <div class="gallery" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; width: 100%; max-width: 800px;">
     <div class="cctv-container">
       <div class="cctv-header">
         <span class="recording-dot"></span>
         CAM_01 [RECORDING]
       </div>
       <div class="cctv-scan"></div>
-      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53676844300/" title="Untitled"><img src="https://live.staticflickr.com/65535/53676844300_08ec72afe1_m.jpg" width="240" height="135" alt="Slides"></a>
+      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53676844300/" title="Untitled"><img data-src="https://live.staticflickr.com/65535/53676844300_08ec72afe1_m.jpg" width="200" height="112" alt="Slides"></a>
       <div class="cctv-timestamp" id="timestamp1"></div>
     </div>
     <div class="cctv-container">
@@ -719,7 +799,7 @@
         CAM_02 [RECORDING]
       </div>
       <div class="cctv-scan"></div>
-      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53657943407/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53657943407_5b05cfbc8a_m.jpg" width="240" height="135" alt="Twins"></a>
+      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53657943407/in/photostream/" title="Untitled"><img data-src="https://live.staticflickr.com/65535/53657943407_5b05cfbc8a_m.jpg" width="200" height="112" alt="Twins"></a>
       <div class="cctv-timestamp" id="timestamp2"></div>
     </div>
     <div class="cctv-container">
@@ -728,7 +808,7 @@
         CAM_03 [RECORDING]
       </div>
       <div class="cctv-scan"></div>
-      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53658803601/in/photostream/" title="Sinkhole"><img src="https://live.staticflickr.com/65535/53658803601_28b918a9c5_m.jpg" width="240" height="135" alt="Sinkhole"></a>
+      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53658803601/in/photostream/" title="Sinkhole"><img data-src="https://live.staticflickr.com/65535/53658803601_28b918a9c5_m.jpg" width="200" height="112" alt="Sinkhole"></a>
       <div class="cctv-timestamp" id="timestamp3"></div>
     </div>
     <div class="cctv-container">
@@ -737,7 +817,7 @@
         CAM_04 [RECORDING]
       </div>
       <div class="cctv-scan"></div>
-      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53602500521/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53602500521_ebcd1a0312_m.jpg" width="240" height="135" alt="Glitch"></a>
+      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53602500521/in/photostream/" title="Untitled"><img data-src="https://live.staticflickr.com/65535/53602500521_ebcd1a0312_m.jpg" width="200" height="112" alt="Glitch"></a>
       <div class="cctv-timestamp" id="timestamp4"></div>
     </div>
     <div class="cctv-container">
@@ -746,7 +826,7 @@
         CAM_05 [RECORDING]
       </div>
       <div class="cctv-scan"></div>
-      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53326005253/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53326005253_b488356445_m.jpg" width="240" height="135" alt="Circus"></a>
+      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53326005253/in/photostream/" title="Untitled"><img data-src="https://live.staticflickr.com/65535/53326005253_b488356445_m.jpg" width="200" height="112" alt="Circus"></a>
       <div class="cctv-timestamp" id="timestamp5"></div>
     </div>
     <div class="cctv-container">
@@ -755,7 +835,7 @@
         CAM_06 [RECORDING]
       </div>
       <div class="cctv-scan"></div>
-      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53324898312/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53324898312_02a999d24d_m.jpg" width="240" height="135" alt="Chair"></a>
+      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53324898312/in/photostream/" title="Untitled"><img data-src="https://live.staticflickr.com/65535/53324898312_02a999d24d_m.jpg" width="200" height="112" alt="Chair"></a>
       <div class="cctv-timestamp" id="timestamp6"></div>
     </div>
     <div class="cctv-container">
@@ -764,7 +844,7 @@
         CAM_07 [RECORDING]
       </div>
       <div class="cctv-scan"></div>
-      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53326004398/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53326004398_f39c2c82d3_m.jpg" width="240" height="135" alt="Hands"></a>
+      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53326004398/in/photostream/" title="Untitled"><img data-src="https://live.staticflickr.com/65535/53326004398_f39c2c82d3_m.jpg" width="200" height="112" alt="Hands"></a>
       <div class="cctv-timestamp" id="timestamp7"></div>
     </div>
     <div class="cctv-container">
@@ -773,7 +853,7 @@
         CAM_08 [RECORDING]
       </div>
       <div class="cctv-scan"></div>
-      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53326108869/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53326108869_d87b7031a6_m.jpg" width="240" height="135" alt="Motel"></a>
+      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53326108869/in/photostream/" title="Untitled"><img data-src="https://live.staticflickr.com/65535/53326108869_d87b7031a6_m.jpg" width="200" height="112" alt="Motel"></a>
       <div class="cctv-timestamp" id="timestamp8"></div>
     </div>
     <div class="cctv-container">
@@ -782,7 +862,7 @@
         CAM_09 [RECORDING]
       </div>
       <div class="cctv-scan"></div>
-      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53324898747/in/photostream/" title="Untitled"><img src="https://live.staticflickr.com/65535/53324898747_4df4e6cdb0_m.jpg" width="240" height="135" alt="Abandoned Hospital"></a>
+      <a data-flickr-embed="true" href="https://www.flickr.com/photos/musephotos/53324898747/in/photostream/" title="Untitled"><img data-src="https://live.staticflickr.com/65535/53324898747_4df4e6cdb0_m.jpg" width="200" height="112" alt="Abandoned Hospital"></a>
       <div class="cctv-timestamp" id="timestamp9"></div>
     </div>
   </div>
@@ -807,89 +887,113 @@
     updateTimestamps();
   </script>
 </section>
-    <!-- BLOG Section add a table structure for the photos -->
-    <section class="slider" id="tab-blog" style="min-height: auto; padding: 4em 2em;">
-      <h1 class="glitch" data-text="BLOG">BLOG</h1>
-      <h2>Latest Musings</h2>
-      <article class="blog-post" style="text-align: left; margin: 2em auto; max-width: 100%;">
-        <img src="https://static.wixstatic.com/media/128e2e_cc68e828a62c4b4e85af98d8aa5a1b97~mv2.jpeg/v1/fill/w_3040,h_1332,fp_0.50_0.50,q_90,enc_auto/128e2e_cc68e828a62c4b4e85af98d8aa5a1b97~mv2.jpeg" style="max-width: 100%; height: auto; margin-bottom: 1em;">
-        <h3><a href="https://tvelazcowriter.wixsite.com/main/post/the-scariest-abandoned-places-in-the-world">THE SCARIEST ABANDONED PLACES IN THE WORLD</a></h3>
-        <p style="margin: 1em 0;">
-          Have you ever been curious about abandoned places? Do you love the thrill of urban exploring and uncovering forgotten stories? Then join me!
-        </p>
-        <a href="https://tvelazcowriter.wixsite.com/main/post/the-scariest-abandoned-places-in-the-world">Read more</a>
-      </article>
-      <article class="blog-post" style="text-align: left; margin: 2em auto; max-width: 100%;">
-        <img src="https://static.wixstatic.com/media/128e2e_f33313e464db4ce3a1be18f47381a857~mv2_d_2560_1440_s_2.jpg/v1/fill/w_2560,h_1122,fp_0.50_0.50,q_90,enc_auto/128e2e_f33313e464db4ce3a1be18f47381a857~mv2_d_2560_1440_s_2.jpg" style="max-width: 100%; height: auto; margin-bottom: 1em;">
-        <h3><a href="https://tvelazcowriter.wixsite.com/main/post/2018/04/03/out-of-body-dreams-and-the-black-eyed-children">OUT OF BODY DREAMS</a></h3>
-        <p style="margin: 1em 0;">
-          When I was younger, I used to meditate a lot. It got to a point where I got pretty good at it. I was able to go out of body several...
-        </p>
-        <a href="https://tvelazcowriter.wixsite.com/main/post/2018/04/03/out-of-body-dreams-and-the-black-eyed-children">Read more</a>
-      </article>
-      <article class="blog-post" style="text-align: left; margin: 2em auto; max-width: 100%;">
-        <img src="https://static.wixstatic.com/media/128e2e_ca7320fa497c495f9725f7a0abbd27aa~mv2_d_3724_2096_s_2.jpg/v1/fill/w_3040,h_1332,fp_0.50_0.50,q_90,enc_auto/128e2e_ca7320fa497c495f9725f7a0abbd27aa~mv2_d_3724_2096_s_2.jpg" style="max-width: 100%; height: auto; margin-bottom: 1em;">
-        <h3><a href="https://tvelazcowriter.wixsite.com/main/post/2018/04/03/how-to-develop-black-and-white-film">HOW TO DEVELOP BLACK AND WHITE FILM</a></h3>
-        <p style="margin: 1em 0;">
-          This recipe is for 2 rolls of Tri-X 400 film. 8oz dektol 8oz water 72 degrees Timer at 8 minutes 15 seconds twist and invert Then leave...
-        </p>
-        <a href="https://tvelazcowriter.wixsite.com/main/post/2018/04/03/how-to-develop-black-and-white-film">Read more</a>
-      </article>
-    </section>
+    <!-- BLOG Section -->
+    <section class="slider" id="tab-blog" style="padding: 4em 2em;">
+  <h1 class="glitch" data-text="BLOG">BLOG</h1>
+  <h2>Latest Musings</h2>
+  <article class="blog-post">
+    <img data-src="https://static.wixstatic.com/media/128e2e_cc68e828a62c4b4e85af98d8aa5a1b97~mv2.jpeg/v1/fill/w_3040,h_1332,fp_0.50_0.50,q_90,enc_auto/128e2e_cc68e828a62c4b4e85af98d8aa5a1b97~mv2.jpeg" alt="Blog Image">
+    <h3><a href="https://tvelazcowriter.wixsite.com/main/post/the-scariest-abandoned-places-in-the-world">THE SCARIEST ABANDONED PLACES IN THE WORLD</a></h3>
+    <p>Have you ever been curious about abandoned places? Do you love the thrill of urban exploring and uncovering forgotten stories? Then join me!</p>
+    <a href="https://tvelazcowriter.wixsite.com/main/post/the-scariest-abandoned-places-in-the-world">Read more</a>
+  </article>
+  <article class="blog-post">
+    <img data-src="https://static.wixstatic.com/media/128e2e_f33313e464db4ce3a1be18f47381a857~mv2_d_2560_1440_s_2.jpg/v1/fill/w_2560,h_1122,fp_0.50_0.50,q_90,enc_auto/128e2e_f33313e464db4ce3a1be18f47381a857~mv2_d_2560_1440_s_2.jpg" alt="Blog Image">
+    <h3><a href="https://tvelazcowriter.wixsite.com/main/post/2018/04/03/out-of-body-dreams-and-the-black-eyed-children">OUT OF BODY DREAMS</a></h3>
+    <p>When I was younger, I used to meditate a lot. It got to a point where I got pretty good at it. I was able to go out of body several...</p>
+    <a href="https://tvelazcowriter.wixsite.com/main/post/2018/04/03/out-of-body-dreams-and-the-black-eyed-children">Read more</a>
+  </article>
+  <article class="blog-post">
+  <img data-src="https://static.wixstatic.com/media/128e2e_ca7320fa497c495f9725f7a0abbd27aa~mv2_d_3724_2096_s_2.jpg/v1/fill/w_3040,h_1332,fp_0.50_0.50,q_90,enc_auto/128e2e_ca7320fa497c495f9725f7a0abbd27aa~mv2_d_3724_2096_s_2.jpg" alt="Blog Image">
+  <h3><a href="https://tvelazcowriter.wixsite.com/main/post/2018/04/03/how-to-develop-black-and-white-film">HOW TO DEVELOP BLACK AND WHITE FILM</a></h3>
+  <p>This recipe is for 2 rolls of Tri-X 400 film. 8oz dektol 8oz water 72 degrees Timer at 8 minutes 15 seconds twist and invert Then leave...</p>
+  <a href="https://tvelazcowriter.wixsite.com/main/post/2018/04/03/how-to-develop-black-and-white-film">Read more</a>
+</article>
+  <style>
+    #tab-blog h1.glitch {
+      padding: 0.5em;
+      margin: -0.5em;
+      overflow: hidden;
+    }
+  </style>
+</section>
     <!-- VIDEOS Section -->
-    <section class="slider" id="tab-video" style="padding-bottom: 4em;">
-      <h1 class="glitch" data-text="VIDEOS">VIDEOS</h1>
-      <h2>Watch Our Latest Creations</h2>
-      <div class="video-gallery">
-        <iframe width="560" height="315" src="https://www.youtube.com/embed/3oDl8rBv6v0?si=4I7-XIsSqtNEQf5Y" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
-        <iframe width="560" height="315" src="https://www.youtube.com/embed/videoseries?si=S3HfX1P2Uf0Ub4KJ&amp;list=PLiR4pCmlm8vjPS6giJ4FaLN2Re4GPDO4Y" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
-        <iframe width="560" height="315" src="https://www.youtube.com/embed/videoseries?si=shqV5PwiAW7xz3-6&amp;list=PLiR4pCmlm8vhiBxdpclT4BCfJN8JS1qky" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
-      </div>  
-    </section>
+    <section class="slider" id="tab-video">
+  <h1 class="glitch" data-text="VIDEOS">VIDEOS</h1>
+  <h2>Watch Our Latest Creations</h2>
+  <div class="video-gallery">
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/3oDl8rBv6v0?si=4I7-XIsSqtNEQf5Y" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/videoseries?si=S3HfX1P2Uf0Ub4KJ&amp;list=PLiR4pCmlm8vjPS6giJ4FaLN2Re4GPDO4Y" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/videoseries?si=shqV5PwiAW7xz3-6&amp;list=PLiR4pCmlm8vhiBxdpclT4BCfJN8JS1qky" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+  </div>
+  <div class="video-description" style="margin-top: 2em; text-align: left; max-width: 800px;">
+    <p style="margin-top: 1em;">Make sure to subscribe to the channel for weekly updates and new exploration videos!</p>
+  </div>
+</section>
     <!-- BOOKS Section -->
-    <section class="slider" id="tab-books" style="min-height: auto; padding-bottom: 4em;">
-      <h1 class="glitch" data-text="BOOKS">BOOKS</h1>
-      <h2>Abandoned Miami Books</h2>
-      <div class="books-gallery">
-        <div class="book-item">
-          <a href="https://www.amazon.com/stores/author/B07VZ1QD4Z/allbooks?ingress=0&amp;visitId=c1e8ff21-add8-43ed-9fd7-3a0585426d5c&amp;store_ref=ap_rdr&amp;ref_=ap_rdr">
-            <img src="https://m.media-amazon.com/images/I/41M61aLWuQL._SY291_BO1,204,203,200_QL40_ML2_.jpg" alt="Book cover" width="200" height="291">
-          </a>
-        </div>
-        <div class="book-item">
-          <a href="https://www.amazon.com/stores/author/B07VZ1QD4Z/allbooks?ingress=0&amp;visitId=c1e8ff21-add8-43ed-9fd7-3a0585426d5c&amp;store_ref=ap_rdr&amp;ref_=ap_rdr">
-            <img src="https://m.media-amazon.com/images/I/516L6MMuonL._SX349_BO1,204,203,200_.jpg" alt="Book cover" width="349" height="400">
-          </a>
-        </div>
-      </div>
-    </section>
+    <section class="slider" id="tab-books" style="min-height: auto; padding: 2em;">
+  <h1 class="glitch" data-text="BOOKS">BOOKS</h1>
+  <h2 style="margin-bottom: 1em;">Abandoned Miami Books</h2>
+  <div class="books-gallery" style="padding: 0 1em;">
+    <div class="book-item">
+      <a href="https://www.amazon.com/stores/author/B07VZ1QD4Z/allbooks?ingress=0&amp;visitId=c1e8ff21-add8-43ed-9fd7-3a0585426d5c&amp;store_ref=ap_rdr&amp;ref_=ap_rdr">
+        <img data-src="https://m.media-amazon.com/images/I/41M61aLWuQL._SY291_BO1,204,203,200_QL40_ML2_.jpg" alt="Book cover" width="200" height="291">
+      </a>
+    </div>
+    <div class="book-item">
+      <a href="https://www.amazon.com/stores/author/B07VZ1QD4Z/allbooks?ingress=0&amp;visitId=c1e8ff21-add8-43ed-9fd7-3a0585426d5c&amp;store_ref=ap_rdr&amp;ref_=ap_rdr">
+        <img data-src="https://m.media-amazon.com/images/I/516L6MMuonL._SX349_BO1,204,203,200_.jpg" alt="Book cover" width="349" height="400">
+      </a>
+    </div>
+  </div>
+</section>
     <!-- MUSIC Section -->
-    <section class="slider" id="tab-music" style="min-height: 60vh;">
-      <h1 class="glitch" data-text="MUSIC">MUSIC</h1>
-      <p></p>
-      <h2>Listen to My Music</h2>
-      <div class="music-embeds">
-        <!-- Spotify Embed -->
-        <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/0X8twmNc81cZrPa8glQ7xI?utm_source=generator" width="350" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    <section class="slider" id="tab-music" style="min-height: auto; padding: 2em;">
+  <h1 class="glitch" data-text="MUSIC">MUSIC</h1>
+  <h2>Listen to My Music</h2>
+  <div class="music-embeds">
+    <!-- Spotify Embed -->
+    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/0X8twmNc81cZrPa8glQ7xI?utm_source=generator" width="350" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
 
-        <!-- SoundCloud Embed -->
-        <iframe width="340" height="152" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1653730545&amp;color=%23ff5500&amp;auto_play=false&amp;hide_related=false&amp;show_comments=true&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=true&amp;visual=true"></iframe>
-      </div>
-    </section>
+    <!-- SoundCloud Embed -->
+    <iframe width="340" height="152" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1653730545&amp;color=%23ff5500&amp;auto_play=false&amp;hide_related=false&amp;show_comments=true&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=true&amp;visual=true"></iframe>
+  </div>
+</section>
   </main>
   <canvas class="background" style="z-index: -1; position: fixed; top: 0; left: 0; width: 100%; height: 100%;"></canvas>
-  <footer class="slider" style="min-height: auto; margin-bottom: 20px; padding: 2em;">
-    <h1 class="glitch" data-text="SOCIAL">SOCIAL</h1>
-    <div class="social-embeds" style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-top: 2em;">
-      <!-- Twitter Embed -->
-      <blockquote class="twitter-tweet" data-media-max-height="300" data-media-max-width="200"><p lang="en" dir="ltr">How did you end up here? <a href="https://t.co/Obginke62q">pic.twitter.com/Obginke62q</a></p>— Abandoned Muse (@_abandonedmuse) <a href="https://twitter.com/_abandonedmuse/status/1831411147540722124?ref_src=twsrc%5Etfw">September 4, 2024</a></blockquote> <script async="" src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+  <footer class="slider" style="padding: 2em 2em 1em; min-height: auto; margin-bottom: 20px;">
+  <h1 class="glitch" data-text="SOCIAL">SOCIAL</h1>
+  <div class="social-embeds" style="display: flex; justify-content: space-evenly; gap: 20px; align-items: flex-start; margin-top: 10px; width: 100%; max-width: 800px; margin-left: auto; margin-right: auto; padding: 0 10px;">
+    <!-- Twitter Embed -->
+    <div style="flex: 1; display: flex; justify-content: center;">
+      <blockquote class="twitter-tweet" data-media-max-height="300" data-media-max-width="200">
+        <p lang="en" dir="ltr">How did you end up here? <a href="https://t.co/Obginke62q">pic.twitter.com/Obginke62q</a></p>
+        — Abandoned Muse (@_abandonedmuse) <a href="https://twitter.com/_abandonedmuse/status/1831411147540722124?ref_src=twsrc%5Etfw">September 4, 2024</a>
+      </blockquote>
+      <script async="" src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+    </div>
 
-      <!-- Additional social media embed -->
-      <div style="width: 340px; height: 500px; display: flex; justify-content: center; align-items: flex-start; margin-left: 40px;">
+    <!-- Spacer -->
+    <div style="width: 40px;"></div>
+
+    <!-- Additional social media embed -->
+    <div style="flex: 1; display: flex; justify-content: center;">
+      <div class="twitter-embed">
         <a class="twitter-timeline" data-width="340" data-height="500" href="https://twitter.com/_abandonedmuse?ref_src=twsrc%5Etfw">Tweets by Abandoned Muse</a>
       </div>
     </div>
+  </div>
 </footer>
+<div class="bottom-footer">
+  <a href="https://abandonedmuse.com/privacy.html">Privacy Policy</a>
+  <span class="separator">|</span>
+  <a href="https://abandonedmuse.com/terms.html">Terms of Service</a>
+  <span class="separator">|</span>
+  <span>© Abandoned Muse 2024</span>
+  <span class="separator">|</span>
+  <span>Powered by</span>
+  <a href="https://websim.ai">WebSim.ai</a>
+</div>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/particlesjs/2.2.3/particles.min.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function() {
@@ -937,7 +1041,14 @@
           event.preventDefault();
           const targetId = element.getAttribute("href");
           const targetElement = document.querySelector(targetId);
-          targetElement.scrollIntoView({ behavior: "smooth", block: "start" }); // Uses scrollIntoView for smooth scrolling
+          const headerOffset = 75; // Height of the fixed header
+          const elementPosition = targetElement.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: "smooth"
+          });
         }
 
         onScroll() {
@@ -1015,6 +1126,26 @@
       }
 
       new NavigationPage();
+
+      // Lazy load images
+      const images = document.querySelectorAll('img[data-src]');
+      const imageOptions = {
+        threshold: 0,
+        rootMargin: '0px 0px 50px 0px'
+      };
+
+      const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const img = entry.target;
+            img.src = img.dataset.src;
+            img.removeAttribute('data-src');
+            imageObserver.unobserve(img);
+          }
+        });
+      }, imageOptions);
+
+      images.forEach(img => imageObserver.observe(img));
     });
   </script>
 
