@@ -40,16 +40,10 @@
       margin-top: 0;
     }
 
-    /* Update main content width and centering */
-    .main {
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    .nav, .slider {
-      max-width: 1000px;
-      width: calc(100% - 40px);
-      margin: 85px auto 20px;
+    /* Make slider sections more compact */
+    .slider {
+      padding: 2em 1.5em; /* Reduced padding */
+      min-height: auto; /* Allow sections to be more compact */
     }
 
     /* Update nav-container positioning and style */
@@ -402,14 +396,16 @@
 
     /* Music Embeds */
     .music-embeds {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      display: flex;
+      flex-direction: column;
       gap: 2em;
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 2em;
-      justify-items: center;
+      width: 100%;
       align-items: center;
+    }
+
+    .music-embeds iframe {
+      width: 100%;
+      max-width: 350px;
     }
 
     /* Footer Styles */
@@ -497,11 +493,6 @@
     .nav,
     .slider {
       animation: textShadow 1.6s infinite;
-    }
-
-    /* Add top padding to slider sections */
-    .slider {
-      padding-top: 75px;
     }
 
     /* Media Queries */
