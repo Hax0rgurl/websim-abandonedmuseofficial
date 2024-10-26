@@ -1,4 +1,4 @@
-<html><head><base href="">
+<!DOCTYPE html><html><head><base href="">
   <title>Abandoned Muse</title>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron&amp;family=Roboto&amp;display=swap" rel="stylesheet">
   <style>
@@ -108,7 +108,6 @@
       font-family: 'Orbitron', sans-serif;
       font-size: 5vw;
       margin: 0;
-      margin-bottom: 20px;
       padding-bottom: 0.5rem;
       letter-spacing: 0.5rem;
       color: #03dac6;
@@ -119,14 +118,6 @@
       position: relative; /* Add this */
       overflow: hidden; /* Add this */
       white-space: nowrap; /* Add this */
-    }
-
-    /* Make all section headings consistent */
-    .slider h2,
-    .nav h2 {
-      font-size: 2vw;
-      letter-spacing: 0.3rem;
-      margin-bottom: 30px;
     }
 
     /* Update the glitch effect to prevent doubling */
@@ -488,15 +479,15 @@
 
     /* Media Queries */
     @media (max-width: 800px) {
+      .glitch:before,
+      .glitch:after {
+        display: none; /* Hide pseudo-elements on small screens */
+      }
+      
       .nav h1,
       .slider h1 {
         font-size: 8vw;
         letter-spacing: 0.3rem; /* Reduce letter spacing on small screens */
-      }
-      
-      .slider h2,
-      .nav h2 {
-        font-size: 4vw;
       }
       
       .slider {
@@ -648,7 +639,7 @@
     </section>
     <!-- GALLERY Section -->
     <section class="slider" id="tab-gallery" style="min-height: auto; padding: 4em 2em; background: #0a0a0a;">
-  <h1 class="glitch" data-text="SURVEILLANCE FEED">SURVEILLANCE FEED</h1>
+  <h1 class="glitch" data-text="LIVE FEED">LIVE FEED</h1>
   <h2>CCTV MONITORING STATION</h2>
   <div class="gallery" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; padding: 20px;">
     <style>
