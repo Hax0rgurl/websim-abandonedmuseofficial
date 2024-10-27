@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><base href="">
+<html><head><base href="">
   <title>Abandoned Muse</title>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -685,6 +685,35 @@
       color: #03dac6;
     }
 
+    /* Add to the existing CSS */
+    .bottom-footer {
+      background-color: #000;
+      color: #666;
+      height: 30px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+      font-size: 12px;
+      position: relative;
+      z-index: 1001;
+    }
+
+    .bottom-footer a {
+      color: #888;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+
+    .bottom-footer a:hover {
+      color: #03dac6;
+    }
+
+    .bottom-footer .separator {
+      color: #444;
+      margin: 0 5px;
+    }
   </style>
 </head>
 <body>
@@ -960,6 +989,16 @@
       <a href="https://abandonedmuse.com/terms">Terms of Service</a>
     </div>
 </footer>
+<div class="bottom-footer">
+  <a href="https://abandonedmuse.com/privacy.html">Privacy Policy</a>
+  <span class="separator">|</span>
+  <a href="https://abandonedmuse.com/terms.html">Terms of Service</a>
+  <span class="separator">|</span>
+  <span>© Abandoned Muse 2024</span>
+  <span class="separator">|</span>
+  <span>Powered by</span>
+  <a href="https://websim.ai">WebSim.ai</a>
+</div>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/particlesjs/2.2.3/particles.min.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function() {
