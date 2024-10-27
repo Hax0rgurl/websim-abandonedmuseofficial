@@ -1,4 +1,4 @@
-<html><head><base href="">
+<!DOCTYPE html><html><head><base href="">
   <title>Abandoned Muse</title>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,17 +22,17 @@
 
     /* Update the spacing for the hero section */
     section.slider.nav#home {
-      margin-bottom: 20px;
+      margin-bottom: 20px; /* Reduced from 40px */
     }
 
     /* Update main content spacing */
     .main {
-      padding-top: 20px;
+      padding-top: 20px; /* Reduced from 75px */
     }
 
     /* Update general section spacing */
     .nav, .slider {
-      margin: 20px auto;
+      margin: 20px auto; /* Standardize margins between sections */
     }
 
     /* First section after nav should have less top margin */
@@ -46,13 +46,10 @@
       margin: 0 auto;
     }
 
-    .nav, .slider, .social-embeds {
-      width: 100% !important;
-      max-width: 1000px !important;
-      margin-left: auto !important;
-      margin-right: auto !important;
-      padding: 2em !important;
-      box-sizing: border-box !important;
+    .nav, .slider {
+      max-width: 1000px;
+      width: calc(100% - 40px);
+      margin: 85px auto 20px;
     }
 
     /* Update nav-container positioning and style */
@@ -310,7 +307,6 @@
       text-align: left;
       margin: 2em auto;
       max-width: 100%;
-      padding: 0 20px;
     }
 
     .blog-post h3 {
@@ -325,7 +321,7 @@
     }
 
     .blog-post p {
-      margin-bottom: 20px;
+      margin: 1em 0;
     }
 
     /* Video Gallery */
@@ -336,7 +332,6 @@
       gap: 2em;
       max-width: 800px;
       margin: 0 auto;
-      padding: 20px;
     }
 
     .video-gallery iframe {
@@ -388,7 +383,7 @@
       flex-wrap: wrap;
       max-width: 800px;
       margin: 0 auto;
-      padding: 20px;
+      padding: 0 1em;
     }
 
     .book-item {
@@ -505,30 +500,64 @@
       animation: textShadow 1.6s infinite;
     }
 
+    /* Add top padding to slider sections */
+    .slider {
+      padding-top: 75px;
+    }
+
     /* Media Queries */
     @media (max-width: 800px) {
-      .slider, .nav, .main, .social-embeds {
-        padding: 1.5em !important;
+      .gallery {
+        grid-template-columns: repeat(2, 1fr) !important; /* Force 2 columns on tablets */
+        gap: 10px !important;
+        padding: 10px !important;
       }
-      .gallery, .books-gallery, .music-embeds, .video-gallery {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 15px;
-        padding: 15px;
+
+      .cctv-container {
+        width: 100% !important;
+        max-width: none !important;
+      }
+
+      .cctv-container img {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 112px !important;
+        object-fit: cover !important;
       }
     }
 
     @media (max-width: 480px) {
-      .slider, .nav, .main, .social-embeds {
-        padding: 1em !important;
+      .gallery {
+        grid-template-columns: 1fr !important; /* Force single column on mobile */
+        gap: 15px !important;
       }
-      .gallery, .books-gallery, .music-embeds, .video-gallery {
-        grid-template-columns: 1fr;
-        gap: 10px;
-        padding: 10px;
+
+      .slider {
+        padding: 1.5em 1em !important;
+        margin: 75px 10px 15px !important;
+        width: calc(100% - 20px) !important;
       }
-      .social-embeds {
-        flex-direction: column;
-        align-items: center;
+
+      .cctv-container {
+        margin-bottom: 15px !important;
+      }
+    }
+
+    /* Base container responsiveness */
+    .main, .nav, .slider {
+      width: 100% !important;
+      max-width: 1000px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      padding-left: 20px !important;
+      padding-right: 20px !important;
+      box-sizing: border-box !important;
+    }
+
+    @media (min-width: 1200px) {
+      .main, .nav, .slider {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
       }
     }
 
@@ -558,7 +587,7 @@
       gap: 1em;
       max-width: 1000px;
       margin: 0 auto;
-      padding: 20px;
+      padding: 20px 40px 20px 20px;
     }
 
     .gallery img {
@@ -686,7 +715,7 @@
 </section>
   <main class="main">
     <!-- ABOUT Section -->
-    <section class="slider" id="tab-about" style="text-align: left; min-height: auto;">
+    <section class="slider" id="tab-about" style="text-align: left; min-height: auto; margin-top: 0; max-width: 800px; margin-left: auto; margin-right: auto;">
   <h1 class="glitch" data-text="ABOUT">ABOUT</h1>
   <h2 style="margin-bottom: 30px;">Welcome to Abandoned Muse</h2>
   <div style="max-width: 90%; margin: 0 auto;">
@@ -705,7 +734,7 @@
   </p>
 </section>
     <!-- CONTACT Section -->
-    <section class="slider" id="tab-contact">
+    <section class="slider" id="tab-contact" style="min-height: auto; padding: 2em;">
   <h1 class="glitch" data-text="CONTACT">CONTACT</h1>
   <h2>Get in Touch with Us</h2>
   <form action="https://abandonedmuse.com/contact.php" method="post">
@@ -725,7 +754,7 @@
     <section class="slider" id="tab-gallery">
   <h1 class="glitch" data-text="LIVE FEED">LIVE FEED</h1>
   <h2>CCTV MONITORING STATION</h2>
-  <div class="gallery">
+  <div class="gallery" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; width: 100%; max-width: 800px;">
     <div class="cctv-container">
       <div class="cctv-header">
         <span class="recording-dot"></span>
@@ -830,7 +859,7 @@
   </script>
 </section>
     <!-- BLOG Section -->
-    <section class="slider" id="tab-blog">
+    <section class="slider" id="tab-blog" style="padding: 4em 2em;">
   <h1 class="glitch" data-text="BLOG">BLOG</h1>
   <h2>Latest Musings</h2>
   <article class="blog-post">
@@ -873,10 +902,10 @@
   </div>
 </section>
     <!-- BOOKS Section -->
-    <section class="slider" id="tab-books">
+    <section class="slider" id="tab-books" style="min-height: auto; padding: 2em;">
   <h1 class="glitch" data-text="BOOKS">BOOKS</h1>
   <h2 style="margin-bottom: 1em;">Abandoned Miami Books</h2>
-  <div class="books-gallery">
+  <div class="books-gallery" style="padding: 0 1em;">
     <div class="book-item">
       <a href="https://www.amazon.com/stores/author/B07VZ1QD4Z/allbooks?ingress=0&amp;visitId=c1e8ff21-add8-43ed-9fd7-3a0585426d5c&amp;store_ref=ap_rdr&amp;ref_=ap_rdr">
         <img data-src="https://m.media-amazon.com/images/I/41M61aLWuQL._SY291_BO1,204,203,200_QL40_ML2_.jpg" alt="Book cover" width="200" height="291">
@@ -890,7 +919,7 @@
   </div>
 </section>
     <!-- MUSIC Section -->
-    <section class="slider" id="tab-music">
+    <section class="slider" id="tab-music" style="min-height: auto; padding: 2em;">
   <h1 class="glitch" data-text="MUSIC">MUSIC</h1>
   <h2>Listen to My Music</h2>
   <div class="music-embeds">
@@ -903,9 +932,9 @@
 </section>
   </main>
   <canvas class="background" style="z-index: -1; position: fixed; top: 0; left: 0; width: 100%; height: 100%;"></canvas>
-  <footer class="slider">
+  <footer class="slider" style="padding: 2em 2em 1em; min-height: auto; margin-bottom: 20px;">
     <h1 class="glitch" data-text="SOCIAL">SOCIAL</h1>
-    <div class="social-embeds">
+    <div class="social-embeds" style="display: flex; justify-content: space-evenly; gap: 20px; align-items: flex-start; margin-top: 10px; width: 100%; max-width: 800px; margin-left: auto; margin-right: auto; padding: 0 10px;">
       <!-- Twitter Embed -->
       <div style="flex: 1; display: flex; justify-content: center;">
         <blockquote class="twitter-tweet" data-media-max-height="300" data-media-max-width="200">
