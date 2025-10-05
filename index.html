@@ -1150,19 +1150,18 @@
       }, imageOptions);
 
       images.forEach(img => imageObserver.observe(img));
-      if (window.twttr && twttr.ready) {
-        twttr.ready(() => {
-         twttr.widgets.createTimeline(
-           { sourceType: "profile", screenName: "_abandonedmuse_" },
-           document.getElementById("x-profile-container"),
-           { height: 600, chrome: "noheader nofooter noborders transparent" }
-         );
-          twttr.widgets.createTimeline(
-            { sourceType: "list", ownerScreenName: "TwitterDev", slug: "national-parks" },
-            document.getElementById("x-list-container"),
-            { height: 600, chrome: "noborders transparent" }
-          );
-        });
+      /* replace X embed init to ensure timeline renders */
+      const mountX = () => {
+        if (!window.twttr || !twttr.widgets) return;
+        twttr.widgets.createTimeline(
+          { sourceType: "profile", screenName: "_abandonedmuse_" },
+          document.getElementById("x-profile-container"),
+          { height: 600, theme: "dark", chrome: "noborders transparent" }
+        );
+      };
+      if (window.twttr && twttr.ready) { twttr.ready(mountX); } else {
+        window.addEventListener("load", mountX);
+        const i = setInterval(() => { if (window.twttr) { mountX(); clearInterval(i); } }, 500);
       }
     });
   </script>
