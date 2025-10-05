@@ -771,6 +771,9 @@
       <div style="display: flex; justify-content: center; align-items: center; margin-top: 20px; width: 100%;">
         <a class="twitter-timeline" data-width="520" data-height="600" data-aria-polite="assertive" data-chrome="noborders transparent" href="https://twitter.com/_abandonedmuse_">Tweets by @_abandonedmuse_</a>
       </div>
+      <div id="list-embed" style="margin-top:20px; width:100%; display:flex; justify-content:center;">
+        <div id="x-list-container" style="max-width:520px; width:100%;"></div>
+      </div>
     </section>
     <!-- CONTACT Section -->
     <section class="slider" id="tab-contact" style="min-height: auto; padding: 2em;">
@@ -1147,6 +1150,15 @@
       }, imageOptions);
 
       images.forEach(img => imageObserver.observe(img));
+      if (window.twttr && twttr.ready) {
+        twttr.ready(() => {
+          twttr.widgets.createTimeline(
+            { sourceType: "list", ownerScreenName: "TwitterDev", slug: "national-parks" },
+            document.getElementById("x-list-container"),
+            { height: 600, chrome: "noborders transparent" }
+          );
+        });
+      }
     });
   </script>
 
