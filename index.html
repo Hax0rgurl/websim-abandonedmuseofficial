@@ -6,6 +6,7 @@
   <meta name="keywords" content="abandoned places, urban exploration, photography, art, liminal spaces">
   <meta name="author" content="Abandoned Muse">
   <link href="https://fonts.googleapis.com/css2?family=Orbitron&amp;family=Roboto&amp;display=swap" rel="stylesheet">
+  <script async="" src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
   <style>
     /* Global styles */
     * {
@@ -762,6 +763,14 @@
     <iframe width="500" height="300" src="https://www.youtube.com/embed/8uQYUviGHAA?si=QDrdvgnitOvCwMZV" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
   </p>
 </section>
+    <!-- X.COM LIVE STREAM Section -->
+    <section class="slider" id="tab-livestream" style="min-height: auto; padding: 2em;">
+      <h1 class="glitch" data-text="LIVE STREAM">LIVE STREAM</h1>
+      <h2>Latest from X.com</h2>
+      <div style="display: flex; justify-content: center; align-items: center; margin-top: 20px; width: 100%;">
+        <a class="twitter-timeline" data-width="550" data-height="600" data-theme="dark" href="https://twitter.com/_abandonedmuse_?ref_src=twsrc%5Etfw">Tweets by _abandonedmuse_</a>
+      </div>
+    </section>
     <!-- CONTACT Section -->
     <section class="slider" id="tab-contact" style="min-height: auto; padding: 2em;">
   <h1 class="glitch" data-text="CONTACT">CONTACT</h1>
@@ -963,9 +972,16 @@
   <canvas class="background" style="z-index: -1; position: fixed; top: 0; left: 0; width: 100%; height: 100%;"></canvas>
   <footer class="slider" style="padding: 2em 2em 1em; min-height: auto; margin-bottom: 20px;">
   <h1 class="glitch" data-text="SOCIAL">SOCIAL</h1>
-  <div class="social-embeds" style="display: flex; justify-content: center; align-items: center; margin-top: 20px; width: 100%;">
-    <!-- X.com Profile Timeline -->
-    <a class="twitter-timeline" data-width="550" data-height="600" data-theme="dark" data-chrome="noheader nofooter noborders" href="https://x.com/_abandonedmuse_?ref_src=twsrc%5Etfw">Tweets by Abandoned Muse</a>
+  <div class="social-embeds" style="display: flex; flex-direction: column; justify-content: center; align-items: center; margin-top: 20px; width: 100%; gap: 20px;">
+    <!-- Add other social links or embeds here in the future -->
+    <p>Follow us on our social platforms for more content!</p>
+    <div class="footer-links">
+        <a href="https://x.com/_abandonedmuse_" target="_blank">X.com</a>
+        <span class="separator">|</span>
+        <a href="https://www.youtube.com/@abandonedmuse" target="_blank">YouTube</a>
+        <span class="separator">|</span>
+        <a href="https://www.flickr.com/photos/musephotos/" target="_blank">Flickr</a>
+    </div>
   </div>
 </footer>
 <div class="bottom-footer">
@@ -1110,22 +1126,6 @@
       }
 
       new NavigationPage();
-
-      // Load X.com widgets script
-      window.twttr = (function(d, s, id) {
-        var js, fjs = d.getElementsByTagName(s)[0],
-          t = window.twttr || {};
-        if (d.getElementById(id)) return t;
-        js = d.createElement(s);
-        js.id = id;
-        js.src = "https://platform.twitter.com/widgets.js";
-        fjs.parentNode.insertBefore(js, fjs);
-        t._e = [];
-        t.ready = function(f) {
-          t._e.push(f);
-        };
-        return t;
-      }(document, "script", "twitter-wjs"));
 
       // Lazy load images
       const images = document.querySelectorAll('img[data-src]');
