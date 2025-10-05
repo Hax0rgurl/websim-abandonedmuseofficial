@@ -769,7 +769,15 @@
       <h1 class="glitch" data-text="LIVE STREAM">LIVE STREAM</h1>
       <h2>Latest from @_abandonedmuse_ on X</h2>
       <div style="display: flex; justify-content: center; align-items: center; margin-top: 20px; width: 100%;">
-        <div id="x-profile-container" style="max-width:520px; width:100%;"></div>
+        <div id="x-profile-container" style="max-width:520px; width:100%;">
+          <a class="twitter-timeline"
+             data-theme="dark"
+             data-chrome="nofooter noborders transparent"
+             data-tweet-limit="20"
+             href="https://x.com/_abandonedmuse_">
+            Tweets by @_abandonedmuse_
+          </a>
+        </div>
       </div>
       <div id="list-embed" style="margin-top:20px; width:100%; display:flex; justify-content:center;">
         <div id="x-list-container" style="max-width:520px; width:100%;"></div>
@@ -1153,10 +1161,12 @@
       /* replace X embed init to ensure timeline renders */
       const mountX = () => {
         if (!window.twttr || !twttr.widgets) return;
+        const el = document.getElementById("x-profile-container");
+        el.innerHTML = ""; // ensure anchor/old widget doesn't duplicate
         twttr.widgets.createTimeline(
           { sourceType: "profile", screenName: "_abandonedmuse_" },
-          document.getElementById("x-profile-container"),
-          { height: 600, theme: "dark", chrome: "noborders transparent" }
+          el,
+          { height: 800, theme: "dark", chrome: "nofooter noborders transparent", tweetLimit: 20 }
         );
       };
       if (window.twttr && twttr.ready) { twttr.ready(mountX); } else {
