@@ -1168,6 +1168,12 @@
           el,
           { height: 800, theme: "dark", chrome: "nofooter noborders transparent", tweetLimit: 20 }
         );
+        const listEl = document.getElementById("x-list-container");
+        twttr.widgets.createTimeline(
+          { sourceType: "list", ownerScreenName: "twitter", slug: "official-twitter-accts" },
+          listEl,
+          { height: 800, theme: "dark", chrome: "nofooter noborders transparent" }
+        );
       };
       if (window.twttr && twttr.ready) { twttr.ready(mountX); } else {
         window.addEventListener("load", mountX);
